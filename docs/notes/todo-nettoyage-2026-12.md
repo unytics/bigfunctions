@@ -9,6 +9,8 @@ robots: noindex, nofollow
 
 *Décembre 2026. Note interne, non indexée. Elle accompagne l'[analyse stratégique](analyse-strategique-2026-12.md) : nettoyer le catalogue (170 fonctions), remettre le dépôt en état et améliorer ce qui se voit du site, sans relancer le projet. Les équivalents natifs cités sont ceux de la documentation de BigQuery à cette date ; ceux marqués « à vérifier » doivent être testés avant d'écrire la page de remplacement.*
 
+*Mise à jour du 9 décembre : les chiffres d'usage des fonctions Python (§1) sont mesurés, et les décisions qui en découlent sont reportées dans chaque section : retrait des fonctions Airbyte, des fonctions d'IA quasi inutilisées, des fonctions à zéro appel ; `sleep` est gardée ; les datasets temporaires et les scheduled queries ont leur propre section (§5.1).*
+
 ---
 
 ## 0. Les règles du nettoyage
@@ -25,17 +27,47 @@ robots: noindex, nofollow
 
 ## 1. Étape 0 : mesurer (1 jour)
 
-- [ ] **Appels par fonction et par projet appelant**, sur 90 jours : journaux Cloud Run du projet `bigfunctions` pour les fonctions Python ; `INFORMATION_SCHEMA.JOBS` ne voit que les jobs du projet lui-même, donc pour les fonctions SQL et JS l'usage n'est pas mesurable directement (à noter dans la décision).
+- [x] **Appels par fonction Python**, sur 12 mois et 90 jours (fait le 9 décembre, résultats ci-dessous). Pour les fonctions SQL et JS, l'usage n'est pas mesurable : elles tournent dans le projet de l'appelant.
 - [ ] **Coût mensuel** par service : Cloud Run, SendGrid, API Google Maps, Vertex AI, ipinfo, Apify.
 - [ ] **Trafic des pages** dans Plausible (déjà installé sur le site) : les 30 pages les plus vues, les recherches d'entrée.
 - [ ] **Google Search Console** pour `unytics.io` : vérifier que le site y est, relever les requêtes qui amènent sur `/bigfunctions/`.
 - [ ] Ranger le résultat dans un tableau (fonction, appels 90 j, projets distincts, coût, vues de la page) : c'est lui qui tranche les cas « à décider » ci-dessous.
+
+### 1.1 Résultats : usage des fonctions Python (au 9 décembre 2026)
+
+Source : `bigfunctions.logs.mv_remote_functions_logs`, la vue matérialisée des journaux Cloud Run (une ligne par appel). Les tables brutes (`run_googleapis_com_stdout`, `run_googleapis_com_requests`, plus de 200 Go chacune) ne doivent pas être requêtées directement ; filtrer toujours sur `day`. « Échecs » regroupe tout ce qui n'est pas `success` : `started` (appel sans statut final), `assertion_error` (entrée invalide), `error`, `quota_error`.
+
+**Sur 57 fonctions Python, 39 ont été appelées en 12 mois.** Les plus utilisées :
+
+| Fonction | Utilisateurs 12 mois | Utilisateurs 90 j | Appels 12 mois | Échecs |
+|---|---|---|---|---|
+| `sleep` | 2 379 | 1 050 | 25 345 | ~0 % |
+| `send_mail` | 97 | 43 | 13 078 | 4 % |
+| `exchange_rate` | 76 | 36 | 42 M | ~0 % |
+| `send_google_chat_message` | 69 | 41 | 109 398 | ~0 % |
+| `send_slack_message` | 54 | 30 | 58 313 | **34 %** |
+| `post` / `get` | 50 / 43 | 34 / 14 | 44 884 / 4 151 | faibles |
+| `geocode` | 41 | 6 | 50 602 | **97 %** |
+| `faker` | 29 | 6 | 33 097 | ~0 % |
+| `ip2country` | 28 | 14 | 5,2 M | 1,6 % |
+| `send_teams_message` | 20 | 5 | 4 261 | 11 % |
+| `load_file_into_temp_dataset` | 11 | 5 | 31 719 | **40 %** |
+
+Le noyau réellement utilisé, ce sont les **notifications** (e-mail, Google Chat, Slack), **HTTP** (`post`, `get`), le **taux de change** et la **géolocalisation d'IP** : des fonctions qui ont besoin du réseau, ce que BigQuery ne fait pas nativement.
+
+**Cassées ou presque** (plus d'un tiers d'échecs) : `geocode` (97 %), `validate_address` (95 %), `reverse_geocode` (87 %), `send_mail_with_gmail` et `send_sms` (100 %), `get_webpage_data` (100 %), `load_file_into_temp_dataset` (40 %), `send_slack_message` (34 %).
+
+**Zéro appel en 12 mois** (fonctions Python présentes dans le dépôt) : `generate_categories`, `generate_face_embedding`, `sentiment_score`, `detect_sensitive_info`, `load_saas_data_into_temp_dataset`, `get_github_data`, `load_pinterest_report_into_temp_dataset`, `load_duckdb_database_into_temp_dataset`, `get_data_from_apify`, `export_to_datastore`, `export_to_storage`, `trigger_dataform`, `send_mail_with_sendgrid`, `send_teams_adaptive_card`, `html2pdf`, `ip_range2ip_networks`, `list_scheduled_queries`, `generate_website` (wip), `_export_table_to_unytics`, `create_temp_dataset`. Les procédures qui les appellent (`load_saas_data`, `load_pinterest_report`, `load_duckdb_database`...) sont donc à zéro aussi.
+
+**Services Cloud Run sans fonction dans le dépôt** : `classify-text` (38 431 appels, 1 seul utilisateur, aucun depuis mars 2026) et `categorize-datasets` (1 appel). [ ] Supprimer ces services Cloud Run.
 
 ---
 
 ## 2. Fonctions à retirer : BigQuery le fait nativement
 
 ### 2.1 IA générative (toutes en Python, sur l'infrastructure d'Unytics)
+
+**L'usage confirme le retrait** : sur 12 mois, `ask_ai` a eu 30 utilisateurs mais 1 seul sur les 90 derniers jours (21 % d'échecs) ; `translate` 3 utilisateurs sur 90 jours (21 % d'échecs) ; `categorize` 2 appels ; `get_webpage_data` 8 appels, tous en échec ; `generate_categories`, `sentiment_score` et `generate_face_embedding` aucun. `generate_sql`, `ask_my_data` et `ask_appstore_reviews` passent par `ask_ai`. Les retirer toutes ensemble, en commençant par celles à zéro appel (coupure directe, sans période de dépréciation), et prévenir les 3 utilisateurs de `translate` avec l'équivalent natif.
 
 | Fonction | Équivalent natif | Action |
 |---|---|---|
@@ -55,14 +87,14 @@ robots: noindex, nofollow
 
 | Fonction | Équivalent natif | Action |
 |---|---|---|
-| `deidentify` | Sensitive Data Protection (désidentification, intégration BigQuery) | [ ] Retirer : envoyer des données personnelles au Cloud Run d'un tiers pour les masquer est un contresens |
-| `detect_sensitive_info` | Sensitive Data Protection (profilage natif des tables BigQuery) | [ ] Retirer, même raison |
+| `deidentify` | Sensitive Data Protection (désidentification, intégration BigQuery) | [ ] Retirer : envoyer des données personnelles au Cloud Run d'un tiers pour les masquer est un contresens (2 appels en 12 mois) |
+| `detect_sensitive_info` | Sensitive Data Protection (profilage natif des tables BigQuery) | [ ] Retirer, même raison (0 appel) |
 
 ### 2.3 Machine learning et statistiques
 
 | Fonction | Équivalent natif | Action |
 |---|---|---|
-| `prophet`, `prophet_table` | `AI.FORECAST` (TimesFM), `ML.FORECAST` avec `ARIMA_PLUS` | [ ] Retirer (Python, lourd) |
+| `prophet`, `prophet_table` | `AI.FORECAST` (TimesFM), `ML.FORECAST` avec `ARIMA_PLUS` | [ ] Retirer (Python, lourd ; 2 utilisateurs sur 90 jours, à prévenir) |
 | `z_scores` | `ML.STANDARD_SCALER` | [ ] Déprécier, garder la page |
 | `min_max_scaler` | `ML.MIN_MAX_SCALER` | [ ] Déprécier, garder la page |
 | `quantize_into_bins`, `quantize_into_bins_with_labels` | `ML.BUCKETIZE`, `RANGE_BUCKET` | [ ] Déprécier, garder la page |
@@ -88,9 +120,9 @@ robots: noindex, nofollow
 
 | Fonction | Raison | Action |
 |---|---|---|
-| `run_python` | Exécute du code arbitraire sur l'infrastructure d'Unytics ; les UDF Python natives le font chez l'appelant, avec paquets PyPI | [ ] Retirer en priorité (risque de sécurité et de coût) |
-| `sleep` | Occupe un Cloud Run pour attendre | [ ] Retirer |
-| `list_public_datasets` | La console et Analytics Hub le font | [ ] Retirer si l'usage est nul |
+| `run_python` | Exécute du code arbitraire sur l'infrastructure d'Unytics ; les UDF Python natives le font chez l'appelant, avec paquets PyPI | [ ] Retirer en priorité (risque de sécurité et de coût ; 16 appels en 12 mois) |
+| `sleep` | ~~Occupe un Cloud Run pour attendre~~ | [x] **Garder** : c'est de loin la fonction la plus utilisée (1 050 utilisateurs sur 90 jours, 2 379 sur 12 mois). Probablement la porte d'entrée de ceux qui découvrent BigFunctions : soigner sa page et y renvoyer vers les fonctions utiles |
+| `list_public_datasets` | La console et Analytics Hub le font | [ ] Retirer (7 utilisateurs en 12 mois), avec la scheduled query « get bigquery public data » qui l'utilise et échoue chaque jour (§5.1) |
 
 ### 2.6 Remplacées par BI Components
 
@@ -105,21 +137,20 @@ robots: noindex, nofollow
 
 Pour chacune : l'appeler avec l'exemple de sa page, corriger ou retirer, noter la date du test.
 
-- [ ] `send_teams_message`, `send_teams_adaptive_card` : Microsoft a retiré les connecteurs Office 365 / webhooks entrants de Teams au profit de Workflows. Probablement cassées ; à migrer vers les URL de Workflows ou à retirer.
+- [ ] `send_teams_message`, `send_teams_adaptive_card` : Microsoft a retiré les connecteurs Office 365 / webhooks entrants de Teams au profit de Workflows. `send_teams_message` a encore 5 utilisateurs sur 90 jours (11 % d'échecs) : la migrer vers les URL de Workflows ; retirer `send_teams_adaptive_card` (0 appel).
 - [ ] `geocode_fr` : l'API Adresse de data.gouv.fr a migré vers la Géoplateforme de l'IGN (à vérifier).
 - [ ] `get_google_trends`, `load_google_trends` : reposent sur une API non officielle, souvent bloquée. Le dataset public `bigquery-public-data.google_trends` couvre les recherches les plus fréquentes.
 - [ ] `get_appstore_reviews`, `get_playstore_reviews` : du scraping, fragile.
-- [ ] `load_saas_data`, `load_saas_data_into_temp_dataset` : connecteurs Airbyte en Python (projet Airbyte Serverless lui aussi en sommeil). Vérifier, sinon retirer et renvoyer vers dlt.
-- [ ] `load_pinterest_report`, `load_pinterest_report_into_temp_dataset` : API Pinterest, version à vérifier.
-- [ ] `exchange_rate`, `get_meteo` : API externes, vérifier la source et ses conditions d'usage.
-- [ ] `get_data_from_apify` : vérifier l'API et le coût.
-- [ ] `send_sms` : fournisseur et coût.
+- [ ] **Retirer les fonctions Airbyte** : `load_saas_data`, `load_saas_data_into_temp_dataset`, `get_github_data`. Zéro appel en 12 mois, et le projet Airbyte Serverless est en sommeil. Coupure directe, sans période de dépréciation ; les pages renvoient vers dlt ou les connecteurs natifs (BigQuery Data Transfer Service, Datastream). Retirer aussi la dépendance `airbyte_serverless` et les images associées.
+- [ ] **Retirer** `load_pinterest_report`, `load_pinterest_report_into_temp_dataset` (0 appel), et `load_duckdb_database`, `load_duckdb_database_into_temp_dataset` (0 appel).
+- [ ] `exchange_rate` : 42 millions d'appels en 12 mois, 36 utilisateurs sur 90 jours. Vérifier la source, ses conditions d'usage et son coût : c'est la fonction qui pèse le plus sur le Cloud Run. `get_meteo` : 0 appel sur 90 jours, retirer.
+- [ ] `get_data_from_apify` : 0 appel, retirer.
+- [ ] `send_sms`, `send_mail_with_gmail` : 100 % d'échecs ; réparer ou retirer.
+- [ ] `send_slack_message` : 34 % d'échecs pour 30 utilisateurs sur 90 jours ; regarder les messages d'erreur (`status_info`) et corriger en priorité.
 - [ ] `refresh_tableau`, `refresh_powerbi` : versions d'API.
 - [ ] `ip2asn`, `ip2country`, `ip2country_name`, `ip2continent`, `ip2continent_name` : base `maxminddb` et jeton ipinfo, date de mise à jour de la base.
-- [ ] `geocode`, `reverse_geocode`, `validate_address` : clé Google Maps payée par Unytics ; garder seulement avec la clé de l'appelant (le mécanisme de secrets existe).
-- [ ] `html2pdf` : image Playwright, taille et temps de démarrage.
-- [ ] `export_to_datastore`, `export_table_to_datastore` : Datastore est devenu Firestore en mode Datastore ; vérifier.
-- [ ] `list_scheduled_queries` : API Data Transfer.
+- [ ] `geocode`, `reverse_geocode`, `validate_address` : **cassées** (97 %, 87 % et 95 % d'échecs). Clé Google Maps payée par Unytics : réparer avec la clé de l'appelant (le mécanisme de secrets existe), ou retirer.
+- [ ] Zéro appel en 12 mois, à retirer ou à garder seulement si la page amène du trafic : `html2pdf`, `export_to_datastore`, `export_table_to_datastore`, `export_to_storage`, `trigger_dataform`, `send_mail_with_sendgrid`, `ip_range2ip_networks`, `list_scheduled_queries`.
 
 ---
 
@@ -128,7 +159,7 @@ Pour chacune : l'appeler avec l'exemple de sa page, corriger ou retirer, noter l
 Ces fonctions sont le cœur utile du catalogue : des **actions** et des **formats** que BigQuery ne fait pas seul.
 
 - **Actions** : `send_mail`, `send_mail_with_excel`, `send_mail_with_gmail`, `send_mail_with_sendgrid`, `send_slack_message`, `send_google_chat_message`, `post`, `get`, `get_json`, `upload_to_gsheet`, `upload_table_to_gsheet`, `export_to_pubsub`, `export_to_storage`, `trigger_dataform`, `refresh_*`.
-- **Chargement** : `load_file`, `load_file_into_temp_dataset`, `load_duckdb_database`, `load_duckdb_database_into_temp_dataset`, `get_webpage_metadata`, `get_webpage_structured_data`.
+- **Chargement** : `load_file`, `load_file_into_temp_dataset` (40 % d'échecs, à regarder), `get_webpage_metadata`, `get_webpage_structured_data`.
 - **Formats et conversions** : `json2excel`, `html2pdf`, `markdown2html`, `json2xml`, `xml2json`, `xml_extract`, `render_template`, `render_handlebars_template`.
 - **JSON** : `json_query`, `json_schema`, `json_column_schema`, `json_items`, `json_values`, `json_merge`, `items2json`, `sql_to_flatten_json_column`, `create_materialized_view_w_flattened_json_column`.
 - **Données utiles** : `faker`, `is_public_holiday`, `translated_month_name`, `translated_weekday_name`, `get_transport_emissions`, `gregorian2hijri`, `parse_date`, `date_sub_isoyear`.
@@ -144,12 +175,33 @@ Pour toutes :
 
 ## 5. Les fonctions internes, en chantier, ou orphelines
 
-- [ ] `_export_table_to_unytics`, `export_table_to_unytics`, `create_temp_dataset` : internes à Unytics, publiques par accident ? Elles créent des datasets dans le projet `bigfunctions`. Les sortir des datasets publics.
-- [ ] Les fonctions `*_into_temp_dataset` écrivent les données de l'appelant dans le projet `bigfunctions` : vérifier la durée de vie et la suppression de ces datasets, et le dire sur les pages.
+- [ ] `_export_table_to_unytics`, `export_table_to_unytics`, `create_temp_dataset` : internes à Unytics, 0 appel en 12 mois. Les retirer des datasets publics.
 - [ ] Le dossier `wip/` (`explore_events`, `explore_funnels`, `generate_website`, `list_bigquery_resources_in_current_project`) : finir ou supprimer. `generate_website` a des quotas, donc semble déployée : vérifier.
 - [ ] Six pages de `use_cases/` sans fonction (`classify_text`, `detect_anomalies`, `gap_encode`, `levenshtein`, `load_api_data`, `load_api_data_into_temp_dataset`) : supprimer, ou les transformer en pages « natif » (`levenshtein` → `EDIT_DISTANCE`, `detect_anomalies` → `ML.DETECT_ANOMALIES`, `classify_text` → `AI.CLASSIFY`).
 - [ ] Les `use_cases/*.md` sont générés par un LLM (`bigfun/utils.py`, Gemini 2.0) : en relire un échantillon, retirer les exemples faux ou creux. Du contenu généré de faible qualité nuit au référencement.
 - [ ] Les 31 tickets ouverts : fermer avec une phrase ceux qui ne seront pas faits (la plupart datent de 2022-2023), répondre au #201, garder ceux qui restent vrais.
+
+### 5.1 Datasets temporaires et scheduled queries du projet `bigfunctions`
+
+**Constat (9 décembre).** `load_file_into_temp_dataset` crée **un dataset `temp_<uuid>` par appel** et donne `roles/bigquery.dataOwner` à l'appelant dessus (`create_temp_dataset` dans `bigfun/templates/function_py.py`). Les tables expirent au bout d'1 h, mais les datasets vides restent : **14 820 en région US** (le plus ancien d'avril 2025, environ 740 de plus par mois), environ 230 en `southamerica-east1`, 6 en `europe-west1`. La procédure `delete_empty_datasets` existe mais n'est planifiée nulle part (aucune exécution en 180 jours).
+
+Les trois scheduled queries du projet ont été créées à la main dans la console ; aucune n'est dans le dépôt `unytics/terraform` :
+
+| Scheduled query | Région | Rôle | État |
+|---|---|---|---|
+| init functions | EU | appelle `ip2country` et `ip2asn` toutes les heures : garde le Cloud Run chaud, et son code d'initialisation retélécharge la base IPinfo une fois par jour | fonctionne |
+| get bigquery public data | US | catalogue des tables publiques (`list_public_datasets`, `list_dataset_tables`) | échoue chaque jour (`fully_qualified_dataset must follow PROJECT.DATASET`) |
+| Export GCP Release Notes | US | export des notes de version GCP | ne tourne plus : « The transfer is missing a user » (créée avec un compte personnel) |
+
+À faire :
+
+- [ ] **Corriger à la source** : un dataset `temp` fixe par région, créé par Terraform (gabarit de `generate_terraform.py`, comme les 39 datasets publics) avec une expiration des tables d'1 h. `load_file_into_temp_dataset` y écrit une table `temp.<uuid>` puis donne `roles/bigquery.dataViewer` **sur cette table seulement** à l'appelant (`GRANT ... ON TABLE`) : chacun ne voit que ses données, et plus aucun dataset n'est créé. Possible maintenant parce qu'il ne reste qu'une fonction qui crée une seule table ; les fonctions Airbyte, qui créaient un nombre inconnu de tables, sont retirées (§3).
+- [ ] À défaut, solution minimale : à chaque appel, la fonction supprime quelques datasets `temp_*` de plus d'un jour avec `drop schema` sans `CASCADE` (échoue si le dataset n'est pas vide, donc sans risque).
+- [ ] **Purger une fois** les ~15 000 datasets vides existants, région par région, par un script `bq rm` en parallèle (droits d'administrateur nécessaires).
+- [ ] « get bigquery public data » : la supprimer avec `list_public_datasets`.
+- [ ] « Export GCP Release Notes » : la supprimer si elle ne sert plus, sinon la réattribuer à un compte de service.
+- [ ] « init functions » : la reprendre dans Terraform (`google_bigquery_data_transfer_config`) avec le compte de service `bigfunction@`.
+- [ ] Dépôt `unytics/terraform` : le `terraform.tfstate` est commité, sans backend distant ; passer à un backend GCS.
 
 ---
 
@@ -223,7 +275,7 @@ Pour toutes :
 | Étape | Contenu | Charge |
 |---|---|---|
 | 1 | Mesurer (§1) | 1 jour |
-| 2 | Retirer ou réparer le cassé et le risqué : IA (§2.1), données sensibles (§2.2), `run_python`, `sleep`, fonctions internes (§5), Teams (§3) | 2 jours |
+| 2 | Retirer ce qui n'est pas utilisé (zéro appel, Airbyte, IA : §1.1, §2.1, §3), réparer ou retirer le cassé (`geocode`, `send_slack_message`, Teams...), retirer le risqué (données sensibles, `run_python`), datasets temporaires et scheduled queries (§5.1) | 2 à 3 jours |
 | 3 | Lint vert, uv, dépendances, versions (§6.1, §6.2, une partie de §6.3) | 1 à 2 jours |
 | 4 | Pages : titres et descriptions des 30 premières, section « natif », page d'accueil, liens croisés, `llms.txt` (§7) | 2 à 3 jours |
 | 5 | Dépréciations SQL (§2.3, §2.4), vérification des fonctions externes (§3), tickets | Au fil de l'eau, 1 jour par mois |
