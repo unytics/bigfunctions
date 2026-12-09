@@ -106,17 +106,25 @@ def deploy(bigfunction, project, dataset, config, parallel):
         bigfunctions = bf.BIGFUNCTIONS
 
     for name in bigfunctions:
-        # The first dataset builds what is shared (Cloud Run image), then the
-        # other datasets are deployed in parallel.
-        first_dataset, *other_datasets = datasets
-        bf.BigFunction(name, project=project, dataset=first_dataset).deploy()
-        if not other_datasets:
+        functions = [bf.BigFunction(name, project=project, dataset=dataset) for dataset in datasets]
+        cloud_run_regions = None
+        if functions[0].config['type'] == 'function_py':
+            # A Python function is served by one Cloud Run service, deployed once for all
+            # datasets: multi-region if their datasets are in several regions.
+            with concurrent.futures.ThreadPoolExecutor(max_workers=parallel) as pool:
+                cloud_run_regions = sorted(set(pool.map(lambda function: function.cloud_run_location, functions)))
+
+        # The first dataset deploys what is shared (Cloud Run service, npm packages),
+        # then the other datasets are deployed in parallel.
+        first_function, *other_functions = functions
+        first_function.deploy(cloud_run_regions=cloud_run_regions)
+        if not other_functions:
             continue
         failures = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=parallel) as pool:
             futures = {
-                pool.submit(bf.BigFunction(name, project=project, dataset=dataset).deploy): dataset
-                for dataset in other_datasets
+                pool.submit(function.deploy, cloud_run_regions=cloud_run_regions): function.dataset_name
+                for function in other_functions
             }
             for future in concurrent.futures.as_completed(futures):
                 try:

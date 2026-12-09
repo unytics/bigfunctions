@@ -1,3 +1,5 @@
+import hashlib
+import json
 import math
 import os
 import shutil
@@ -250,15 +252,22 @@ class Storage:
         blob.upload_from_filename(source_filename)
 
 
-# Cloud Run deploys of this run (`bigfun deploy`), shared by the threads
-# deploying the datasets of a function in parallel.
+# Cloud Run services deployed during this run (`bigfun deploy`), shared by the
+# threads deploying the datasets of a function in parallel.
 _CLOUD_RUN_LOCK = threading.Lock()
-_CLOUD_RUN_DEPLOY_LOCKS: dict[tuple[str, str], threading.Lock] = {}  # (service, region) -> lock
-_CLOUD_RUN_DEPLOYED: set[tuple[str, str]] = set()  # (service, region) deployed
-_CLOUD_RUN_IMAGES: dict[str, str] = {}  # service -> image built
+_CLOUD_RUN_DEPLOY_LOCKS: dict[str, threading.Lock] = {}  # service -> lock
+_CLOUD_RUN_DEPLOYED: set[str] = set()  # services deployed
 
 
 class CloudRun:
+    """Cloud Run service `service` seen from `region`.
+
+    - Deployed in a single region: regular regional service, built from source.
+    - Deployed in several regions: multi-region service (one service, one image,
+      one deploy for all regions). Its regional services are read-only: their
+      URL and IAM are still read and set per region.
+    """
+
     def __init__(self, service, project, region):
         self.service = service
         self.project = project
@@ -267,12 +276,12 @@ class CloudRun:
     def exec(self, command, options=None):
         if shutil.which('gcloud') is None:
             handle_error('`gcloud` is not installed while needed to deploy a Remote Function.')
+        options = options or {}
         gcloud = "gcloud"
         if "gcloud-version" in options:
             gcloud = "gcloud " + options['gcloud-version']
             del options['gcloud-version']
         command = gcloud + " run " + command + " " + self.service
-        options = options or {}
         if 'regions' not in options:
             options["region"] = self.region
         options["project"] = self.project
@@ -280,24 +289,26 @@ class CloudRun:
         command += options_str
         return exec(command)
 
-    def deploy(self, source_folder, options):
-        """Deploy the service in `self.region`.
+    def deploy(self, source_folder, options, regions=None):
+        """Deploy the service, once per run.
 
-        The container image is built once per run: the first deploy of a service
-        builds it from `source_folder`, the next ones (other regions) deploy the
-        same image, without a new build.
+        `regions`: all the regions of the datasets deployed in this run. With
+        more than one region (or if the service is already a multi-region
+        service), a multi-region service is deployed, covering these regions
+        and the ones it already has. Otherwise a regular regional service is
+        deployed in `self.region`.
         """
-        key = (self.service, self.region)
         with _CLOUD_RUN_LOCK:
-            lock = _CLOUD_RUN_DEPLOY_LOCKS.setdefault(key, threading.Lock())
+            lock = _CLOUD_RUN_DEPLOY_LOCKS.setdefault(self.service, threading.Lock())
         with lock:
-            if key in _CLOUD_RUN_DEPLOYED:
-                # e.g. datasets `eu` and `europe_west1` share the service of europe-west1
+            if self.service in _CLOUD_RUN_DEPLOYED:
                 return
-            self._deploy(source_folder, options)
-            _CLOUD_RUN_DEPLOYED.add(key)
+            regions = set(regions or []) | {self.region}
+            regions |= set(self.multi_region_service_regions or [])
+            self._deploy(source_folder, options, sorted(regions))
+            _CLOUD_RUN_DEPLOYED.add(self.service)
 
-    def _deploy(self, source_folder, options):
+    def _deploy(self, source_folder, options, regions):
         options = {
             **{
                 "max-instances": 20,
@@ -311,39 +322,42 @@ class CloudRun:
             },
             **{k.replace("_", "-"): v for k, v in options.items()},
         }
+        # Regions come from the datasets deployed, no more from the function yaml
+        options.pop("regions", None)
 
-        if 'regions' in options:
-            # Multi-region service: one deploy serves all its regions
-            if self.service in _CLOUD_RUN_IMAGES:
-                return
-            print_info(f"Deploy Cloud Run service `{self.service}` in regions {options['regions']}")
-            image = f'{self.region}-docker.pkg.dev/{self.project}/cloud-run-source-deploy/{self.service}:latest'
-            exec(f'gcloud builds submit --tag {image} --region {self.region}  --project {self.project} {source_folder}/')
-            options['image'] = image
-            self.exec("deploy", options=options)
-            _CLOUD_RUN_IMAGES[self.service] = image
-            return
-
-        image = _CLOUD_RUN_IMAGES.get(self.service)
-        if image:
-            print_info(f"Deploy Cloud Run service `{self.service}` in {self.region} (image already built: {image})")
-            options['image'] = image
-            self.exec("deploy", options=options)
-        else:
+        if regions == [self.region]:
             print_info(f"Build and deploy Cloud Run service `{self.service}` in {self.region}")
             options["source"] = source_folder
-            self.exec("deploy", options=options)
-            _CLOUD_RUN_IMAGES[self.service] = self.image
+        else:
+            print_info(f"Build and deploy multi-region Cloud Run service `{self.service}` in {len(regions)} regions: {', '.join(regions)}")
+            options["image"] = self._build_image(source_folder)
+            options["regions"] = ",".join(regions)
+        self.exec("deploy", options=options)
+
+    def _build_image(self, source_folder):
+        """Build the image of `source_folder`, tagged with the hash of its content."""
+        content_hash = hashlib.sha256()
+        for filename in sorted(os.listdir(source_folder)):
+            content_hash.update(filename.encode())
+            with open(f"{source_folder}/{filename}", "rb") as file:
+                content_hash.update(file.read())
+        tag = content_hash.hexdigest()[:16]
+        image = f"{self.region}-docker.pkg.dev/{self.project}/cloud-run-source-deploy/{self.service}:{tag}"
+        exec(f"gcloud builds submit --tag {image} --region {self.region} --project {self.project} {source_folder}/")
+        return image
 
     @property
-    def image(self):
-        return self.exec(
-            "services describe",
-            options={
-                "platform": "managed",
-                "format": '"value(spec.template.spec.containers[0].image)"',
-            },
+    def multi_region_service_regions(self):
+        """Regions of the multi-region service `service`, None if there is none."""
+        result = subprocess.run(
+            f"gcloud run multi-region-services describe {self.service} --project {self.project} --format json",
+            shell=True, capture_output=True, text=True,
         )
+        if result.returncode != 0:
+            return None
+        annotations = json.loads(result.stdout).get("metadata", {}).get("annotations", {})
+        regions = annotations.get("run.googleapis.com/regions", "")
+        return [region for region in regions.split(",") if region] or None
 
     @property
     def url(self):
