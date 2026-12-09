@@ -18,6 +18,34 @@ bucket_js_dependencies: bigfunctions_js_libs
 
 repo_url: https://github.com/unytics/bigfunctions
 
+# Cloud Run settings of every python function (any `gcloud run deploy` flag).
+cloud_run:
+  service_account: bigfunction@bigfunctions.iam.gserviceaccount.com
+
+# Per-function settings, applied OVER the function's yaml. Used for the
+# functions that write into the users' own resources: users granted access to
+# the service account below, so its email must never change.
+function_overrides:
+  # users grant publish permission on their topic to this account
+  export_to_pubsub:
+    cloud_run:
+      service_account: 749389685934-compute@developer.gserviceaccount.com
+  # users grant the datastore user role in their project to this account
+  export_to_datastore:
+    cloud_run:
+      service_account: 749389685934-compute@developer.gserviceaccount.com
+  # users share their Google Sheet with this account
+  upload_to_gsheet:
+    cloud_run:
+      service_account: 749389685934-compute@developer.gserviceaccount.com
+  # users grant data-editor on their destination dataset to this account
+  load_file_into_temp_dataset:
+    cloud_run:
+      service_account: load-file@bigfunctions.iam.gserviceaccount.com
+  load_duckdb_database_into_temp_dataset:
+    cloud_run:
+      service_account: load-file@bigfunctions.iam.gserviceaccount.com
+
 quotas:
   # Shown to users who hit a quota (python functions).
   contact: contact@unytics.io

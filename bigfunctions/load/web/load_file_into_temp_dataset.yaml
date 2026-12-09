@@ -151,4 +151,3 @@ quotas:
 cloud_run:
   memory: 2048Mi
   concurrency: 1
-  service_account: load-file@bigfunctions.iam.gserviceaccount.com

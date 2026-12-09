@@ -558,6 +558,18 @@ select PROJECT.DATASET.faker("name", "it_IT")
     The arguments defined in `config.yaml` will be overridden by the arguments (if defined)
     in the function yaml files.
 
+    To set parameters for one function only without editing its yaml file, use the
+    `function_overrides` field of `config.yaml`. Its values are applied over the function yaml:
+
+    ```yaml
+    cloud_run:
+      service_account: my-functions@my-project.iam.gserviceaccount.com
+    function_overrides:
+      upload_to_gsheet:
+        cloud_run:
+          service_account: gsheet-writer@my-project.iam.gserviceaccount.com
+    ```
+
 
 ??? note "How to change the cloud run service account for python functions?"
 

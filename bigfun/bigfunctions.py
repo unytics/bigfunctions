@@ -1,4 +1,5 @@
 import concurrent.futures
+import copy
 import functools
 import glob
 import os
@@ -89,9 +90,21 @@ class BigFunction:
     @property
     def config(self):
         if self._config is None:
+            # deepcopy: merge_dict modifies its first argument in place, so the
+            # nested dicts of config.yaml (`cloud_run`, `quotas`...) must not
+            # be shared between the functions deployed in the same process.
+            default_config = copy.deepcopy(DEFAULT_CONFIG)
+            # `function_overrides` of config.yaml: per-function settings,
+            # applied over the function's yaml (e.g. a specific service account).
+            function_overrides = default_config.pop('function_overrides', None) or {}
             self._config = functools.reduce(
                 merge_dict,
-                [dict(DEFAULT_CONFIG), self.config_from_file, self.config_override]
+                [
+                    default_config,
+                    copy.deepcopy(self.config_from_file),
+                    function_overrides.get(self.name) or {},
+                    self.config_override,
+                ]
             )
             self._config['name'] = self.name
             self._config['filename'] = self.filename
