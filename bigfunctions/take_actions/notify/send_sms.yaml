@@ -45,6 +45,3 @@ secrets:
   - name: twilio_credentials
     description: "Twilio credentials with following format: <YOUR_ACCOUNT_SID>:<YOUR_AUTH_TOKEN>"
     documentation_link: https://www.twilio.com/docs/sms/api#sms-api-authentication
-quotas:
-  max_rows_per_query: 1
-  max_rows_per_user_per_day: 1
