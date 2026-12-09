@@ -1,0 +1,38 @@
+# Configuration used to deploy the PUBLIC BigFunctions (project `bigfunctions`).
+#
+# The workflow `.github/workflows/deploy_functions.yml` copies this file to
+# `config.yaml` before running `bigfun deploy`. To deploy from your machine:
+# `cp config.bigfunctions.yaml config.yaml` (config.yaml is git-ignored).
+#
+# Every key here is a default for every function: it is deep-merged with the
+# function's yaml (`quotas`, `cloud_run`...), the function's yaml winning.
+
+project: bigfunctions
+
+# The 39 public datasets, one per BigQuery region (same list as the
+# Terraform of the public datasets, unytics/terraform: generate_terraform.py).
+dataset: eu,us,asia_east1,asia_east2,asia_northeast1,asia_northeast2,asia_northeast3,asia_south1,asia_south2,asia_southeast1,asia_southeast2,australia_southeast1,australia_southeast2,europe_central2,europe_north1,europe_southwest1,europe_west1,europe_west2,europe_west3,europe_west4,europe_west6,europe_west8,europe_west9,europe_west12,me_central1,me_west1,northamerica_northeast1,northamerica_northeast2,southamerica_east1,southamerica_west1,us_central1,us_east1,us_east4,us_east5,us_south1,us_west1,us_west2,us_west3,us_west4
+
+# Bucket hosting the bundled npm packages of javascript functions.
+bucket_js_dependencies: bigfunctions_js_libs
+
+repo_url: https://github.com/unytics/bigfunctions
+
+quotas:
+  # Shown to users who hit a quota (python functions).
+  contact: contact@unytics.io
+  # Store calls in Datastore to enforce `max_rows_per_user_per_day`.
+  backend: datastore
+
+# Shown in the documentation of functions with secrets. The private key is in
+# Secret Manager (secret `bigfunctions_private_key`), never here.
+public_key_to_encrypt_secrets: |
+  -----BEGIN PUBLIC KEY-----
+  MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsgotixwX/WsbKxeT3sef
+  z6acpTomZEYOBJzIRLtcHyxzyMEuMN9iYF32l4t6K70b+38mLIO7K6LkZj/nnhrF
+  UuPfAKme5R2Y4FqtJVSzplCmZc2/274eanIGi6BZ+kHOoc+eJTOEi3Wzp/EQ77iG
+  bC9tD/0ZkXYdXzPHcJT0dOFHIV6wpLr2i251NAIDTI4CV1afqhxU313f5Wrw+pYa
+  eUh2/v6KtvmLRQb3P4EUytQF7pBYx8kRGMLvmFja5Gg8Xj3XhXXsdjUkmAYumRDl
+  HkUeB62F+TO1oOfTrwBAKRh8WfHJOyfDJyNw1EndZ4bz28ODxth4r+phaaSE+53y
+  WQIDAQAB
+  -----END PUBLIC KEY-----

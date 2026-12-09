@@ -39,7 +39,7 @@ def handle_error(msg, details=""):
     click.echo(click.style(f"ERROR: {msg}", fg="red"))
     if details:
         click.echo(click.style(f"ERROR_DETAILS: {details}", fg="red"))
-    sys.exit()
+    sys.exit(1)
 
 
 def merge_dict(a: dict, b: dict, path=[]):
