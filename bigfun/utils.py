@@ -253,9 +253,9 @@ class Storage:
 # Cloud Run deploys of this run (`bigfun deploy`), shared by the threads
 # deploying the datasets of a function in parallel.
 _CLOUD_RUN_LOCK = threading.Lock()
-_CLOUD_RUN_DEPLOY_LOCKS = {}  # (service, region) -> lock
-_CLOUD_RUN_DEPLOYED = set()  # (service, region) deployed
-_CLOUD_RUN_IMAGES = {}  # service -> image built
+_CLOUD_RUN_DEPLOY_LOCKS: dict[tuple[str, str], threading.Lock] = {}  # (service, region) -> lock
+_CLOUD_RUN_DEPLOYED: set[tuple[str, str]] = set()  # (service, region) deployed
+_CLOUD_RUN_IMAGES: dict[str, str] = {}  # service -> image built
 
 
 class CloudRun:
