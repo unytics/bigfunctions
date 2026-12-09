@@ -6,7 +6,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
 import urllib.request
 
 import click
@@ -252,13 +251,6 @@ class Storage:
         blob.upload_from_filename(source_filename)
 
 
-# Cloud Run services deployed during this run (`bigfun deploy`), shared by the
-# threads deploying the datasets of a function in parallel.
-_CLOUD_RUN_LOCK = threading.Lock()
-_CLOUD_RUN_DEPLOY_LOCKS: dict[str, threading.Lock] = {}  # service -> lock
-_CLOUD_RUN_DEPLOYED: set[str] = set()  # services deployed
-
-
 class CloudRun:
     """Cloud Run service `service` seen from `region`.
 
@@ -290,23 +282,16 @@ class CloudRun:
         return exec(command)
 
     def deploy(self, source_folder, options, regions=None):
-        """Deploy the service, once per run.
+        """Deploy the service.
 
-        `regions`: all the regions of the datasets deployed in this run. With
-        more than one region (or if the service is already a multi-region
-        service), a multi-region service is deployed, covering these regions
-        and the ones it already has. Otherwise a regular regional service is
-        deployed in `self.region`.
+        `regions`: regions where the service must run. With more than one region
+        (or if the service is already a multi-region service), a multi-region
+        service is deployed, covering these regions and the ones it already has.
+        Otherwise a regular regional service is deployed in `self.region`.
         """
-        with _CLOUD_RUN_LOCK:
-            lock = _CLOUD_RUN_DEPLOY_LOCKS.setdefault(self.service, threading.Lock())
-        with lock:
-            if self.service in _CLOUD_RUN_DEPLOYED:
-                return
-            regions = set(regions or []) | {self.region}
-            regions |= set(self.multi_region_service_regions or [])
-            self._deploy(source_folder, options, sorted(regions))
-            _CLOUD_RUN_DEPLOYED.add(self.service)
+        regions = set(regions or []) | {self.region}
+        regions |= set(self.multi_region_service_regions or [])
+        self._deploy(source_folder, options, sorted(regions))
 
     def _deploy(self, source_folder, options, regions):
         options = {
@@ -416,13 +401,9 @@ def build_and_upload_npm_package(npm_package, bucket, project):
         folder = folder.replace("\\", "/")
         output_filename = f'{npm_package.replace("/", ".")}.min.js'
         storage_filename = f"gs://{bucket}/{output_filename}"
-        if storage_filename in os.environ:
-            # This npm package has already been built and uploaded, let's use it
-            return storage_filename
         print_info(f"Starting to build and upload npm package {npm_package}")
         build_npm_package(npm_package, output_filename, folder)
         Storage(project).upload(f"{folder}/{output_filename}", storage_filename)
-        os.environ[storage_filename] = "uploaded"
         return storage_filename
 
 

@@ -186,27 +186,26 @@ class BigFunction:
     def deploy_to_datasets(cls, name, project, datasets, parallel=8):
         """Deploy bigfunction `name` in each of `datasets` of `project`.
 
-        A Python function is served by one Cloud Run service, deployed once for
-        all the datasets: a multi-region service if the datasets are in several
-        regions (see `CloudRun.deploy`). The first dataset deploys what is shared
-        (Cloud Run service, npm packages), then the other datasets are deployed
-        in parallel, `parallel` at a time. Failures are reported together at the end.
+        1. What all the datasets share is deployed once: npm packages (javascript
+           functions) and the Cloud Run service (Python functions). The service is
+           deployed in the regions of all the datasets: a multi-region service if
+           there are several (see `CloudRun.deploy`).
+        2. Then the function is created in each dataset, `parallel` datasets at a
+           time. Failures are reported together at the end.
         """
         functions = [cls(name, project=project, dataset=dataset) for dataset in datasets]
+        first_function = functions[0]
         cloud_run_regions = None
-        if functions[0].config['type'] == 'function_py':
+        if first_function.config['type'] == 'function_py':
             with concurrent.futures.ThreadPoolExecutor(max_workers=parallel) as pool:
                 cloud_run_regions = sorted(set(pool.map(lambda function: function.cloud_run_location, functions)))
+        shared_config = first_function._deploy_shared_resources(cloud_run_regions)
 
-        first_function, *other_functions = functions
-        first_function.deploy(cloud_run_regions=cloud_run_regions)
-        if not other_functions:
-            return
         failures = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=parallel) as pool:
             futures = {
-                pool.submit(function.deploy, cloud_run_regions=cloud_run_regions): function.dataset_name
-                for function in other_functions
+                pool.submit(function._deploy_in_dataset, shared_config): function.dataset_name
+                for function in functions
             }
             for future in concurrent.futures.as_completed(futures):
                 try:
@@ -216,17 +215,33 @@ class BigFunction:
         if failures:
             handle_error(f'Deploy of `{name}` failed in datasets: ' + ', '.join(sorted(failures)))
 
-    def deploy(self, cloud_run_regions=None):
-        """`cloud_run_regions`: Cloud Run regions of all the datasets deployed in this run."""
+    def deploy(self):
+        """Deploy the function in its dataset only."""
+        self.deploy_to_datasets(self.name, self.project, [self.dataset_name])
+
+    def _deploy_shared_resources(self, cloud_run_regions=None):
+        """Deploy what all datasets share. Return the config it gives to each dataset."""
         self.config['dataset_location'] = self.dataset.location
+        shared_config = {}
         if 'npm_packages' in self.config:
-            self._deploy_npm_packages()
+            shared_config['js_libraries_urls'] = self._deploy_npm_packages()
         if self.config['type'] == 'function_py':
-            self._deploy_cloud_run(cloud_run_regions)
+            with tempfile.TemporaryDirectory() as folder:
+                self._create_folder_with_cloudrun_code(folder)
+                cloud_run = CloudRun(self.cloud_run_service, self.project, self.cloud_run_location)
+                cloud_run.deploy(folder, self.config.get('cloud_run', {}), regions=cloud_run_regions)
+        return shared_config
+
+    def _deploy_in_dataset(self, shared_config):
+        """Create the function in its dataset, once the shared resources are deployed."""
+        self.config.update(shared_config)
+        self.config['dataset_location'] = self.dataset.location
+        if self.config['type'] == 'function_py':
+            self._connect_to_cloud_run()
         template_file = f'{TEMPLATE_FOLDER}/{self.config["type"]}.sql'
         template = jinja2.Template(open(template_file, encoding='utf-8').read())
         query = template.render(**self.config)
-        print_info('Creating function in dataset')
+        print_info(f'Creating function in dataset {self.dataset_name}')
         self.bigquery.query(query, location=self.location)
         print_success(f'successfully created {self.project}.{self.dataset_name}.{self.name}')
 
@@ -264,33 +279,31 @@ class BigFunction:
     def _deploy_npm_packages(self):
         if 'bucket_js_dependencies' not in self.config:
             handle_error('Please provide the name of the cloud storage bucket to host js dependencies. The bucket name must be set in config as a variable named: `bucket_js_dependencies`. You must have objectAdmin permissions on it to create or replace files. The users of your function must have read access')
-        self.config['js_libraries_urls'] = [
+        return [
             build_and_upload_npm_package(npm_package, self.config['bucket_js_dependencies'], self.project)
             for npm_package in self.config['npm_packages']
         ]
 
     @property
+    def cloud_run_service(self):
+        return 'bf-' + self.name.replace("_", "-")
+
+    @property
     def cloud_run_location(self):
         return {'EU': 'europe-west1', 'US': 'us-west1'}.get(self.location, self.location)
 
-    def _deploy_cloud_run(self, cloud_run_regions=None):
-        cloud_run_service = 'bf-' + self.name.replace("_", "-")
-        cloud_run_location = self.cloud_run_location
-        with tempfile.TemporaryDirectory() as folder:
-            remote_connection = self.bigquery.get_or_create_remote_connection(self.project, self.dataset.location, REMOTE_CONNECTION_NAME)
-            self.bigquery.set_remote_connection_users(remote_connection.name, self.dataset.users)
-
-            self._create_folder_with_cloudrun_code(folder)
-            cloud_run = CloudRun(cloud_run_service, self.project, cloud_run_location)
-            cloud_run.deploy(folder, self.config.get('cloud_run', {}), regions=cloud_run_regions)
-            cloud_run.add_invoker_permission(f'serviceAccount:{remote_connection.cloud_resource.service_account_id}')
-
-            self.config['remote_endpoint'] = cloud_run.url
-            self.config['remote_connection'] = re.sub(
-                r"projects/(\d+)/locations/([\w-]+)/connections/([\w-]+)",
-                r"\g<1>.\g<2>.\g<3>",
-                remote_connection.name,
-            )
+    def _connect_to_cloud_run(self):
+        """Let the BigQuery remote connection of the dataset's region call the Cloud Run service of the region."""
+        remote_connection = self.bigquery.get_or_create_remote_connection(self.project, self.dataset.location, REMOTE_CONNECTION_NAME)
+        self.bigquery.set_remote_connection_users(remote_connection.name, self.dataset.users)
+        cloud_run = CloudRun(self.cloud_run_service, self.project, self.cloud_run_location)
+        cloud_run.add_invoker_permission(f'serviceAccount:{remote_connection.cloud_resource.service_account_id}')
+        self.config['remote_endpoint'] = cloud_run.url
+        self.config['remote_connection'] = re.sub(
+            r"projects/(\d+)/locations/([\w-]+)/connections/([\w-]+)",
+            r"\g<1>.\g<2>.\g<3>",
+            remote_connection.name,
+        )
 
     def _create_folder_with_cloudrun_code(self, folder):
         print_info(f'Creating folder with Cloud Run code `{folder}`')
