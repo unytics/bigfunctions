@@ -53,5 +53,6 @@ requirements:
   google-cloud-pubsub
 cloud_run:
   concurrency: 16
+  service_account: 749389685934-compute@developer.gserviceaccount.com
 quotas:
   max_rows_per_user_per_day: 10000000

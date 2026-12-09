@@ -18,6 +18,13 @@ bucket_js_dependencies: bigfunctions_js_libs
 
 repo_url: https://github.com/unytics/bigfunctions
 
+# Cloud Run settings of every python function (any `gcloud run deploy` flag).
+# A function yaml overrides them: the functions writing into the users' own
+# resources keep their own service account in their yaml (users granted
+# access to that exact email).
+cloud_run:
+  service_account: bigfunction@bigfunctions.iam.gserviceaccount.com
+
 quotas:
   # Shown to users who hit a quota (python functions).
   contact: contact@unytics.io
