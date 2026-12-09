@@ -181,12 +181,13 @@ class BigFunction:
         command = f'uv run --no-project  {requirements}  {code_filename}'
         os.system(command)
 
-    def deploy(self):
+    def deploy(self, cloud_run_regions=None):
+        """`cloud_run_regions`: Cloud Run regions of all the datasets deployed in this run."""
         self.config['dataset_location'] = self.dataset.location
         if 'npm_packages' in self.config:
             self._deploy_npm_packages()
         if self.config['type'] == 'function_py':
-            self._deploy_cloud_run()
+            self._deploy_cloud_run(cloud_run_regions)
         template_file = f'{TEMPLATE_FOLDER}/{self.config["type"]}.sql'
         template = jinja2.Template(open(template_file, encoding='utf-8').read())
         query = template.render(**self.config)
@@ -233,16 +234,20 @@ class BigFunction:
             for npm_package in self.config['npm_packages']
         ]
 
-    def _deploy_cloud_run(self):
+    @property
+    def cloud_run_location(self):
+        return {'EU': 'europe-west1', 'US': 'us-west1'}.get(self.location, self.location)
+
+    def _deploy_cloud_run(self, cloud_run_regions=None):
         cloud_run_service = 'bf-' + self.name.replace("_", "-")
-        cloud_run_location = {'EU': 'europe-west1', 'US': 'us-west1'}.get(self.dataset.location, self.dataset.location)
+        cloud_run_location = self.cloud_run_location
         with tempfile.TemporaryDirectory() as folder:
             remote_connection = self.bigquery.get_or_create_remote_connection(self.project, self.dataset.location, REMOTE_CONNECTION_NAME)
             self.bigquery.set_remote_connection_users(remote_connection.name, self.dataset.users)
 
             self._create_folder_with_cloudrun_code(folder)
             cloud_run = CloudRun(cloud_run_service, self.project, cloud_run_location)
-            cloud_run.deploy(folder, self.config.get('cloud_run', {}))
+            cloud_run.deploy(folder, self.config.get('cloud_run', {}), regions=cloud_run_regions)
             cloud_run.add_invoker_permission(f'serviceAccount:{remote_connection.cloud_resource.service_account_id}')
 
             self.config['remote_endpoint'] = cloud_run.url
