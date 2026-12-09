@@ -1,0 +1,127 @@
+name: deploy functions
+
+# Deploys public BigFunctions to the `bigfunctions` project, with
+# `config.bigfunctions.yaml`. Run it from the Actions tab
+# ("Run workflow"), on branch main.
+#
+# Only the GitHub user `unytics` can deploy: the `check` job refuses any
+# other actor, and Google Cloud itself only accepts this repository, branch
+# main, environment `deploy-functions` and actor `unytics` (Workload
+# Identity Federation, see unytics/terraform: bigfunctions/github_deploy.tf).
+#
+# Needs the repository variables GCP_WORKLOAD_IDENTITY_PROVIDER and
+# GCP_DEPLOY_SERVICE_ACCOUNT (outputs of that Terraform).
+
+on:
+  workflow_dispatch:
+    inputs:
+      functions:
+        description: "Functions to deploy, comma-separated (e.g. send_mail,exchange_rate)"
+        required: true
+        type: string
+      datasets:
+        description: "Datasets, comma-separated (e.g. eu,us). Empty: the 39 datasets of config.bigfunctions.yaml"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  # One deployment at a time: two runs must not deploy the same Cloud Run service together.
+  group: deploy-functions
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      functions: ${{ steps.plan.outputs.functions }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Only unytics, only on main
+        if: github.actor != 'unytics' || github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Only the GitHub user unytics can deploy, from branch main (actor: $GITHUB_ACTOR, ref: $GITHUB_REF)"
+          exit 1
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - name: Validate inputs and plan the jobs
+        id: plan
+        env:
+          FUNCTIONS: ${{ inputs.functions }}
+          DATASETS: ${{ inputs.datasets }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, pathlib, re, sys, yaml
+
+          config = yaml.safe_load(open('config.bigfunctions.yaml'))
+          known_datasets = [d.strip() for d in config['dataset'].split(',')]
+          known_functions = {p.stem for p in pathlib.Path('bigfunctions').rglob('*.yaml')}
+
+          functions = [f.strip() for f in os.environ['FUNCTIONS'].split(',') if f.strip()]
+          datasets = [d.strip() for d in os.environ['DATASETS'].split(',') if d.strip()] or known_datasets
+
+          errors = []
+          errors += [f'unknown function: {f}' for f in functions if f not in known_functions or not re.fullmatch(r'\w+', f)]
+          errors += [f'unknown dataset: {d}' for d in datasets if d not in known_datasets]
+          if not functions:
+              errors.append('no function given')
+          for error in errors:
+              print(f'::error::{error}')
+          if errors:
+              sys.exit(1)
+
+          # Datasets whose functions share a Cloud Run region (eu and europe_west1,
+          # us and us_west1) go to the same job, so that one Cloud Run service is
+          # never deployed by two jobs at the same time.
+          def cloud_run_region(dataset):
+              return {'eu': 'europe-west1', 'us': 'us-west1'}.get(dataset, dataset.replace('_', '-'))
+
+          groups = {}
+          for dataset in datasets:
+              groups.setdefault(cloud_run_region(dataset), []).append(dataset)
+          matrix = {'include': [{'region': region, 'datasets': ','.join(ds)} for region, ds in groups.items()]}
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"functions={','.join(functions)}\n")
+              out.write(f'matrix={json.dumps(matrix)}\n')
+          print('functions:', ', '.join(functions))
+          print('jobs:', json.dumps(matrix, indent=2))
+          EOF
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: deploy-functions
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    name: deploy (${{ matrix.datasets }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Install bigfun
+        run: pip install -e .
+      - name: Deploy
+        env:
+          FUNCTIONS: ${{ needs.check.outputs.functions }}
+          DATASETS: ${{ matrix.datasets }}
+        run: |
+          cp config.bigfunctions.yaml config.yaml
+          bigfun deploy "$FUNCTIONS" --dataset "$DATASETS"
