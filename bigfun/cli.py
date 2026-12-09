@@ -1,3 +1,4 @@
+import concurrent.futures
 import multiprocessing
 import os
 
@@ -90,7 +91,8 @@ def test(bigfunction, config):
 @click.option('--project', help='Google Cloud project where the function will be deployed')
 @click.option('--dataset', help='BigQuery dataset name where the function will be deployed')
 @click.option('--config', default='config.yaml', help='Path to the config file')
-def deploy(bigfunction, project, dataset, config):
+@click.option('--parallel', default=8, show_default=True, help='Number of datasets deployed at the same time')
+def deploy(bigfunction, project, dataset, config, parallel):
     """
     Deploy BIGFUNCTION
 
@@ -104,20 +106,25 @@ def deploy(bigfunction, project, dataset, config):
         bigfunctions = bf.BIGFUNCTIONS
 
     for name in bigfunctions:
-        for dataset in datasets:
-            bigfunction = bf.BigFunction(name, project=project, dataset=dataset)
-            bigfunction.deploy()
-        # bigfunction = bf.BigFunction(name, project=project, dataset=datasets[0])
-        # bigfunction.deploy()
-        # if len(datasets) > 1:
-        #     with multiprocessing.Pool(processes=8) as pool:
-        #         pool.map(
-        #             bf.BigFunction.deploy,
-        #             [
-        #                 bf.BigFunction(name, project=project, dataset=dataset)
-        #                 for dataset in datasets[1:]
-        #             ]
-        #         )
+        # The first dataset builds what is shared (Cloud Run image), then the
+        # other datasets are deployed in parallel.
+        first_dataset, *other_datasets = datasets
+        bf.BigFunction(name, project=project, dataset=first_dataset).deploy()
+        if not other_datasets:
+            continue
+        failures = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=parallel) as pool:
+            futures = {
+                pool.submit(bf.BigFunction(name, project=project, dataset=dataset).deploy): dataset
+                for dataset in other_datasets
+            }
+            for future in concurrent.futures.as_completed(futures):
+                try:
+                    future.result()
+                except BaseException as e:
+                    failures.append(f'{futures[future]} ({e!r})')
+        if failures:
+            utils.handle_error(f'Deploy of `{name}` failed in datasets: ' + ', '.join(sorted(failures)))
 
 
 @cli.command()

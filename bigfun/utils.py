@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import urllib.request
 
 import click
@@ -249,6 +250,14 @@ class Storage:
         blob.upload_from_filename(source_filename)
 
 
+# Cloud Run deploys of this run (`bigfun deploy`), shared by the threads
+# deploying the datasets of a function in parallel.
+_CLOUD_RUN_LOCK = threading.Lock()
+_CLOUD_RUN_DEPLOY_LOCKS = {}  # (service, region) -> lock
+_CLOUD_RUN_DEPLOYED = set()  # (service, region) deployed
+_CLOUD_RUN_IMAGES = {}  # service -> image built
+
+
 class CloudRun:
     def __init__(self, service, project, region):
         self.service = service
@@ -272,11 +281,23 @@ class CloudRun:
         return exec(command)
 
     def deploy(self, source_folder, options):
-        if self.service in os.environ:
-            # This service has already been deployed
-            return
+        """Deploy the service in `self.region`.
 
-        print_info(f"Deploy Cloud Run service `{self.service}`")
+        The container image is built once per run: the first deploy of a service
+        builds it from `source_folder`, the next ones (other regions) deploy the
+        same image, without a new build.
+        """
+        key = (self.service, self.region)
+        with _CLOUD_RUN_LOCK:
+            lock = _CLOUD_RUN_DEPLOY_LOCKS.setdefault(key, threading.Lock())
+        with lock:
+            if key in _CLOUD_RUN_DEPLOYED:
+                # e.g. datasets `eu` and `europe_west1` share the service of europe-west1
+                return
+            self._deploy(source_folder, options)
+            _CLOUD_RUN_DEPLOYED.add(key)
+
+    def _deploy(self, source_folder, options):
         options = {
             **{
                 "max-instances": 20,
@@ -292,15 +313,37 @@ class CloudRun:
         }
 
         if 'regions' in options:
-            # Multi-region deploy needs to build first the image
+            # Multi-region service: one deploy serves all its regions
+            if self.service in _CLOUD_RUN_IMAGES:
+                return
+            print_info(f"Deploy Cloud Run service `{self.service}` in regions {options['regions']}")
             image = f'{self.region}-docker.pkg.dev/{self.project}/cloud-run-source-deploy/{self.service}:latest'
             exec(f'gcloud builds submit --tag {image} --region {self.region}  --project {self.project} {source_folder}/')
             options['image'] = image
-        else:
-            options["source"] = source_folder
+            self.exec("deploy", options=options)
+            _CLOUD_RUN_IMAGES[self.service] = image
+            return
 
-        self.exec("deploy", options=options)
-        os.environ[self.service] = 'deployed'
+        image = _CLOUD_RUN_IMAGES.get(self.service)
+        if image:
+            print_info(f"Deploy Cloud Run service `{self.service}` in {self.region} (image already built: {image})")
+            options['image'] = image
+            self.exec("deploy", options=options)
+        else:
+            print_info(f"Build and deploy Cloud Run service `{self.service}` in {self.region}")
+            options["source"] = source_folder
+            self.exec("deploy", options=options)
+            _CLOUD_RUN_IMAGES[self.service] = self.image
+
+    @property
+    def image(self):
+        return self.exec(
+            "services describe",
+            options={
+                "platform": "managed",
+                "format": '"value(spec.template.spec.containers[0].image)"',
+            },
+        )
 
     @property
     def url(self):
