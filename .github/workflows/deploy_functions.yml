@@ -35,15 +35,73 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # One job, like `bigfun deploy` on a laptop: the datasets are deployed one
-  # after the other.
+  # Checks the inputs and splits `functions` into the list of the matrix below.
+  functions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      functions: ${{ steps.check.outputs.functions }}
+    steps:
+      - name: Only unytics, only on main
+        if: github.actor != 'unytics' || github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Only the GitHub user unytics can deploy, from branch main (actor: $GITHUB_ACTOR, ref: $GITHUB_REF)"
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Check the inputs
+        id: check
+        env:
+          FUNCTIONS: ${{ inputs.functions }}
+          DATASETS: ${{ inputs.datasets }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, pathlib, re, sys, yaml
+
+          config = yaml.safe_load(open('config.bigfunctions.yaml'))
+          known_datasets = [d.strip() for d in config['dataset'].split(',')]
+          known_functions = {p.stem for p in pathlib.Path('bigfunctions').rglob('*.yaml')}
+
+          functions = list(dict.fromkeys(f.strip() for f in os.environ['FUNCTIONS'].split(',') if f.strip()))
+          datasets = [d.strip() for d in os.environ['DATASETS'].split(',') if d.strip()]
+
+          errors = []
+          errors += [f'unknown function: {f}' for f in functions if f not in known_functions or not re.fullmatch(r'\w+', f)]
+          errors += [f'unknown dataset: {d}' for d in datasets if d not in known_datasets]
+          if not functions:
+              errors.append('no function given')
+          for error in errors:
+              print(f'::error::{error}')
+          if errors:
+              sys.exit(1)
+          print('functions:', ', '.join(functions))
+          print('datasets:', ', '.join(datasets or known_datasets))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'functions={json.dumps(functions)}\n')
+          EOF
+
+  # One job per function, in parallel: each one is `bigfun deploy <function>`
+  # on the datasets, as on a laptop (one build, one Cloud Run deploy for all
+  # regions, then the datasets in parallel).
   deploy:
+    needs: functions
+    name: deploy (${{ matrix.function }})
     runs-on: ubuntu-latest
     environment: deploy-functions
     permissions:
       contents: read
       id-token: write
-    timeout-minutes: 300
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      # Concurrent Cloud Build builds are limited per project
+      max-parallel: 5
+      matrix:
+        function: ${{ fromJSON(needs.functions.outputs.functions) }}
     steps:
       - name: Only unytics, only on main
         if: github.actor != 'unytics' || github.ref != 'refs/heads/main'
@@ -61,47 +119,19 @@ jobs:
         run: pip install -e .
       - name: Use config.bigfunctions.yaml
         run: cp config.bigfunctions.yaml config.yaml
-      - name: Check the inputs
-        env:
-          FUNCTIONS: ${{ inputs.functions }}
-          DATASETS: ${{ inputs.datasets }}
-        run: |
-          python3 - <<'EOF'
-          import os, pathlib, re, sys, yaml
-
-          config = yaml.safe_load(open('config.yaml'))
-          known_datasets = [d.strip() for d in config['dataset'].split(',')]
-          known_functions = {p.stem for p in pathlib.Path('bigfunctions').rglob('*.yaml')}
-
-          functions = [f.strip() for f in os.environ['FUNCTIONS'].split(',') if f.strip()]
-          datasets = [d.strip() for d in os.environ['DATASETS'].split(',') if d.strip()]
-
-          errors = []
-          errors += [f'unknown function: {f}' for f in functions if f not in known_functions or not re.fullmatch(r'\w+', f)]
-          errors += [f'unknown dataset: {d}' for d in datasets if d not in known_datasets]
-          if not functions:
-              errors.append('no function given')
-          for error in errors:
-              print(f'::error::{error}')
-          if errors:
-              sys.exit(1)
-          print('functions:', ', '.join(functions))
-          print('datasets:', ', '.join(datasets or known_datasets))
-          EOF
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.GCP_DEPLOY_SERVICE_ACCOUNT }}
       - uses: google-github-actions/setup-gcloud@v2
-      - name: Deploy
+      - name: Deploy ${{ matrix.function }}
         env:
-          FUNCTIONS: ${{ inputs.functions }}
+          FUNCTION: ${{ matrix.function }}
           DATASETS: ${{ inputs.datasets }}
         run: |
-          FUNCTIONS=$(echo "$FUNCTIONS" | tr -d ' ')
           DATASETS=$(echo "$DATASETS" | tr -d ' ')
           if [ -n "$DATASETS" ]; then
-            bigfun deploy "$FUNCTIONS" --dataset "$DATASETS"
+            bigfun deploy "$FUNCTION" --dataset "$DATASETS"
           else
-            bigfun deploy "$FUNCTIONS"   # datasets of config.yaml
+            bigfun deploy "$FUNCTION"   # datasets of config.yaml
           fi
