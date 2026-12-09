@@ -10,6 +10,7 @@ import urllib.request
 
 import click
 import google.api_core.exceptions
+import google.api_core.retry
 import google.auth.exceptions
 import google.cloud.bigquery
 import google.cloud.bigquery_connection_v1
@@ -96,6 +97,16 @@ def dataset_access_entry2user(access_entry):
     return f'{entity_type}:{access_entry.entity_id}'
 
 
+# Retry of the calls to the BigQuery Connection API when its quota of requests
+# per minute is exceeded (functions deployed in parallel).
+CONNECTION_API_RETRY = google.api_core.retry.Retry(
+    predicate=google.api_core.retry.if_exception_type(google.api_core.exceptions.ResourceExhausted),
+    initial=5,
+    maximum=60,
+    timeout=600,
+)
+
+
 class BigQuery:
     def __init__(self, project):
         self.project = project
@@ -175,7 +186,7 @@ class BigQuery:
         print_info("Getting remote connection")
         parent = self.bq_connection_client.common_location_path(project, location)
         try:
-            connections = self.bq_connection_client.list_connections(parent=parent)
+            connections = self.bq_connection_client.list_connections(parent=parent, retry=CONNECTION_API_RETRY)
         except google.api_core.exceptions.PermissionDenied as e:
             handle_error("Permission Denied", e.message)
         return next(
@@ -202,8 +213,13 @@ class BigQuery:
         return self.get_remote_connection(project, location, name)
 
     def set_remote_connection_users(self, remote_connection, members):
-        print_info("Set remote connection users to: " + ", ".join(members))
-        policy = self.bq_connection_client.get_iam_policy(resource=remote_connection)
+        """Make `members` the users of the remote connection (shared by all functions of its region).
+
+        The policy is written only if it changes: deploying several functions
+        in parallel would otherwise exceed the write quota of the BigQuery
+        Connection API (writes per minute), which is retried if hit anyway.
+        """
+        policy = self.bq_connection_client.get_iam_policy(resource=remote_connection, retry=CONNECTION_API_RETRY)
         connection_user_binding = next(
             (
                 binding
@@ -212,6 +228,9 @@ class BigQuery:
             ),
             None,
         )
+        if connection_user_binding and set(connection_user_binding.members) == set(members):
+            return
+        print_info("Set remote connection users to: " + ", ".join(members))
         if connection_user_binding:
             connection_user_binding.members[:] = members
         else:
@@ -220,7 +239,8 @@ class BigQuery:
             )
             policy.bindings.append(binding)
         self.bq_connection_client.set_iam_policy(
-            request=dict(resource=remote_connection, policy=policy)
+            request=dict(resource=remote_connection, policy=policy),
+            retry=CONNECTION_API_RETRY,
         )
 
 
