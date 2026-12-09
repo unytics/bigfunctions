@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#- The sitemap of mkdocs, without the pages that ask not to be listed (`robots: noindex` in their front matter, as the notes of /notes/) -#}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for file in pages -%}
+    {% if not file.page.is_link and (file.page.abs_url or file.page.canonical_url) and 'noindex' not in (file.page.meta.robots or '') %}
+    <url>
+         <loc>{% if file.page.canonical_url %}{{ file.page.canonical_url|e }}{% else %}{{ file.page.abs_url|e }}{% endif %}</loc>
+         {% if file.page.update_date %}<lastmod>{{file.page.update_date}}</lastmod>{% endif %}
+    </url>
+    {%- endif -%}
+{% endfor %}
+</urlset>

@@ -4,6 +4,9 @@
 
 {% block extrahead %}
 
+{# A page that search engines must not list (`robots: noindex` in its front matter): the internal notes of /notes/ #}
+{% if page and page.meta and page.meta.robots %}<meta name="robots" content="{{ page.meta.robots }}">{% endif %}
+
 {% if page and page.meta and page.meta.title %}
 <meta property="og:title" content="{{ page.meta.title }} - {{ config.site_name }}" />
 <meta property="twitter:card" content="summary" />
