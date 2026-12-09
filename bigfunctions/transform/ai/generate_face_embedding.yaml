@@ -23,7 +23,7 @@ output:
 examples:
   - description: "Public test image from deepface"
     arguments:
-      - "https://raw.githubusercontent.com/serengil/deepface/master/tests/dataset/img1.jpg"
+      - "https://raw.githubusercontent.com/serengil/deepface/master/tests/unit/dataset/img1.jpg"
     output: |
       {
         embedding: [...],
@@ -33,7 +33,7 @@ examples:
 dockerfile:
   apt_packages: libgl1-mesa-glx libglib2.0-0
   additional_commands: |
-    RUN python -c "import deepface.DeepFace; import deepface.detectors.DetectorWrapper; deepface.DeepFace.build_model('Facenet512'); deepface.detectors.DetectorWrapper.build_model('retinaface')"
+    RUN python -c "from deepface import DeepFace; DeepFace.build_model('Facenet512'); DeepFace.build_model('retinaface', task='face_detector')"
 code: |
   import tempfile
   import urllib.request
@@ -54,8 +54,8 @@ code: |
     best_face = sorted_faces[-1]
     return best_face
 requirements: |
-  deepface
-  tf-keras
+  deepface==0.0.105
+  tf-keras==2.22.0
 max_batching_rows: 1
 cloud_run:
   memory: 2048Mi
