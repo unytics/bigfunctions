@@ -44,6 +44,7 @@ code: |
 requirements: |
   playwright
 dockerfile:
+  apt_packages: libatomic1  # needed by the node driver bundled with playwright, run by `playwright install`
   additional_commands: |
     ENV PLAYWRIGHT_BROWSERS_PATH=/opt/
     RUN playwright install --with-deps chromium
