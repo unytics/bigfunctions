@@ -78,6 +78,7 @@ init_code: | #python
   import tempfile
   import urllib.request
   import json
+  import re
 
   import ibis
   import google.cloud.bigquery
@@ -124,10 +125,19 @@ code: | #python
   except Exception as e:
     assert False, "options argument is an invalid json " + repr(e)
 
+  try:
+    df = download_file(url, file_type, options)
+  except Exception as e:
+    message = str(e).split(' --- ')[0]
+    http_status = re.search(r'HTTP (?:Error )?(\d{3})', message)
+    if http_status:
+      assert False, f'Could not download the file: the server answered HTTP {http_status.group(1)}. Check that the url is right and that the file is reachable without authentication (or with the given options). Details: {message}'
+    if 'could not be found in dataset' in message:
+      assert False, f'{message}. The `layer` option must be the exact name of a sheet (xls, xlsx) or layer of the file.'
+    raise
+
   destination_dataset = bigquery.create_temp_dataset()
   destination_table = f'{destination_dataset}.file_data'
-
-  df = download_file(url, file_type, options)
   df.columns = [slugify.slugify(col, separator="_") for col in df.columns]
   upload_dataframe(df, destination_table, url)
   return destination_table

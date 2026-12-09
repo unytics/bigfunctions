@@ -1,6 +1,13 @@
 type: function_py
 author: Pascal Castéran
-description: Sends `message` via SMS to `phone_number`
+description: |
+  Sends `message` via SMS to `phone_number`
+
+  !!! warning "Not available in the public BigFunctions"
+
+      The SMS service of the public BigFunctions is disabled: calling this function returns an error.
+      To send SMS, deploy `send_sms` in your own project with your own Twilio credentials
+      (see [how to deploy BigFunctions in your project](https://unytics.io/bigfunctions/framework/)).
 arguments:
   - name: message
     type: string
@@ -20,6 +27,7 @@ examples:
         ...
       }
 code: |
+  assert False, 'The SMS service of the public BigFunctions is disabled. To send SMS, deploy `send_sms` in your own project with your own Twilio credentials: https://unytics.io/bigfunctions/framework/'
   import requests
   user, token = twilio_credentials.split(':')
   url = f"https://api.twilio.com/2010-04-01/Accounts/{user}/Messages.json"

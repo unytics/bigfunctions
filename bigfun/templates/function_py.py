@@ -109,7 +109,8 @@ class BigQuery:
     def create_temp_dataset(self, default_table_expiration_days=0.042):
         random_id = str(uuid.uuid4()).replace('-', '_')
         dataset_id = f'{PROJECT}.temp_{random_id}'
-        is_user_service_account = 'iam.gserviceaccount.com' in g.user
+        # also matches default service accounts such as xxx-compute@developer.gserviceaccount.com
+        is_user_service_account = g.user.endswith('.gserviceaccount.com')
         member = 'serviceAccount:' + g.user if is_user_service_account else 'user:' + g.user
         query = f'''
 
