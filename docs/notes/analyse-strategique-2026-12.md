@@ -193,7 +193,7 @@ Ce qui se passe :
 
 **Peu, et pas sur le catalogue.** BigFunctions ne mérite plus d'être un projet principal : la valeur d'une bibliothèque de fonctions s'est effondrée avec l'IA, et le framework ne résout plus un problème courant. En revanche, l'abandonner tout à fait détruirait une marque, du trafic et une infrastructure qui coûtent peu à garder en état.
 
-**Ordre recommandé.**
+**Ordre recommandé.** Le détail, fonction par fonction, est dans la [to-do de nettoyage](todo-nettoyage-2026-12.md).
 
 1. **Mesurer (1 jour)** avant toute décision : les appels aux fonctions publiques (journaux Cloud Run et `INFORMATION_SCHEMA.JOBS` du projet `bigfunctions`), le nombre de projets appelants par fonction, le trafic des pages dans Plausible. Retirer ce qui n'est jamais appelé.
 2. **Hygiène (2 à 3 jours)** : réparer ou retirer les fonctions IA cassées (et renvoyer vers `AI.GENERATE`, `AI.CLASSIFY`), lint vert, tickets de 2022 fermés avec une phrase, un avertissement clair sur les remote functions publiques et les données, un message d'accueil à jour.
