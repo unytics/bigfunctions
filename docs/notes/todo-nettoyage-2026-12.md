@@ -9,7 +9,7 @@ robots: noindex, nofollow
 
 *Décembre 2026. Note interne, non indexée. Elle accompagne l'[analyse stratégique](analyse-strategique-2026-12.md) : nettoyer le catalogue (170 fonctions), remettre le dépôt en état et améliorer ce qui se voit du site, sans relancer le projet. Les équivalents natifs cités sont ceux de la documentation de BigQuery à cette date ; ceux marqués « à vérifier » doivent être testés avant d'écrire la page de remplacement.*
 
-*Mise à jour du 9 décembre : les chiffres d'usage des fonctions Python (§1) sont mesurés, et les décisions qui en découlent sont reportées dans chaque section : retrait des fonctions Airbyte, des fonctions d'IA quasi inutilisées, des fonctions à zéro appel ; `sleep` est gardée ; les datasets temporaires et les scheduled queries ont leur propre section (§5.1).*
+*Mise à jour du 9 décembre : les chiffres d'usage des fonctions Python (§1) sont mesurés, et les décisions qui en découlent sont reportées dans chaque section : liste arrêtée des suppressions en §2.0 (IA avec équivalent natif, Airbyte, fonctions internes) ; `sleep`, `prophet` et `generate_face_embedding` sont gardées, ainsi que les fonctions inutilisées qui ont du sens ; les datasets temporaires et les scheduled queries ont leur propre section (§5.1).*
 
 ---
 
@@ -65,9 +65,36 @@ Le noyau réellement utilisé, ce sont les **notifications** (e-mail, Google Cha
 
 ## 2. Fonctions à retirer : BigQuery le fait nativement
 
+### 2.0 Décisions arrêtées (9 décembre)
+
+**Principe** : on supprime ce qui est sans objet ou risqué ; une fonction inutilisée mais qui a du sens **reste** (elle ne coûte rien sur Cloud Run tant qu'elle n'est pas appelée).
+
+**À supprimer** :
+
+| Fonctions | Raison |
+|---|---|
+| `ask_ai`, `categorize`, `generate_categories`, `sentiment_score`, `translate`, `get_webpage_data`, `generate_sql`, `ask_my_data`, `ask_appstore_reviews` | IA avec un équivalent natif dans BigQuery (`AI.GENERATE`, `AI.CLASSIFY`, `AI.SCORE`...) ; les trois dernières passent par `ask_ai` |
+| Services Cloud Run `classify-text`, `categorize-datasets` | plus de code dans le dépôt ; `classify-text` sans appel depuis mars 2026 |
+| `load_saas_data`, `load_saas_data_into_temp_dataset`, `get_github_data` | Airbyte : 0 appel en 12 mois, Airbyte Serverless en sommeil |
+| `_export_table_to_unytics`, `export_table_to_unytics`, `create_temp_dataset` | internes, publiques par accident, 0 appel |
+| `generate_website` (`wip/`) | jamais terminée, 0 appel |
+| `deidentify`, `detect_sensitive_info` | Sensitive Data Protection le fait nativement ; envoyer des données personnelles à un tiers pour les masquer est un contresens |
+| `run_python` | code arbitraire sur l'infrastructure d'Unytics ; les UDF Python natives le font chez l'appelant |
+
+**Gardées** :
+
+- `prophet`, `prophet_table` : **utilisée en production**, pas seulement en test. Gina Tricot l'appelle quasi chaque jour depuis février 2025 (10 610 appels, 206 jours, encore aujourd'hui) ; un compte de service `jd-meateater-site` environ chaque semaine depuis janvier 2026 ; trois comptes gmail.com presque chaque jour de décembre 2024 à juillet 2026. [ ] Ajouter sur la page l'équivalent `AI.FORECAST` / `ML.FORECAST`, sans la déprécier.
+- `generate_face_embedding` : détecte le visage (RetinaFace) **et** calcule un embedding de reconnaissance faciale (Facenet512). BigQuery n'a pas d'équivalent complet : `ML.ANNOTATE_IMAGE` (`FACE_DETECTION`) fait la détection, rien ne fait l'embedding d'identité. Bon exemple de travail sur des données non structurées (avec les *object tables*). [ ] Corriger la description (le vecteur fait 512 valeurs, pas 4 096). [ ] Avertir sur la page : photos de visages et embedding biométrique (RGPD, article 9) ; pour des données réelles, déployer la fonction dans son propre projet.
+- Sans usage mais utiles : `export_to_storage`, `export_to_datastore`, `export_table_to_datastore`, `trigger_dataform`, `send_mail_with_sendgrid`, `send_teams_adaptive_card` (à migrer vers Workflows), `html2pdf`, `ip_range2ip_networks`, `list_scheduled_queries`, `get_data_from_apify`, `get_meteo`, `load_pinterest_report*`, `load_duckdb_database*`, `list_public_datasets`.
+- `detect_language` (JS, gratuite).
+
+Les fonctions cassées (`geocode`, `validate_address`, `reverse_geocode`, `send_sms`, `send_mail_with_gmail`, `send_slack_message`) sont à **réparer** (§3) ; on ne les retire que si la réparation n'en vaut pas la peine.
+
+Les tableaux qui suivent gardent le détail des équivalents natifs ; en cas de différence, ce §2.0 fait foi.
+
 ### 2.1 IA générative (toutes en Python, sur l'infrastructure d'Unytics)
 
-**L'usage confirme le retrait** : sur 12 mois, `ask_ai` a eu 30 utilisateurs mais 1 seul sur les 90 derniers jours (21 % d'échecs) ; `translate` 3 utilisateurs sur 90 jours (21 % d'échecs) ; `categorize` 2 appels ; `get_webpage_data` 8 appels, tous en échec ; `generate_categories`, `sentiment_score` et `generate_face_embedding` aucun. `generate_sql`, `ask_my_data` et `ask_appstore_reviews` passent par `ask_ai`. Les retirer toutes ensemble, en commençant par celles à zéro appel (coupure directe, sans période de dépréciation), et prévenir les 3 utilisateurs de `translate` avec l'équivalent natif.
+**L'usage confirme le retrait** : sur 12 mois, `ask_ai` a eu 30 utilisateurs mais 1 seul sur les 90 derniers jours (21 % d'échecs) ; `translate` 3 utilisateurs sur 90 jours (21 % d'échecs) ; `categorize` 2 appels ; `get_webpage_data` 8 appels, tous en échec ; `generate_categories` et `sentiment_score` aucun. `generate_sql`, `ask_my_data` et `ask_appstore_reviews` passent par `ask_ai`. Les retirer toutes ensemble, en commençant par celles à zéro appel (coupure directe, sans période de dépréciation), et prévenir les 3 utilisateurs de `translate` avec l'équivalent natif.
 
 | Fonction | Équivalent natif | Action |
 |---|---|---|
@@ -80,7 +107,7 @@ Le noyau réellement utilisé, ce sont les **notifications** (e-mail, Google Cha
 | `ask_my_data` | Gemini dans BigQuery, analyses conversationnelles, assistants connectés à BigQuery | [ ] Retirer |
 | `ask_appstore_reviews` | `AI.GENERATE` sur les avis de `get_appstore_reviews` | [ ] Retirer (la page peut montrer la combinaison native) |
 | `get_webpage_data` | `get` (ou `get_webpage_metadata`) puis `AI.GENERATE` | [ ] Retirer : cassée (Gemini 1.5, ticket #201) |
-| `generate_face_embedding` | `ML.GENERATE_EMBEDDING` multimodal (à vérifier) | [ ] Retirer : donnée biométrique envoyée à un tiers, ne devrait pas exister en public |
+| `generate_face_embedding` | Pas d'équivalent complet : `ML.ANNOTATE_IMAGE` (`FACE_DETECTION`) pour la détection seule | [x] **Garder** (§2.0), avec un avertissement sur les données biométriques |
 | `detect_language` (JS) | `AI.GENERATE`, `ML.UNDERSTAND_TEXT` (à vérifier) | [ ] Garder (gratuit, JS) mais citer l'alternative |
 
 ### 2.2 Données sensibles
@@ -94,7 +121,7 @@ Le noyau réellement utilisé, ce sont les **notifications** (e-mail, Google Cha
 
 | Fonction | Équivalent natif | Action |
 |---|---|---|
-| `prophet`, `prophet_table` | `AI.FORECAST` (TimesFM), `ML.FORECAST` avec `ARIMA_PLUS` | [ ] Retirer (Python, lourd ; 2 utilisateurs sur 90 jours, à prévenir) |
+| `prophet`, `prophet_table` | `AI.FORECAST` (TimesFM), `ML.FORECAST` avec `ARIMA_PLUS` | [x] **Garder** : utilisée en production (§2.0) ; citer l'équivalent natif sur la page |
 | `z_scores` | `ML.STANDARD_SCALER` | [ ] Déprécier, garder la page |
 | `min_max_scaler` | `ML.MIN_MAX_SCALER` | [ ] Déprécier, garder la page |
 | `quantize_into_bins`, `quantize_into_bins_with_labels` | `ML.BUCKETIZE`, `RANGE_BUCKET` | [ ] Déprécier, garder la page |
@@ -122,7 +149,7 @@ Le noyau réellement utilisé, ce sont les **notifications** (e-mail, Google Cha
 |---|---|---|
 | `run_python` | Exécute du code arbitraire sur l'infrastructure d'Unytics ; les UDF Python natives le font chez l'appelant, avec paquets PyPI | [ ] Retirer en priorité (risque de sécurité et de coût ; 16 appels en 12 mois) |
 | `sleep` | ~~Occupe un Cloud Run pour attendre~~ | [x] **Garder** : c'est de loin la fonction la plus utilisée (1 050 utilisateurs sur 90 jours, 2 379 sur 12 mois). Probablement la porte d'entrée de ceux qui découvrent BigFunctions : soigner sa page et y renvoyer vers les fonctions utiles |
-| `list_public_datasets` | La console et Analytics Hub le font | [ ] Retirer (7 utilisateurs en 12 mois), avec la scheduled query « get bigquery public data » qui l'utilise et échoue chaque jour (§5.1) |
+| `list_public_datasets` | La console et Analytics Hub le font | [x] Garder la fonction (7 utilisateurs en 12 mois) ; supprimer seulement la scheduled query « get bigquery public data », qui échoue chaque jour (§5.1) |
 
 ### 2.6 Remplacées par BI Components
 
@@ -137,20 +164,20 @@ Le noyau réellement utilisé, ce sont les **notifications** (e-mail, Google Cha
 
 Pour chacune : l'appeler avec l'exemple de sa page, corriger ou retirer, noter la date du test.
 
-- [ ] `send_teams_message`, `send_teams_adaptive_card` : Microsoft a retiré les connecteurs Office 365 / webhooks entrants de Teams au profit de Workflows. `send_teams_message` a encore 5 utilisateurs sur 90 jours (11 % d'échecs) : la migrer vers les URL de Workflows ; retirer `send_teams_adaptive_card` (0 appel).
+- [ ] `send_teams_message`, `send_teams_adaptive_card` : Microsoft a retiré les connecteurs Office 365 / webhooks entrants de Teams au profit de Workflows. `send_teams_message` a encore 5 utilisateurs sur 90 jours (11 % d'échecs) : les migrer toutes les deux vers les URL de Workflows (`send_teams_adaptive_card` : 0 appel, mais gardée).
 - [ ] `geocode_fr` : l'API Adresse de data.gouv.fr a migré vers la Géoplateforme de l'IGN (à vérifier).
 - [ ] `get_google_trends`, `load_google_trends` : reposent sur une API non officielle, souvent bloquée. Le dataset public `bigquery-public-data.google_trends` couvre les recherches les plus fréquentes.
 - [ ] `get_appstore_reviews`, `get_playstore_reviews` : du scraping, fragile.
 - [ ] **Retirer les fonctions Airbyte** : `load_saas_data`, `load_saas_data_into_temp_dataset`, `get_github_data`. Zéro appel en 12 mois, et le projet Airbyte Serverless est en sommeil. Coupure directe, sans période de dépréciation ; les pages renvoient vers dlt ou les connecteurs natifs (BigQuery Data Transfer Service, Datastream). Retirer aussi la dépendance `airbyte_serverless` et les images associées.
-- [ ] **Retirer** `load_pinterest_report`, `load_pinterest_report_into_temp_dataset` (0 appel), et `load_duckdb_database`, `load_duckdb_database_into_temp_dataset` (0 appel).
-- [ ] `exchange_rate` : 42 millions d'appels en 12 mois, 36 utilisateurs sur 90 jours. Vérifier la source, ses conditions d'usage et son coût : c'est la fonction qui pèse le plus sur le Cloud Run. `get_meteo` : 0 appel sur 90 jours, retirer.
-- [ ] `get_data_from_apify` : 0 appel, retirer.
+- [ ] `load_pinterest_report`, `load_pinterest_report_into_temp_dataset`, `load_duckdb_database`, `load_duckdb_database_into_temp_dataset` : 0 appel, mais gardées (§2.0) ; vérifier qu'elles marchent encore (API Pinterest).
+- [ ] `exchange_rate` : 42 millions d'appels en 12 mois, 36 utilisateurs sur 90 jours. Vérifier la source, ses conditions d'usage et son coût : c'est la fonction qui pèse le plus sur le Cloud Run. `get_meteo` : 0 appel sur 90 jours, gardée ; vérifier qu'elle marche.
+- [ ] `get_data_from_apify` : 0 appel, gardée ; vérifier l'API et le coût.
 - [ ] `send_sms`, `send_mail_with_gmail` : 100 % d'échecs ; réparer ou retirer.
 - [ ] `send_slack_message` : 34 % d'échecs pour 30 utilisateurs sur 90 jours ; regarder les messages d'erreur (`status_info`) et corriger en priorité.
 - [ ] `refresh_tableau`, `refresh_powerbi` : versions d'API.
 - [ ] `ip2asn`, `ip2country`, `ip2country_name`, `ip2continent`, `ip2continent_name` : base `maxminddb` et jeton ipinfo, date de mise à jour de la base.
 - [ ] `geocode`, `reverse_geocode`, `validate_address` : **cassées** (97 %, 87 % et 95 % d'échecs). Clé Google Maps payée par Unytics : réparer avec la clé de l'appelant (le mécanisme de secrets existe), ou retirer.
-- [ ] Zéro appel en 12 mois, à retirer ou à garder seulement si la page amène du trafic : `html2pdf`, `export_to_datastore`, `export_table_to_datastore`, `export_to_storage`, `trigger_dataform`, `send_mail_with_sendgrid`, `ip_range2ip_networks`, `list_scheduled_queries`.
+- [ ] Zéro appel en 12 mois, gardées (§2.0) ; vérifier qu'elles marchent : `html2pdf`, `export_to_datastore`, `export_table_to_datastore`, `export_to_storage`, `trigger_dataform`, `send_mail_with_sendgrid`, `ip_range2ip_networks`, `list_scheduled_queries`.
 
 ---
 
@@ -198,7 +225,7 @@ Les trois scheduled queries du projet ont été créées à la main dans la cons
 - [ ] **Corriger à la source** : un dataset `temp` fixe par région, créé par Terraform (gabarit de `generate_terraform.py`, comme les 39 datasets publics) avec une expiration des tables d'1 h. `load_file_into_temp_dataset` y écrit une table `temp.<uuid>` puis donne `roles/bigquery.dataViewer` **sur cette table seulement** à l'appelant (`GRANT ... ON TABLE`) : chacun ne voit que ses données, et plus aucun dataset n'est créé. Possible maintenant parce qu'il ne reste qu'une fonction qui crée une seule table ; les fonctions Airbyte, qui créaient un nombre inconnu de tables, sont retirées (§3).
 - [ ] À défaut, solution minimale : à chaque appel, la fonction supprime quelques datasets `temp_*` de plus d'un jour avec `drop schema` sans `CASCADE` (échoue si le dataset n'est pas vide, donc sans risque).
 - [ ] **Purger une fois** les ~15 000 datasets vides existants, région par région, par un script `bq rm` en parallèle (droits d'administrateur nécessaires).
-- [ ] « get bigquery public data » : la supprimer avec `list_public_datasets`.
+- [ ] « get bigquery public data » : la supprimer (la fonction `list_public_datasets` reste).
 - [ ] « Export GCP Release Notes » : la supprimer si elle ne sert plus, sinon la réattribuer à un compte de service.
 - [ ] « init functions » : la reprendre dans Terraform (`google_bigquery_data_transfer_config`) avec le compte de service `bigfunction@`.
 - [ ] Dépôt `unytics/terraform` : le `terraform.tfstate` est commité, sans backend distant ; passer à un backend GCS.
