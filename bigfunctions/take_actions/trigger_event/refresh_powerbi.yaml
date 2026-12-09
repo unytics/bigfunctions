@@ -239,3 +239,5 @@ secrets:
       print(pem.decode())
 quotas:
   max_rows_per_query: 10
+cloud_run:
+  service_account: bigfunction-powerbi@bigfunctions.iam.gserviceaccount.com

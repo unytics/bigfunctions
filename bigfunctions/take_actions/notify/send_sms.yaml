@@ -7,7 +7,10 @@ description: |
 
       The SMS service of the public BigFunctions is disabled: calling this function returns an error.
       To send SMS, deploy `send_sms` in your own project with your own Twilio credentials
-      (see [how to deploy BigFunctions in your project](https://unytics.io/bigfunctions/framework/)).
+      (see [how to deploy BigFunctions in your project](https://unytics.io/bigfunctions/framework/)):
+      remove the first line of its code and add a `twilio_credentials` secret
+      (`<YOUR_ACCOUNT_SID>:<YOUR_AUTH_TOKEN>`, see [Twilio authentication](https://www.twilio.com/docs/sms/api#sms-api-authentication))
+      under a `secrets` field of its yaml.
 arguments:
   - name: message
     type: string
@@ -41,7 +44,3 @@ code: |
   return resp.text
 requirements: |
   requests
-secrets:
-  - name: twilio_credentials
-    description: "Twilio credentials with following format: <YOUR_ACCOUNT_SID>:<YOUR_AUTH_TOKEN>"
-    documentation_link: https://www.twilio.com/docs/sms/api#sms-api-authentication

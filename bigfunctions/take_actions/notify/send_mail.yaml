@@ -504,3 +504,5 @@ secrets:
     documentation_link: https://docs.sendgrid.com/for-developers/sending-email/api-getting-started
 quotas:
   max_rows_per_user_per_day: 100
+cloud_run:
+  service_account: bigfunction-sendgrid@bigfunctions.iam.gserviceaccount.com

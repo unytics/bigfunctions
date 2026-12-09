@@ -48,3 +48,5 @@ secrets:
 quotas:
   max_rows_per_user_per_day: 100
   max_rows_per_query: 10
+cloud_run:
+  service_account: bigfunction-gmaps@bigfunctions.iam.gserviceaccount.com
