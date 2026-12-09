@@ -28,7 +28,9 @@ examples:
 code: | #python
   assert url, 'invalid url: it is null or empty'
   assert url.startswith(('http://', 'https://')), 'invalid url: it does not start with http:// nor https://'
-  assert 'google.internal' not in url, 'invalid url: it is a google internal url'
+  assert 'google.internal' not in url and '169.254.169.254' not in url, 'invalid url: it is a google internal url'
+  assert not headers or isinstance(headers, dict), 'invalid headers: it is not a json dict'
+  assert 'metadata-flavor' not in [k.lower() for k in (headers or {}).keys()], 'invalid metadata-flavor header'
 
   import requests
   response = requests.post(url, json=data, headers=headers, allow_redirects=False)
@@ -44,3 +46,5 @@ requirements: |
   requests
 quotas:
   max_rows_per_query: 10
+cloud_run:
+  service_account: bigfunction-secrets@bigfunctions.iam.gserviceaccount.com

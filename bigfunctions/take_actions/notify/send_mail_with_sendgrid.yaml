@@ -139,3 +139,5 @@ requirements: |
   requests
 quotas:
   max_rows_per_query: 100
+cloud_run:
+  service_account: bigfunction-secrets@bigfunctions.iam.gserviceaccount.com

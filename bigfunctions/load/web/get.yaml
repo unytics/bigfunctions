@@ -36,7 +36,7 @@ code: | #python
     return 'invalid url: it is null or empty'
   if not url.startswith(('http://', 'https://')):
     return 'invalid url: it does not start with http:// nor https://'
-  if 'google.internal' in url:
+  if 'google.internal' in url or '169.254.169.254' in url:
     return 'invalid url: it is a google internal url'
   if headers and not isinstance(headers, dict):
     return 'invalid headers: it is not a json dict'
@@ -48,3 +48,5 @@ requirements: |
   requests
 quotas:
   max_rows_per_query: 100
+cloud_run:
+  service_account: bigfunction-secrets@bigfunctions.iam.gserviceaccount.com

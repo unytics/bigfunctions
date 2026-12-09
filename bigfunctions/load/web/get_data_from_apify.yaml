@@ -46,3 +46,5 @@ requirements: |
   apify-client
 quotas:
   max_rows_per_query: 1
+cloud_run:
+  service_account: bigfunction-secrets@bigfunctions.iam.gserviceaccount.com
