@@ -146,7 +146,8 @@ code: |
         resp = session.get(url, timeout=5)
       assert resp.ok, 'bad response'
       page = metadata_parser.MetadataParser(html=resp.text)
-      CACHE[url] = page.metadata
+      # metadata_parser >= 1.0 moved `metadata` into `parsed_result`
+      CACHE[url] = getattr(page, 'parsed_result', page).metadata
     except ForbiddenUrl as e:
       # same output as any url that can't be fetched, not cached
       log('forbidden_url', str(e), request_id=f'{g.request_id}:forbidden_url')
