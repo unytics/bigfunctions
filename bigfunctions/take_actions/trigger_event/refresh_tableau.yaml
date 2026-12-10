@@ -139,8 +139,9 @@ code: |
   is_tableau_cloud = re.fullmatch(r'([a-z0-9-]+\.)*online\.tableau\.com', server) is not None
   is_allowed_self_hosted = server in ALLOWED_SELF_HOSTED_SERVERS
   is_encrypted = token_secret.strip().startswith('ENCRYPTED_SECRET(')
+  # Own request_id: the logs view keeps only the last status of a request
   if not is_tableau_cloud and not is_allowed_self_hosted:
-    log('non_tableau_cloud_server', 'encrypted_secret' if is_encrypted else 'plain_secret')
+    log('non_tableau_cloud_server', 'encrypted_secret' if is_encrypted else 'plain_secret', request_id=f'{g.request_id}/non_tableau_cloud_server')
     if is_encrypted and ENFORCE_TABLEAU_CLOUD_SERVER:
       raise AssertionError(
         'Permission Error: an encrypted `token_secret` can only be sent to a Tableau Cloud server '
@@ -182,7 +183,7 @@ code: |
       content = None
     if not isinstance(content, dict) or not (content.get('s') or content.get('secret')):
       # Legacy format: the plain secret, without authorized users
-      log('secret_without_authorized_users', 'token_secret')
+      log('secret_without_authorized_users', 'token_secret', request_id=f'{g.request_id}/secret_without_authorized_users')
       return plaintext
     authorized_users = content.get('u') or content.get('authorized_users')
     assert authorized_users, 'Missing authorized users in encrypted secret'
