@@ -25,7 +25,7 @@ repo_url: https://github.com/unytics/bigfunctions
 # data and to no secret (only error reporting, datastore for the quotas and
 # cache, and service usage: see unytics/terraform, bigfunctions/). A function
 # needing more sets its own `cloud_run.service_account` in its yaml:
-# - bigfunction@: the functions acting on the users' own resources
+# - bigfunction-user-resources@: the functions acting on the users' own resources
 #   (export_to_storage, list_scheduled_queries, trigger_dataform), because
 #   the users granted access to that exact email;
 # - bigfunction-decrypt@: the functions decrypting ENCRYPTED_SECRET arguments;
