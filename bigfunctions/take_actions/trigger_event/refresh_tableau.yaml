@@ -20,6 +20,12 @@ description: |
 
   - [Tableau's doc](https://help.tableau.com/current/server/en-us/security_personal_access_tokens.htm) for creating a personnal access token on tableau server (cloud or onprem) for api usage
 
+  **Server**
+
+  `server` is the host of your Tableau Cloud site, such as `10ax.online.tableau.com` (`https://` is optional).
+  An encrypted `token_secret` is only sent to Tableau Cloud hosts (`*.online.tableau.com`).
+  For a self-hosted Tableau Server, please contact us or deploy the function in your own project.
+
   **Encrypt your secrets**
 
   *We advise NOT TO write your token in plain text in `token_secret` argument*.
@@ -32,8 +38,14 @@ description: |
   This public bigfunction (deployed on bigfunctions GCP project) will be able to decrypt it.
   But no one else can.
 
+  Enter the secret along with the emails of the users authorized to use it (separated by commas,
+  e.g. the service account running your dbt / dataform jobs): the function checks that the
+  calling user belongs to these `authorized users`. Secrets encrypted before this
+  check existed (without authorized users) still work, but we advise to encrypt them again.
+
   <div>
     <input id="secret-to-encrypt" type="text" class="md-input" placeholder="a secret value">
+    <input id="authorized-users" type="text" class="md-input" placeholder="you@example.com">
     <button class="md-button md-button--primary" onclick="encrypt();">Encrypt Secret</button>
   </div>
 
@@ -56,16 +68,23 @@ description: |
 
   function encrypt() {
     const plainText = document.getElementById('secret-to-encrypt').value;
+    const authorizedUsers = document.getElementById('authorized-users').value;
     if (!plainText) {
+      alert("Missing secret value! Please add a secret.");
       return;
     }
-    const encrypted = publicKey.encrypt(plainText, 'RSA-OAEP', {
+    if (!authorizedUsers) {
+      alert("Missing Authorized users! Please add at least one user.");
+      return;
+    }
+    const plainObjAsString = JSON.stringify({s: plainText, u: authorizedUsers});
+    const encrypted = publicKey.encrypt(plainObjAsString, 'RSA-OAEP', {
       md: forge.md.sha256.create(),
       mgf1: { md: forge.md.sha256.create() }
     });
     const encryptedB64 = forge.util.encode64(encrypted);
     navigator.clipboard.writeText(`ENCRYPTED_SECRET(${encryptedB64})`);
-    alert("Successfully copied the encrypted secret in clipboard.\n\nPaste it in your source_config as shown in example.");
+    alert("Successfully copied the encrypted secret in clipboard.\n\nPaste it as `token_secret` argument as shown in example.");
   }
   </script>
 arguments:
@@ -92,17 +111,17 @@ examples:
       - "ENCRYPTED_SECRET(GvVm...)"
     output: "ok"
 code: |
-  import requests, json, base64
+  import requests, json, base64, re
   from cryptography.hazmat.primitives import serialization
   from cryptography.hazmat.primitives import hashes
   from cryptography.hazmat.primitives.asymmetric import padding
 
-  base_url = f'https://{server}/api/3.21'
-  headers = {'accept': 'application/json', 'content-type': 'application/json'}
-  private_key = serialization.load_pem_private_key(
-      refresh_tableau_rsa_private_key.encode(),
-      password=None,
-  )
+  # The token secret is sent to `server`: when it is not a Tableau Cloud host
+  # (`*.online.tableau.com`), an encrypted secret is refused before being decrypted
+  # (otherwise anyone could get someone else's encrypted secret decrypted on their own server).
+  # Self-hosted Tableau Servers can be added here (lowercase host names).
+  ALLOWED_SELF_HOSTED_SERVERS = []
+  ENFORCE_TABLEAU_CLOUD_SERVER = False
 
   if not workbook_or_datasource_title:
     return 'missing_workbook_or_datasource_title'
@@ -112,6 +131,24 @@ code: |
     return 'missing_token_name'
   if not token_secret:
     return 'missing_token_secret'
+
+  server = server.strip().lower()
+  if server.startswith('https://'):
+    server = server[len('https://'):]
+  server = server.rstrip('/')
+  is_tableau_cloud = re.fullmatch(r'([a-z0-9-]+\.)*online\.tableau\.com', server) is not None
+  is_allowed_self_hosted = server in ALLOWED_SELF_HOSTED_SERVERS
+  is_encrypted = token_secret.strip().startswith('ENCRYPTED_SECRET(')
+  if not is_tableau_cloud and not is_allowed_self_hosted:
+    log('non_tableau_cloud_server', 'encrypted_secret' if is_encrypted else 'plain_secret')
+    if is_encrypted and ENFORCE_TABLEAU_CLOUD_SERVER:
+      raise AssertionError(
+        'Permission Error: an encrypted `token_secret` can only be sent to a Tableau Cloud server '
+        '(`<pod>.online.tableau.com`). For a self-hosted Tableau Server, please contact us.'
+      )
+
+  base_url = f'https://{server}/api/3.21'
+  headers = {'accept': 'application/json', 'content-type': 'application/json'}
 
 
   class TableauException(Exception):
@@ -125,6 +162,10 @@ code: |
     secret = secret[len("ENCRYPTED_SECRET("):]
     assert ')' in secret, 'missing `)` closing parenthese in encrypted secret'
     secret = secret[:secret.find(')')]
+    private_key = serialization.load_pem_private_key(
+        refresh_tableau_rsa_private_key.encode(),
+        password=None,
+    )
     ciphertext = base64.b64decode(secret)
     plaintext = private_key.decrypt(
         ciphertext,
@@ -133,8 +174,21 @@ code: |
             algorithm=hashes.SHA256(),
             label=None
         )
-    )
-    return plaintext.decode()
+    ).decode()
+    # New format: json `{"s": "<secret>", "u": "<authorized users, comma separated>"}`
+    try:
+      content = json.loads(plaintext)
+    except ValueError:
+      content = None
+    if not isinstance(content, dict) or not (content.get('s') or content.get('secret')):
+      # Legacy format: the plain secret, without authorized users
+      log('secret_without_authorized_users', 'token_secret')
+      return plaintext
+    authorized_users = content.get('u') or content.get('authorized_users')
+    assert authorized_users, 'Missing authorized users in encrypted secret'
+    authorized_users = [u.strip().lower() for u in authorized_users.split(',')]
+    assert (g.user or '').lower() in authorized_users, f'Permission Error: User `{g.user}` do not belong to secret `authorized users`'
+    return content.get('s') or content.get('secret')
 
 
   def check_response(response, action):

@@ -37,8 +37,14 @@ description: |
   This public bigfunction (deployed on bigfunctions GCP project) will be able to decrypt it.
   But no one else can.
 
+  Enter the secret along with the emails of the users authorized to use it (separated by commas,
+  e.g. the service account running your dbt / dataform jobs): the function checks that the
+  calling user belongs to these `authorized users`. Secrets encrypted before this
+  check existed (without authorized users) still work, but we advise to encrypt them again.
+
   <div>
     <input id="secret-to-encrypt" type="text" class="md-input" placeholder="a secret value">
+    <input id="authorized-users" type="text" class="md-input" placeholder="you@example.com">
     <button class="md-button md-button--primary" onclick="encrypt();">Encrypt Secret</button>
   </div>
 
@@ -61,16 +67,23 @@ description: |
 
   function encrypt() {
     const plainText = document.getElementById('secret-to-encrypt').value;
+    const authorizedUsers = document.getElementById('authorized-users').value;
     if (!plainText) {
+      alert("Missing secret value! Please add a secret.");
       return;
     }
-    const encrypted = publicKey.encrypt(plainText, 'RSA-OAEP', {
+    if (!authorizedUsers) {
+      alert("Missing Authorized users! Please add at least one user.");
+      return;
+    }
+    const plainObjAsString = JSON.stringify({s: plainText, u: authorizedUsers});
+    const encrypted = publicKey.encrypt(plainObjAsString, 'RSA-OAEP', {
       md: forge.md.sha256.create(),
       mgf1: { md: forge.md.sha256.create() }
     });
     const encryptedB64 = forge.util.encode64(encrypted);
     navigator.clipboard.writeText(`ENCRYPTED_SECRET(${encryptedB64})`);
-    alert("Successfully copied the encrypted secret in clipboard.\n\nPaste it in your source_config as shown in example.");
+    alert("Successfully copied the encrypted secret in clipboard.\n\nPaste it as `token_secret` argument as shown in example.");
   }
   </script>
 arguments:
@@ -109,16 +122,11 @@ examples:
       - "json '{ \"type\": \"Full\", \"objects\": [ { \"table\": \"table_name\" } ] }'"
     output: "ok"
 code: |
-  import requests, base64
+  import requests, base64, json
   from azure.identity import ClientSecretCredential
   from cryptography.hazmat.primitives import serialization
   from cryptography.hazmat.primitives import hashes
   from cryptography.hazmat.primitives.asymmetric import padding
-
-  private_key = serialization.load_pem_private_key(
-      refresh_powerbi_rsa_private_key.encode(),
-      password=None,
-  )
 
   if not dataset_id:
     return 'missing_dataset_id'
@@ -145,6 +153,10 @@ code: |
     secret = secret[len("ENCRYPTED_SECRET("):]
     assert ')' in secret, 'missing `)` closing parenthese in encrypted secret'
     secret = secret[:secret.find(')')]
+    private_key = serialization.load_pem_private_key(
+        refresh_powerbi_rsa_private_key.encode(),
+        password=None,
+    )
     ciphertext = base64.b64decode(secret)
     plaintext = private_key.decrypt(
         ciphertext,
@@ -153,8 +165,21 @@ code: |
             algorithm=hashes.SHA256(),
             label=None
         )
-    )
-    return plaintext.decode()
+    ).decode()
+    # New format: json `{"s": "<secret>", "u": "<authorized users, comma separated>"}`
+    try:
+      content = json.loads(plaintext)
+    except ValueError:
+      content = None
+    if not isinstance(content, dict) or not (content.get('s') or content.get('secret')):
+      # Legacy format: the plain secret, without authorized users
+      log('secret_without_authorized_users', 'token_secret')
+      return plaintext
+    authorized_users = content.get('u') or content.get('authorized_users')
+    assert authorized_users, 'Missing authorized users in encrypted secret'
+    authorized_users = [u.strip().lower() for u in authorized_users.split(',')]
+    assert (g.user or '').lower() in authorized_users, f'Permission Error: User `{g.user}` do not belong to secret `authorized users`'
+    return content.get('s') or content.get('secret')
 
 
   def login(tenant_id, app_id, token_secret):
