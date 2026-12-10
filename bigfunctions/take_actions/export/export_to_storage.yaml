@@ -5,6 +5,12 @@ description: |
 
   > 💡 *For this to work, `bigfunction@bigfunctions.iam.gserviceaccount.com` must have objectCreator role to the bucket.*
 
+  > ⚠️ *The bucket must belong to the project of the query calling this function.
+  > To check it, `bigfunction@bigfunctions.iam.gserviceaccount.com` must also be able to read the bucket metadata
+  > (e.g. role `roles/storage.legacyBucketReader` on the bucket) and the project number of your project
+  > (e.g. role `roles/browser` on your project). Otherwise the call is refused:
+  > in that case, deploy this function in your own project.*
+
 arguments:
   - name: path
     type: string
@@ -23,9 +29,52 @@ examples:
     output: "OK"
 init_code: | #python
   import google.cloud.storage
+  import google.cloud.resourcemanager_v3
   import google.api_core.exceptions
 
   storage = google.cloud.storage.Client()
+  projects_client = google.cloud.resourcemanager_v3.ProjectsClient()
+
+  BIGFUNCTIONS_PROJECT_NUMBER = '749389685934'
+  DEPLOY_IN_YOUR_PROJECT = (
+    'Otherwise, deploy this function in your own project: https://github.com/unytics/bigfunctions'
+  )
+
+  def get_caller_project_number():
+    assert g.user_project, 'Could not determine the project of your query. ' + DEPLOY_IN_YOUR_PROJECT
+    if 'caller_project_number' not in g:
+      try:
+        caller_project = projects_client.get_project(name=f'projects/{g.user_project}')
+      except (google.api_core.exceptions.NotFound, google.api_core.exceptions.PermissionDenied, google.api_core.exceptions.Forbidden):
+        assert False, (
+          f'Service Account `{get_current_service_account()}` cannot read the project number of your project `{g.user_project}`: '
+          'it is needed to check that the bucket belongs to your project. '
+          f'Grant `roles/browser` on your project to `{get_current_service_account()}`. ' + DEPLOY_IN_YOUR_PROJECT
+        )
+      g.caller_project_number = caller_project.name.split('/')[-1]
+    return g.caller_project_number
+
+  def check_bucket_belongs_to_caller_project(bucket):
+    if 'checked_buckets' not in g:
+      g.checked_buckets = set()
+    if bucket.name in g.checked_buckets:
+      return
+    try:
+      bucket.reload(projection='noAcl')
+    except (google.api_core.exceptions.NotFound, google.api_core.exceptions.PermissionDenied, google.api_core.exceptions.Forbidden):
+      assert False, (
+        f'Given bucket does not exist OR Service Account `{get_current_service_account()}` cannot read its metadata: '
+        'it is needed to check that the bucket belongs to the project of your query. '
+        f'Grant `roles/storage.legacyBucketReader` on the bucket to `{get_current_service_account()}`. ' + DEPLOY_IN_YOUR_PROJECT
+      )
+    bucket_project_number = str(bucket.project_number or '')
+    assert bucket_project_number, 'Could not determine the project of the bucket. ' + DEPLOY_IN_YOUR_PROJECT
+    assert bucket_project_number != BIGFUNCTIONS_PROJECT_NUMBER or g.user_project == 'bigfunctions', 'Forbidden to write here'
+    assert bucket_project_number == get_caller_project_number(), (
+      f'Permission Error: the bucket does not belong to the project of your query (`{g.user_project}`). '
+      'This function only writes into buckets of the project running the query. ' + DEPLOY_IN_YOUR_PROJECT
+    )
+    g.checked_buckets.add(bucket.name)
 code: | #python
   if not path:
     return 'NO_PATH_PROVIDED'
@@ -37,6 +86,7 @@ code: | #python
     return 'INVALID_PATH_PROVIDED'
   bucket_name, filename = path.split('/', 1)
   bucket = storage.bucket(bucket_name)
+  check_bucket_belongs_to_caller_project(bucket)
   blob = bucket.blob(filename)
   try:
     blob.upload_from_string(content, content_type=content_type)
@@ -47,3 +97,4 @@ code: | #python
   return 'OK'
 requirements: |
   google-cloud-storage
+  google-cloud-resource-manager

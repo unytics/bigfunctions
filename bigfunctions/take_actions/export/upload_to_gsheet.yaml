@@ -45,6 +45,49 @@ code: |
   assert write_mode in accepted_write_modes, f'`write_mode` should be one of: {accepted_write_modes}'
   assert spreadsheet_url.startswith('https://docs.google.com/spreadsheets/d/'), 'Invalid `spreadsheet_url`. It must start with `https://docs.google.com/spreadsheets/d/`'
 
+  # Logs (without blocking) whether the user calling the function is in the permissions of the Google Sheet.
+  # It never logs the sheet itself. It has its own request_id so that the materialized view
+  # of logs (which keeps the last log per request_id) keeps it.
+  def log_user_access_check():
+    status = 'unknown'
+    try:
+      import google.auth.transport.requests
+      match = re.search(r'/spreadsheets/d/([a-zA-Z0-9_-]+)', spreadsheet_url)
+      user = (g.user or '').lower()
+      if match and '@' in user:
+        drive_credentials, _ = google.auth.default(scopes=['https://www.googleapis.com/auth/drive.metadata.readonly'])
+        session = google.auth.transport.requests.AuthorizedSession(drive_credentials)
+        url = f'https://www.googleapis.com/drive/v3/files/{match.group(1)}/permissions'
+        params = {'fields': 'nextPageToken,permissions(type,emailAddress,domain)', 'supportsAllDrives': 'true', 'pageSize': 100}
+        permissions = []
+        for _ in range(10):
+          response = session.get(url, params=params, timeout=10)
+          if not response.ok:
+            permissions = None
+            break
+          body = response.json()
+          permissions += body.get('permissions', [])
+          if not body.get('nextPageToken'):
+            break
+          params['pageToken'] = body['nextPageToken']
+        if permissions is not None:
+          user_domain = user.split('@')[-1]
+          has_access = any(
+            (p.get('emailAddress') or '').lower() == user
+            or p.get('type') == 'anyone'
+            or (p.get('type') == 'domain' and (p.get('domain') or '').lower() == user_domain)
+            for p in permissions
+          )
+          status = 'user_has_access' if has_access else 'user_not_in_permissions'
+    except Exception:
+      status = 'unknown'
+    try:
+      log('target_project_check', status, request_id=f'{g.request_id}:target_project_check')
+    except Exception:
+      pass
+
+  log_user_access_check()
+
   scopes = ['https://www.googleapis.com/auth/spreadsheets']
   credentials, _ = google.auth.default(scopes=scopes)
   client = gspread.authorize(credentials=credentials)
