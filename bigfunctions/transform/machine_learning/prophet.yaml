@@ -64,6 +64,10 @@ code: | #python
 requirements: |
   numpy==1.26.4
   prophet==1.1.4
+  # cmdstanpy >= 1.2.5 refuses the cmdstan bundled with prophet 1.1.4 (no
+  # makefile): the model then fails with "'Prophet' object has no attribute
+  # 'stan_backend'"
+  cmdstanpy==1.2.4
   pandas
 cloud_run:
   max_instances: 20
