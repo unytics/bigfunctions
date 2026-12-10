@@ -121,7 +121,7 @@ code: |
   # (otherwise anyone could get someone else's encrypted secret decrypted on their own server).
   # Self-hosted Tableau Servers can be added here (lowercase host names).
   ALLOWED_SELF_HOSTED_SERVERS = []
-  ENFORCE_TABLEAU_CLOUD_SERVER = False
+  ENFORCE_TABLEAU_CLOUD_SERVER = True
 
   if not workbook_or_datasource_title:
     return 'missing_workbook_or_datasource_title'
