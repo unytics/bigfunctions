@@ -161,5 +161,3 @@ requirements: |
   metadata_parser
 quotas:
   max_rows_per_query: 100
-cloud_run:
-  service_account: bigfunction-fetch@bigfunctions.iam.gserviceaccount.com

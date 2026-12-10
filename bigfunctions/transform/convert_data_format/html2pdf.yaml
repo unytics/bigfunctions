@@ -66,4 +66,3 @@ dockerfile:
 cloud_run:
   memory: 1024Mi
   concurrency: 1
-  service_account: bigfunction-fetch@bigfunctions.iam.gserviceaccount.com

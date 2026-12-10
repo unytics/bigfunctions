@@ -202,4 +202,3 @@ max_batching_rows: 1
 cloud_run:
   memory: 2048Mi
   concurrency: 1
-  service_account: bigfunction-fetch@bigfunctions.iam.gserviceaccount.com

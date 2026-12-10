@@ -98,3 +98,7 @@ code: | #python
 requirements: |
   google-cloud-storage
   google-cloud-resource-manager
+cloud_run:
+  # bigfunction@, not the default bigfunction-minimal@ (config.bigfunctions.yaml):
+  # the users granted access to their bucket to this exact email (see the description).
+  service_account: bigfunction@bigfunctions.iam.gserviceaccount.com
