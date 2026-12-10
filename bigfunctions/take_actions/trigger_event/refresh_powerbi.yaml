@@ -173,7 +173,8 @@ code: |
       content = None
     if not isinstance(content, dict) or not (content.get('s') or content.get('secret')):
       # Legacy format: the plain secret, without authorized users
-      log('secret_without_authorized_users', 'token_secret')
+      # (own request_id: the logs view keeps only the last status of a request)
+      log('secret_without_authorized_users', 'token_secret', request_id=f'{g.request_id}/secret_without_authorized_users')
       return plaintext
     authorized_users = content.get('u') or content.get('authorized_users')
     assert authorized_users, 'Missing authorized users in encrypted secret'
