@@ -22,6 +22,19 @@ examples:
 code: |
   import base64
   import tempfile
+  import urllib.parse
+
+  def allow_only_html_file(route):
+    # The page is rendered offline from a local html file. Any other request
+    # (file://, http(s)://...) is aborted: an html given by the caller can't
+    # read local files (`<iframe src="file:///etc/passwd">`) nor call the
+    # metadata server or a private address.
+    url = route.request.url
+    scheme = urllib.parse.urlsplit(url).scheme.lower()
+    if url == CACHE.get('html_url') or scheme in ('data', 'blob', 'about'):
+      route.continue_()
+    else:
+      route.abort('blockedbyclient')
 
   if 'browser' not in CACHE:
       from playwright.sync_api import sync_playwright
@@ -33,11 +46,13 @@ code: |
           service_workers='block',
       )
       CACHE['page'] = CACHE['context'].new_page()
+      CACHE['page'].route('**/*', allow_only_html_file)
 
   with tempfile.TemporaryDirectory() as folder:
       hmtl_file = f'{folder}/in.html'
       open(hmtl_file, 'w', encoding='utf-8').write(html)
-      response = CACHE['page'].goto(f'file://{hmtl_file}')
+      CACHE['html_url'] = f'file://{hmtl_file}'
+      response = CACHE['page'].goto(CACHE['html_url'])
       assert response.ok, f'Chrome Response status is {response.status}. Response: {response.text}'
       pdf = CACHE['page'].pdf()
   return base64.b64encode(pdf).decode()
@@ -51,3 +66,4 @@ dockerfile:
 cloud_run:
   memory: 1024Mi
   concurrency: 1
+  service_account: bigfunction-fetch@bigfunctions.iam.gserviceaccount.com
