@@ -225,9 +225,9 @@ Les trois scheduled queries du projet ont été créées à la main dans la cons
 - [ ] **Corriger à la source** : un dataset `temp` fixe par région, créé par Terraform (gabarit de `generate_terraform.py`, comme les 39 datasets publics) avec une expiration des tables d'1 h. `load_file_into_temp_dataset` y écrit une table `temp.<uuid>` puis donne `roles/bigquery.dataViewer` **sur cette table seulement** à l'appelant (`GRANT ... ON TABLE`) : chacun ne voit que ses données, et plus aucun dataset n'est créé. Possible maintenant parce qu'il ne reste qu'une fonction qui crée une seule table ; les fonctions Airbyte, qui créaient un nombre inconnu de tables, sont retirées (§3).
 - [ ] À défaut, solution minimale : à chaque appel, la fonction supprime quelques datasets `temp_*` de plus d'un jour avec `drop schema` sans `CASCADE` (échoue si le dataset n'est pas vide, donc sans risque).
 - [ ] **Purger une fois** les ~15 000 datasets vides existants, région par région, par un script `bq rm` en parallèle (droits d'administrateur nécessaires).
-- [ ] « get bigquery public data » : la supprimer (la fonction `list_public_datasets` reste).
+- [ ] « get bigquery public data » : la supprimer (la fonction `list_public_datasets` reste). Elle tourne elle aussi sous `bigfunction@`.
 - [ ] « Export GCP Release Notes » : la supprimer si elle ne sert plus, sinon la réattribuer à un compte de service.
-- [ ] « init functions » : la reprendre dans Terraform (`google_bigquery_data_transfer_config`) avec le compte de service `bigfunction@`.
+- [ ] « init functions » : la reprendre dans Terraform (`google_bigquery_data_transfer_config`) avec un compte de service dédié (aujourd'hui elle tourne sous `bigfunction@`, qui n'exécute plus aucune fonction : à migrer avant de supprimer ce compte).
 - [ ] Dépôt `unytics/terraform` : le `terraform.tfstate` est commité, sans backend distant ; passer à un backend GCS.
 
 ---

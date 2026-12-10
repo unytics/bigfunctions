@@ -5,7 +5,7 @@ description: |
 
   > ⚠️ *`project` must be the project running the query (or null).*
 
-  > 💡 *For this to work, `bigfunction@bigfunctions.iam.gserviceaccount.com` must be able to read the scheduled queries of your project
+  > 💡 *For this to work, `bigfunction-user-resources@bigfunctions.iam.gserviceaccount.com` must be able to read the scheduled queries of your project
   > (permission `bigquery.transfers.get`, e.g. role `roles/bigquery.admin`).*
 
   Result is a list of [TransferConfig](https://cloud.google.com/python/docs/reference/bigquerydatatransfer/latest/google.cloud.bigquery_datatransfer_v1.types.TransferConfig).
@@ -47,6 +47,6 @@ requirements: |
 quotas:
   max_rows_per_query: 1
 cloud_run:
-  # bigfunction@, not the default bigfunction-minimal@ (config.bigfunctions.yaml):
-  # the users granted read access to their scheduled queries to this exact email (see the description).
-  service_account: bigfunction@bigfunctions.iam.gserviceaccount.com
+  # bigfunction-user-resources@, not the default bigfunction-minimal@ (config.bigfunctions.yaml):
+  # the users grant read access to their scheduled queries to this exact email (see the description).
+  service_account: bigfunction-user-resources@bigfunctions.iam.gserviceaccount.com

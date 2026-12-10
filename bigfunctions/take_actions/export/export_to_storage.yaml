@@ -3,10 +3,10 @@ author: Paul Marcombes
 description: |
   Exports `content` to Cloud Storage
 
-  > 💡 *For this to work, `bigfunction@bigfunctions.iam.gserviceaccount.com` must have objectCreator role to the bucket.*
+  > 💡 *For this to work, `bigfunction-user-resources@bigfunctions.iam.gserviceaccount.com` must have objectCreator role to the bucket.*
 
   > ⚠️ *The bucket must belong to the project of the query calling this function.
-  > To check it, `bigfunction@bigfunctions.iam.gserviceaccount.com` must also be able to read the bucket metadata
+  > To check it, `bigfunction-user-resources@bigfunctions.iam.gserviceaccount.com` must also be able to read the bucket metadata
   > (e.g. role `roles/storage.legacyBucketReader` on the bucket) and the project number of your project
   > (e.g. role `roles/browser` on your project). Otherwise the call is refused:
   > in that case, deploy this function in your own project.*
@@ -99,6 +99,6 @@ requirements: |
   google-cloud-storage
   google-cloud-resource-manager
 cloud_run:
-  # bigfunction@, not the default bigfunction-minimal@ (config.bigfunctions.yaml):
-  # the users granted access to their bucket to this exact email (see the description).
-  service_account: bigfunction@bigfunctions.iam.gserviceaccount.com
+  # bigfunction-user-resources@, not the default bigfunction-minimal@ (config.bigfunctions.yaml):
+  # the users grant access to their bucket to this exact email (see the description).
+  service_account: bigfunction-user-resources@bigfunctions.iam.gserviceaccount.com
