@@ -23,8 +23,146 @@ examples:
       - "https://github.com/evidence-dev/sql-prophet/raw/refs/heads/main/sources/needful_things/needful_things.duckdb"
     output: "bigfunctions.temp_6bdb75ca_7f72_4f1f_b46a_6ca59f7f66ac.file_data"
 init_code: | #python
+  import ipaddress
+  import socket
+  import urllib.parse
+
+  import requests
+  import urllib3.connection
+  import urllib3.connectionpool
+  import urllib3.util.connection
+
+
+  class ForbiddenUrl(Exception):
+    pass
+
+
+  def check_host_name(host):
+    host = (host or '').strip().lower().rstrip('.')
+    if not host:
+      raise ForbiddenUrl('invalid url: it has no host')
+    if host == 'metadata' or host == 'internal' or host.endswith('.internal'):
+      raise ForbiddenUrl('invalid url: it is a google internal url')
+
+
+  def check_ip(ip):
+    ip = ipaddress.ip_address(ip.split('%')[0])
+    ips = [ip]
+    if ip.version == 6:
+      # IPv4 addresses embedded in IPv6 ones (IPv4-mapped, 6to4, Teredo, NAT64)
+      if ip.ipv4_mapped:
+        ips.append(ip.ipv4_mapped)
+      if ip.sixtofour:
+        ips.append(ip.sixtofour)
+      if ip.teredo:
+        ips.extend(ip.teredo)
+      if ip in ipaddress.ip_network('64:ff9b::/96') or ip in ipaddress.ip_network('64:ff9b:1::/48'):
+        ips.append(ipaddress.ip_address(int(ip) & 0xFFFFFFFF))
+    for ip in ips:
+      if (
+        ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
+        or ip.is_multicast or ip.is_unspecified or not ip.is_global
+      ):
+        raise ForbiddenUrl('invalid url: it resolves to a non public ip address')
+
+
+  def check_url(url):
+    if not url:
+      raise ForbiddenUrl('invalid url: it is null or empty')
+    if not url.startswith(('http://', 'https://')):
+      raise ForbiddenUrl('invalid url: it does not start with http:// nor https://')
+    try:
+      parsed = urllib.parse.urlsplit(url)
+      host = parsed.hostname
+      parsed.port
+    except ValueError:
+      raise ForbiddenUrl('invalid url: it cannot be parsed')
+    if parsed.scheme not in ('http', 'https'):
+      raise ForbiddenUrl('invalid url: it does not start with http:// nor https://')
+    check_host_name(host)
+
+
+  def connect_to_public_ip(connection):
+    # Resolves the host, refuses it if any of its addresses is not public,
+    # then connects to the checked address: no second DNS resolution, hence
+    # no DNS rebinding. The URL host is kept for the Host header, TLS SNI
+    # and certificate verification.
+    host = connection._dns_host
+    check_host_name(host)
+    try:
+      infos = socket.getaddrinfo(host, connection.port, type=socket.SOCK_STREAM)
+    except socket.gaierror as e:
+      raise urllib3.exceptions.NameResolutionError(connection.host, connection, e) from e
+    ips = list(dict.fromkeys(info[4][0] for info in infos))
+    for ip in ips:
+      check_ip(ip)
+    error = None
+    for ip in ips:
+      try:
+        return urllib3.util.connection.create_connection(
+          (ip, connection.port),
+          connection.timeout,
+          source_address=connection.source_address,
+          socket_options=connection.socket_options,
+        )
+      except socket.timeout as e:
+        error = urllib3.exceptions.ConnectTimeoutError(connection, f'Connection to {connection.host} timed out.')
+      except OSError as e:
+        error = urllib3.exceptions.NewConnectionError(connection, f'Failed to establish a new connection: {e}')
+    raise error
+
+
+  class PublicHTTPConnection(urllib3.connection.HTTPConnection):
+    def _new_conn(self):
+      return connect_to_public_ip(self)
+
+
+  class PublicHTTPSConnection(urllib3.connection.HTTPSConnection):
+    def _new_conn(self):
+      return connect_to_public_ip(self)
+
+
+  class PublicHTTPConnectionPool(urllib3.connectionpool.HTTPConnectionPool):
+    ConnectionCls = PublicHTTPConnection
+
+
+  class PublicHTTPSConnectionPool(urllib3.connectionpool.HTTPSConnectionPool):
+    ConnectionCls = PublicHTTPSConnection
+
+
+  class PublicOnlyAdapter(requests.adapters.HTTPAdapter):
+    def init_poolmanager(self, *args, **kwargs):
+      super().init_poolmanager(*args, **kwargs)
+      self.poolmanager.pool_classes_by_scheme = {
+        'http': PublicHTTPConnectionPool,
+        'https': PublicHTTPSConnectionPool,
+      }
+
+
+  def public_only_session():
+    session = requests.Session()
+    session.trust_env = False  # no proxy from the environment: we connect directly
+    session.mount('http://', PublicOnlyAdapter())
+    session.mount('https://', PublicOnlyAdapter())
+    return session
+
+
+  def download_public_url(url, filename):
+    # http(s) only, public addresses only (redirects included)
+    try:
+      check_url(url)
+      with public_only_session() as session:
+        with session.get(url, timeout=300, stream=True) as resp:
+          if resp.status_code >= 400:
+            raise Exception(f'HTTP Error {resp.status_code}: {resp.reason} for url {url}')
+          with open(filename, 'wb') as file:
+            for chunk in resp.iter_content(chunk_size=1024 * 1024):
+              file.write(chunk)
+    except ForbiddenUrl as e:
+      assert False, str(e)
+
+
   import tempfile
-  import urllib.request
 
   import google.cloud.bigquery
   import google.api_core.exceptions
@@ -32,9 +170,19 @@ init_code: | #python
   def duckdb2dataframes(url):
     import duckdb
     with tempfile.TemporaryDirectory() as folder:
-      urllib.request.urlretrieve(url, f'{folder}/db.duckdb')
-      with duckdb.connect(f'{folder}/db.duckdb') as con:
-        tables = con.sql("show tables").fetchall()
+      download_public_url(url, f'{folder}/db.duckdb')
+      # read only, without access to local files nor to the network
+      config = {'enable_external_access': False}
+      with duckdb.connect(f'{folder}/db.duckdb', read_only=True, config=config) as con:
+        # tables only: a view can read local files (read_text, read_csv...)
+        tables = con.sql("""
+          select table_name
+          from information_schema.tables
+          where table_catalog = current_database()
+            and table_schema = current_schema()
+            and table_type = 'BASE TABLE'
+          order by table_name
+        """).fetchall()
         tables = [t[0] for t in tables]
         dataframes = {
           table: con.table(table).df()
@@ -59,6 +207,7 @@ code: | #python
     upload_dataframe(df, destination_table, duckdb_file_url)
   return destination_dataset
 requirements: |
+  requests
   duckdb
   google-cloud-bigquery[pandas,pyarrow]
 quotas:
