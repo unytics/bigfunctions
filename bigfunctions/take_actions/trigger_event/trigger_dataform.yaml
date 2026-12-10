@@ -6,6 +6,9 @@ description: |
 
   > ⚠️ *`project_id` must be the project running the query.*
 
+  > 💡 *For this to work, `bigfunction@bigfunctions.iam.gserviceaccount.com` must be able to compile and run the workflows
+  > of your Dataform repository (e.g. role `roles/dataform.editor`).*
+
 arguments:
   - name: repo_location
     type: string
@@ -119,3 +122,6 @@ cloud_run:
   cpu: 1
   max_instances: 5
   timeout: 300
+  # bigfunction@, not the default bigfunction-minimal@ (config.bigfunctions.yaml):
+  # the users granted Dataform access in their project to this exact email (see the description).
+  service_account: bigfunction@bigfunctions.iam.gserviceaccount.com

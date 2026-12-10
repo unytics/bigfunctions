@@ -19,11 +19,19 @@ bucket_js_dependencies: bigfunctions_js_libs
 repo_url: https://github.com/unytics/bigfunctions
 
 # Cloud Run settings of every python function (any `gcloud run deploy` flag).
-# A function yaml overrides them: the functions writing into the users' own
-# resources keep their own service account in their yaml (users granted
-# access to that exact email).
+# A function yaml overrides them.
+#
+# Default service account: bigfunction-minimal, which has no access to any
+# data and to no secret (only error reporting, datastore for the quotas and
+# cache, and service usage: see unytics/terraform, bigfunctions/). A function
+# needing more sets its own `cloud_run.service_account` in its yaml:
+# - bigfunction@: the functions acting on the users' own resources
+#   (export_to_storage, list_scheduled_queries, trigger_dataform), because
+#   the users granted access to that exact email;
+# - bigfunction-decrypt@: the functions decrypting ENCRYPTED_SECRET arguments;
+# - one account per other secret (bigfunction-gmaps@, bigfunction-ipinfo@...).
 cloud_run:
-  service_account: bigfunction@bigfunctions.iam.gserviceaccount.com
+  service_account: bigfunction-minimal@bigfunctions.iam.gserviceaccount.com
 
 quotas:
   # Shown to users who hit a quota (python functions).
