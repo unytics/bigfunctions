@@ -31,19 +31,145 @@ examples:
           'Authorization', 'Bearer ENCRYPTED_SECRET(ioLZsCtEu5ZKu...)'
         )
     output: "{...}"
-code: | #python
-  if not url:
-    return 'invalid url: it is null or empty'
-  if not url.startswith(('http://', 'https://')):
-    return 'invalid url: it does not start with http:// nor https://'
-  if 'google.internal' in url or '169.254.169.254' in url:
-    return 'invalid url: it is a google internal url'
-  if headers and not isinstance(headers, dict):
-    return 'invalid headers: it is not a json dict'
-  if 'metadata-flavor' in [k.lower() for k in (headers or {}).keys()]:
-    return 'invalid metadata-flavor header'
+init_code: | #python
+  import ipaddress
+  import socket
+  import urllib.parse
+
   import requests
-  return requests.get(url, headers=headers, allow_redirects=False).text
+  import urllib3.connection
+  import urllib3.connectionpool
+  import urllib3.util.connection
+
+
+  class ForbiddenUrl(Exception):
+    pass
+
+
+  def check_host_name(host):
+    host = (host or '').strip().lower().rstrip('.')
+    if not host:
+      raise ForbiddenUrl('invalid url: it has no host')
+    if host == 'metadata' or host == 'internal' or host.endswith('.internal'):
+      raise ForbiddenUrl('invalid url: it is a google internal url')
+
+
+  def check_ip(ip):
+    ip = ipaddress.ip_address(ip.split('%')[0])
+    ips = [ip]
+    if ip.version == 6:
+      # IPv4 addresses embedded in IPv6 ones (IPv4-mapped, 6to4, Teredo, NAT64)
+      if ip.ipv4_mapped:
+        ips.append(ip.ipv4_mapped)
+      if ip.sixtofour:
+        ips.append(ip.sixtofour)
+      if ip.teredo:
+        ips.extend(ip.teredo)
+      if ip in ipaddress.ip_network('64:ff9b::/96') or ip in ipaddress.ip_network('64:ff9b:1::/48'):
+        ips.append(ipaddress.ip_address(int(ip) & 0xFFFFFFFF))
+    for ip in ips:
+      if (
+        ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
+        or ip.is_multicast or ip.is_unspecified or not ip.is_global
+      ):
+        raise ForbiddenUrl('invalid url: it resolves to a non public ip address')
+
+
+  def check_url(url):
+    if not url:
+      raise ForbiddenUrl('invalid url: it is null or empty')
+    if not url.startswith(('http://', 'https://')):
+      raise ForbiddenUrl('invalid url: it does not start with http:// nor https://')
+    try:
+      parsed = urllib.parse.urlsplit(url)
+      host = parsed.hostname
+      parsed.port
+    except ValueError:
+      raise ForbiddenUrl('invalid url: it cannot be parsed')
+    if parsed.scheme not in ('http', 'https'):
+      raise ForbiddenUrl('invalid url: it does not start with http:// nor https://')
+    check_host_name(host)
+
+
+  def check_headers(headers):
+    if headers and not isinstance(headers, dict):
+      raise ForbiddenUrl('invalid headers: it is not a json dict')
+    if 'metadata-flavor' in [str(k).strip().lower() for k in (headers or {}).keys()]:
+      raise ForbiddenUrl('invalid metadata-flavor header')
+
+
+  def connect_to_public_ip(connection):
+    # Resolves the host, refuses it if any of its addresses is not public,
+    # then connects to the checked address: no second DNS resolution, hence
+    # no DNS rebinding. The URL host is kept for the Host header, TLS SNI
+    # and certificate verification.
+    host = connection._dns_host
+    check_host_name(host)
+    try:
+      infos = socket.getaddrinfo(host, connection.port, type=socket.SOCK_STREAM)
+    except socket.gaierror as e:
+      raise urllib3.exceptions.NameResolutionError(connection.host, connection, e) from e
+    ips = list(dict.fromkeys(info[4][0] for info in infos))
+    for ip in ips:
+      check_ip(ip)
+    error = None
+    for ip in ips:
+      try:
+        return urllib3.util.connection.create_connection(
+          (ip, connection.port),
+          connection.timeout,
+          source_address=connection.source_address,
+          socket_options=connection.socket_options,
+        )
+      except socket.timeout as e:
+        error = urllib3.exceptions.ConnectTimeoutError(connection, f'Connection to {connection.host} timed out.')
+      except OSError as e:
+        error = urllib3.exceptions.NewConnectionError(connection, f'Failed to establish a new connection: {e}')
+    raise error
+
+
+  class PublicHTTPConnection(urllib3.connection.HTTPConnection):
+    def _new_conn(self):
+      return connect_to_public_ip(self)
+
+
+  class PublicHTTPSConnection(urllib3.connection.HTTPSConnection):
+    def _new_conn(self):
+      return connect_to_public_ip(self)
+
+
+  class PublicHTTPConnectionPool(urllib3.connectionpool.HTTPConnectionPool):
+    ConnectionCls = PublicHTTPConnection
+
+
+  class PublicHTTPSConnectionPool(urllib3.connectionpool.HTTPSConnectionPool):
+    ConnectionCls = PublicHTTPSConnection
+
+
+  class PublicOnlyAdapter(requests.adapters.HTTPAdapter):
+    def init_poolmanager(self, *args, **kwargs):
+      super().init_poolmanager(*args, **kwargs)
+      self.poolmanager.pool_classes_by_scheme = {
+        'http': PublicHTTPConnectionPool,
+        'https': PublicHTTPSConnectionPool,
+      }
+
+
+  def public_only_session():
+    session = requests.Session()
+    session.trust_env = False  # no proxy from the environment: we connect directly
+    session.mount('http://', PublicOnlyAdapter())
+    session.mount('https://', PublicOnlyAdapter())
+    return session
+code: | #python
+  try:
+    check_url(url)
+    check_headers(headers)
+    with public_only_session() as session:
+      # redirects are not followed (as before): the redirect response is returned
+      return session.get(url, headers=headers, allow_redirects=False).text
+  except ForbiddenUrl as e:
+    return str(e)
 requirements: |
   requests
 quotas:

@@ -327,6 +327,11 @@ def decrypt_secrets(value):
     if not isinstance(value, str):
         return value
 
+    if 'ENCRYPTED_SECRET(' in value and not g.get('encrypted_secret_used'):
+        # Usage of encrypted secrets is logged (once per request, never the value)
+        g.encrypted_secret_used = True
+        log('encrypted_secret_used', 'true')
+
     encrypted_secrets = re.findall(r'ENCRYPTED_SECRET\(([^\)]*)\)', value)
     for encrypted_secret in encrypted_secrets:
         decrypted_secret = decrypt(encrypted_secret)
@@ -404,7 +409,8 @@ def handle():
         rows = data['calls']
         replies = compute_all_rows(rows)
         response = jsonify( { "replies" : replies} )
-        log('success')
+        # The last log of a request is the one kept in logs views
+        log('success', 'encrypted_secret_used' if g.get('encrypted_secret_used') else '')
         return response
     except QuotaException as e:
         error_message = e.args[0]
