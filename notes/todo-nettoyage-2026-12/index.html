@@ -1,0 +1,8130 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="BigFunctions are open-source BigQuery funcions that give you SQL-superpowers. BigFunctions can compute advanced transforms such as sentiment score of a text, or send data to any of your favorite SAAS tool. BigFunctions is dbt's best friend.">
+      
+      
+      
+        <link rel="canonical" href="https://unytics.io/bigfunctions/notes/todo-nettoyage-2026-12/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="/assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>To-do de nettoyage (décembre 2026) - BigFunctions</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<meta property="og:title" content="To-do de nettoyage (décembre 2026) - BigFunctions" />
+<meta property="twitter:card" content="summary" />
+<meta property="twitter:title" content="To-do de nettoyage (décembre 2026) - BigFunctions" />
+
+
+
+<meta property="og:description" content="BigFunctions are open-source BigQuery funcions that give you SQL-superpowers. BigFunctions can compute advanced transforms such as sentiment score of a text, or send data to any of your favorite SAAS tool. BigFunctions is dbt's best friend." />
+
+
+<meta property="og:type" content="website" />
+
+
+<meta property="og:url" content="https://unytics.io/bigfunctions/notes/todo-nettoyage-2026-12/" />
+
+
+
+<meta property="og:image" content="https://unytics.io/bigfunctions/assets/logo_and_name.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="2500" />
+<meta property="og:image:height" content="541" />
+<meta property="twitter:image" content="https://unytics.io/bigfunctions/assets/logo_and_name.png" />
+<meta property="twitter:image:alt" content="Supercharge BigQuery with BigFunctions" />
+
+
+
+<script defer data-domain="unytics.io" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+
+
+
+<style>
+.md-typeset .admonition.abstract,
+.md-typeset details.abstract {
+  border-color: rgb(43, 155, 70);
+}
+.md-typeset .abstract > .admonition-title,
+.md-typeset .abstract > summary {
+  background-color: var(--md-primary-fg-color);
+}
+.md-typeset .abstract > .admonition-title::before,
+.md-typeset .abstract > summary::before {
+  background-color: var(--md-primary-fg-color);
+  -webkit-mask-image: var(--md-admonition-icon--abstract);
+          mask-image: var(--md-admonition-icon--abstract);
+}
+
+
+
+.admonition.note {
+  font-size: .8rem;
+}
+
+
+/*------- ANNOUNCEMENT BANNER -------*/
+.md-banner p {
+    line-height: 2.4!important;
+}
+.md-banner p a {
+    color: var(--md-footer-fg-color--light)!important;
+      margin: 0 10px;
+}
+.md-banner p a:hover {
+    color: white!important;
+}
+.md-banner a svg {
+  max-height: 1.2rem !important;
+}
+
+
+/*------- HOME PAGE -------*/
+.md-typeset .md-button:hover {
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-bg-color);
+}
+.md-typeset .md-button.md-button--primary:hover {
+  color: var(--md-primary-fg-color);
+  background-color: var(--md-primary-bg-color);
+  border-color: var(--md-primary-fg-color);
+}
+
+.hero__image {
+  max-width: 1000px;
+  /*min-width: 600px;*/
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.md-button--center {
+    text-align: center;
+}
+
+.md-content .hero h1, .md-content li>h2 {
+  background-image: linear-gradient(60deg, #495ccdff, #232c60ff);
+  background-clip: text;
+  color: #0000;
+}
+
+.md-content .hero h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.1 ;
+  margin: 0 0 0.3em!important;
+}
+
+.md-content .hero p, .md-content .hero li {
+  color: rgb(92, 92, 92);
+}
+
+
+.md-content li>h2 {
+    font-weight: 600;
+}
+
+.md-content h1 a.headerlink, .md-content h2 a.headerlink, .md-content h3 a.headerlink {
+  display: none;
+}
+
+.md-content .big-word {
+  font-weight: 700!important;
+  color: rgb(38, 38, 38)!important;
+  font-size: 3rem;
+  line-height: 1;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.md-typeset .functions-table table {
+  font-size: 0.8rem;
+}
+
+
+.md-content .breadcrumb ul {
+  display: inline-flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.md-content .breadcrumb ul li {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  font-size: .7rem;
+}
+
+.md-content .breadcrumb ul li a {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-content .breadcrumb ul li a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+
+img.gray-scale {
+  filter: grayscale(100%); /* Standard */
+  -webkit-filter: grayscale(100%); /* Webkit */
+  vertical-align: middle;
+}
+
+.md-typeset .primary-background {
+  background-color: var(--md-primary-fg-color);
+  padding: 20px;
+}
+
+.md-typeset .primary-border {
+  border: .1rem solid;
+  border-radius: .1rem;
+  border-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .max-width-800 {
+  max-width: 800px;
+  margin: auto;
+}
+
+.md-typeset .max-width-800.md\:two-columns>ul>li {
+  background-color: white;
+  padding: 0 2rem 2rem;
+  max-width: 400px;
+  margin: auto;
+  height: 100%;
+}
+
+.md-typeset .max-width-800.md\:two-columns>ul>li p {
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+}
+
+
+
+
+.mt-neg {
+  margin-top: -20px!important;
+}
+
+
+/*------- HERO -------*/
+.hero {
+  max-width: 700px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+
+/* Code keeps its indentation: no centering inherited from the hero */
+.hero pre, .hero code {
+  text-align: left;
+}
+
+/* A bit smaller, so that the longest lines of the examples fit in the hero */
+.md-typeset .hero pre > code {
+  font-size: .75em;
+}
+
+.hero p {
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.text-center {
+  text-align: center;
+}
+
+
+/*------- TWO COLUMNS -------*/
+.md-typeset .lg\:two-columns, .md-typeset .md\:two-columns {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  column-gap: 2rem;
+  grid-row-gap: 20px;
+}
+
+.md-typeset .lg\:two-columns>ul, .md-typeset .md\:two-columns>ul {
+    display: contents;
+}
+
+.md-typeset .lg\:two-columns>ul>li, .md-typeset .md\:two-columns>ul>li {
+    display: block;
+    margin: 0;
+    padding: .8rem;
+}
+
+
+
+/*------- FROM MEDIUM SCREEN -------*/
+@media (min-width: 640px) {
+  .md-content .hero h1 {
+    font-size: 3rem!important;
+  }
+
+  .md-content .big-word {
+    font-size: 4.5rem!important;
+  }
+
+  .hero p {
+    font-size: 1rem!important;
+  }
+
+  .hero .small {
+    font-size: 0.8rem!important;
+  }
+
+  .md-typeset .md\:two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*------- FROM LARGE SCREEN -------*/
+@media (min-width: 1024px) {
+
+  .md-typeset .lg\:two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md-typeset .lg\:revert-items>ul>li:nth-of-type(2) {
+     order: -9999!important;
+  }
+}
+
+</style>
+
+
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bigfunctions-to-do-de-nettoyage" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <p style="text-align: right;">
+
+    <a href="https://github.com/unytics/bigfunctions" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+    </a>
+
+    <a href="https://join.slack.com/t/unytics/shared_invite/zt-1gbv491mu-cs03EJbQ1fsHdQMcFN7E1Q" target="_blank" rel="noopener" title="join.slack.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M94.12 315.1c0 25.9-21.16 47.06-47.06 47.06S0 341 0 315.1s21.16-47.06 47.06-47.06h47.06zm23.72 0c0-25.9 21.16-47.06 47.06-47.06s47.06 21.16 47.06 47.06v117.84c0 25.9-21.16 47.06-47.06 47.06s-47.06-21.16-47.06-47.06zm47.06-188.98c-25.9 0-47.06-21.16-47.06-47.06S139 32 164.9 32s47.06 21.16 47.06 47.06v47.06zm0 23.72c25.9 0 47.06 21.16 47.06 47.06s-21.16 47.06-47.06 47.06H47.06C21.16 243.96 0 222.8 0 196.9s21.16-47.06 47.06-47.06zm188.98 47.06c0-25.9 21.16-47.06 47.06-47.06S448 171 448 196.9s-21.16 47.06-47.06 47.06h-47.06zm-23.72 0c0 25.9-21.16 47.06-47.06 47.06s-47.06-21.16-47.06-47.06V79.06c0-25.9 21.16-47.06 47.06-47.06s47.06 21.16 47.06 47.06zM283.1 385.88c25.9 0 47.06 21.16 47.06 47.06S309 480 283.1 480s-47.06-21.16-47.06-47.06v-47.06zm0-23.72c-25.9 0-47.06-21.16-47.06-47.06s21.16-47.06 47.06-47.06h117.84c25.9 0 47.06 21.16 47.06 47.06s-21.16 47.06-47.06 47.06z"></path></svg>
+    </a>
+
+    <a href="https://www.linkedin.com/company/unytics/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
+    </a>
+
+  </p>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="BigFunctions" class="md-header__button md-logo" aria-label="BigFunctions" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BigFunctions
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              To-do de nettoyage (décembre 2026)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/unytics/bigfunctions" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    unytics/bigfunctions
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../bigfunctions/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Bigfunctions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../framework/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Framework
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../community/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Community
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../blog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Blog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../chat_with_us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Partner with us
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BigFunctions" class="md-nav__button md-logo" aria-label="BigFunctions" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    BigFunctions
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/unytics/bigfunctions" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    unytics/bigfunctions
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bigfunctions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bigfunctions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/load/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Load Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/load/public_services/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Services
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Public Services
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/exchange_rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    exchange_rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_appstore_reviews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_appstore_reviews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_google_trends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_google_trends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_meteo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_meteo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_playstore_reviews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_playstore_reviews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_transport_emissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_transport_emissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/list_public_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    list_public_datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/load_google_trends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    load_google_trends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/load/web/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_data_from_apify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_data_from_apify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_webpage_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_webpage_metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_webpage_structured_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_webpage_structured_data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/load_duckdb_database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    load_duckdb_database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/load_duckdb_database_into_temp_dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    load_duckdb_database_into_temp_dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/load_file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    load_file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/load_file_into_temp_dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    load_file_into_temp_dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/load/saas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAAS Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SAAS Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_json
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/load_pinterest_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    load_pinterest_report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/load_pinterest_report_into_temp_dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    load_pinterest_report_into_temp_dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/load/generate/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/faker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    faker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/ai/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_2" id="__nav_2_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/generate_face_embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    generate_face_embedding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/machine_learning/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_3" id="__nav_2_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Machine Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/precision_recall_auc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    precision_recall_auc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/precision_recall_curve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    precision_recall_curve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/prophet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prophet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/prophet_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prophet_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/roc_auc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roc_auc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/roc_curve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roc_curve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/ga4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GA
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_4" id="__nav_2_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/create_ga4_views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    create_ga4_views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/graph/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_5" id="__nav_2_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graph
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/connected_components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    connected_components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/transform_geo_data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform Geo Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_6" id="__nav_2_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform Geo Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/geocode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    geocode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/geocode_fr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    geocode_fr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/h3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    h3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/reverse_geocode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    reverse_geocode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/validate_address/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    validate_address
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/transform_json/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform Json
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_7" id="__nav_2_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform Json
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/create_materialized_view_w_flattened_json_column/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    create_materialized_view_w_flattened_json_column
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/items2json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    items2json
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json_column_schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json_column_schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json_items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json_items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json_keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json_keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json_merge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json_merge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json_query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json_query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json_schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json_schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json_values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json_values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/sql_to_flatten_json_column/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sql_to_flatten_json_column
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/convert_data_format/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convert Data Format
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_8" id="__nav_2_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Convert Data Format
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/html2pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    html2pdf
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json2excel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json2excel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/json2xml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    json2xml
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/markdown2html/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    markdown2html
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/xml2json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    xml2json
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/transform_ip/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform Ip
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_9" id="__nav_2_3_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform Ip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/ip2asn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ip2asn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/ip2continent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ip2continent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/ip2continent_name/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ip2continent_name
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/ip2country/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ip2country
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/ip2country_name/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ip2country_name
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/ip_range2ip_networks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ip_range2ip_networks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/transform_date/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform Date
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_10" id="__nav_2_3_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform Date
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/date_sub_isoyear/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    date_sub_isoyear
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/generate_dates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    generate_dates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/gregorian2hijri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gregorian2hijri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/is_public_holiday/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    is_public_holiday
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/parse_date/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    parse_date
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/translated_month_name/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    translated_month_name
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/translated_weekday_name/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    translated_weekday_name
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/transform_string/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform String
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_11" id="__nav_2_3_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform String
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/camel2snake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    camel2snake
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/convert_non_ascii_characters_to_unicode_escape_sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert_non_ascii_characters_to_unicode_escape_sequences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/detect_language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    detect_language
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/is_email_valid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    is_email_valid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/is_phone_number_valid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    is_phone_number_valid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/ngram_frequency_similarity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ngram_frequency_similarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/parse_url/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    parse_url
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/parse_user_agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    parse_user_agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/phone_number_info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phone_number_info
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/remove_accents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_accents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/remove_extra_whitespaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_extra_whitespaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/remove_strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_strings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/remove_words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/render_handlebars_template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    render_handlebars_template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/render_template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    render_template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/replace_special_characters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    replace_special_characters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/url_decode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    url_decode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/xml_extract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    xml_extract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/transform_array/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform Array
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_12" id="__nav_2_3_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform Array
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/are_arrays_equal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    are_arrays_equal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/array_contains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    array_contains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/array_intersect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    array_intersect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/array_union/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    array_union
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/benford_distance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    benford_distance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/distinct_values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    distinct_values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/find_greater_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    find_greater_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/find_lower_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    find_lower_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/find_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    find_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/frequent_values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    frequent_values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/last_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    last_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/max_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    max_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/median_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    median_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/min_max_scaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    min_max_scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/min_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    min_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/percentile_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    percentile_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/rare_values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rare_values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/remove_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/sort_values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sort_values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/sort_values_desc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sort_values_desc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/sum_values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sum_values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/z_scores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    z_scores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/transform/transform_numeric/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transform Numeric
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_13" id="__nav_2_3_13_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transform Numeric
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/compute_linear_regression_coefficients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compute_linear_regression_coefficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/format_percentage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    format_percentage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/format_readable_quantity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    format_readable_quantity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/format_readable_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    format_readable_size
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/nps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/quantize_into_bins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quantize_into_bins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/quantize_into_bins_with_labels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quantize_into_bins_with_labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/quantize_into_fixed_width_bins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quantize_into_fixed_width_bins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/weighted_average/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    weighted_average
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/take_actions/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Take Actions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Take Actions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/take_actions/trigger_event/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trigger Event
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trigger Event
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/refresh_powerbi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    refresh_powerbi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/refresh_tableau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    refresh_tableau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/trigger_dataform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    trigger_dataform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/take_actions/notify/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notify
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Notify
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_google_chat_message/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_google_chat_message
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_mail_with_excel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_mail_with_excel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_mail_with_gmail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_mail_with_gmail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_mail_with_sendgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_mail_with_sendgrid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_slack_message/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_slack_message
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_sms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_sms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_teams_adaptive_card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_teams_adaptive_card
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/send_teams_message/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    send_teams_message
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/take_actions/export/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_4" id="__nav_2_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Export
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/export_table_to_datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    export_table_to_datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/export_to_datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    export_to_datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/export_to_pubsub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    export_to_pubsub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/export_to_storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    export_to_storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/post/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    post
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/upload_table_to_gsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upload_table_to_gsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/upload_to_gsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upload_to_gsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../bigfunctions/utils/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utils
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/deduplicate_rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    deduplicate_rows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/delete_empty_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    delete_empty_datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_daily_jobs_cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_daily_jobs_cost
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_latest_partition_timestamp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_latest_partition_timestamp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_table_columns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_table_columns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/get_view_history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_view_history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/list_scheduled_queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    list_scheduled_queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/sleep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sleep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/timestamp_from_unix_date_time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    timestamp_from_unix_date_time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/timestamp_to_unix_date_time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    timestamp_to_unix_date_time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigfunctions/upsert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upsert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../community/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join the Community
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://join.slack.com/t/unytics/shared_invite/zt-1gbv491mu-cs03EJbQ1fsHdQMcFN7E1Q" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join Slack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/unytics/bigfunctions" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a star on GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/unytics/bigfunctions/issues/new?assignees=&labels=new-bigfunction&projects=&template=0_new_bigfunction.yaml&title=%5Bnew%5D%3A+%60function_name%28argument1%2C+argument2%29%60" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Suggest a function
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/unytics/bigfunctions/issues/new/choose" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report a bug
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat_with_us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partner with us
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-les-regles-du-nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Les règles du nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-etape-0-mesurer-1-jour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Étape 0 : mesurer (1 jour)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Étape 0 : mesurer (1 jour)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-resultats-usage-des-fonctions-python-au-9-decembre-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Résultats : usage des fonctions Python (au 9 décembre 2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fonctions-a-retirer-bigquery-le-fait-nativement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fonctions à retirer : BigQuery le fait nativement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Fonctions à retirer : BigQuery le fait nativement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#20-decisions-arretees-9-decembre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.0 Décisions arrêtées (9 décembre)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-ia-generative-toutes-en-python-sur-linfrastructure-dunytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 IA générative (toutes en Python, sur l'infrastructure d'Unytics)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-donnees-sensibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Données sensibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-machine-learning-et-statistiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Machine learning et statistiques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-dates-tableaux-json-metadonnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Dates, tableaux, JSON, métadonnées
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-execution-de-code-et-utilitaires-sans-objet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Exécution de code et utilitaires sans objet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-remplacees-par-bi-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Remplacées par BI Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fonctions-a-verifier-une-par-une-elles-dependent-dun-service-externe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fonctions à vérifier une par une (elles dépendent d'un service externe)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ce-qui-reste-et-quil-faut-garder-propre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ce qui reste, et qu'il faut garder propre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-les-fonctions-internes-en-chantier-ou-orphelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Les fonctions internes, en chantier, ou orphelines
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Les fonctions internes, en chantier, ou orphelines">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-datasets-temporaires-et-scheduled-queries-du-projet-bigfunctions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Datasets temporaires et scheduled queries du projet bigfunctions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-le-depot-et-loutillage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Le dépôt et l'outillage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Le dépôt et l&#39;outillage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-passer-a-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Passer à uv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-dependances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Dépendances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-qualite-et-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Qualité et CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-le-site-le-trafic-et-la-qualite-faisable-tout-de-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Le site, le trafic et la qualité (faisable tout de suite)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Le site, le trafic et la qualité (faisable tout de suite)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-les-pages-de-fonctions-le-premier-actif-de-trafic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Les pages de fonctions (le premier actif de trafic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-la-page-daccueil-et-les-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 La page d'accueil et les messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-liens-et-confiance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Liens et confiance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-pour-les-moteurs-et-les-assistants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Pour les moteurs et les assistants
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ordre-et-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Ordre et charge
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  <!-- Tags -->
+
+
+<!-- Actions -->
+
+  
+  
+
+
+<!--
+  Hack: check whether the content contains a h1 headline. If it doesn't, the
+  page title (or respectively site name) is used as the main headline.
+-->
+<!--  -->
+
+<!-- Page content -->
+<h1 id="bigfunctions-to-do-de-nettoyage">BigFunctions : to-do de nettoyage<a class="headerlink" href="#bigfunctions-to-do-de-nettoyage" title="Permanent link">¶</a></h1>
+<p><em>Décembre 2026. Note interne, non indexée. Elle accompagne l'<a href="../analyse-strategique-2026-12/">analyse stratégique</a> : nettoyer le catalogue (170 fonctions), remettre le dépôt en état et améliorer ce qui se voit du site, sans relancer le projet. Les équivalents natifs cités sont ceux de la documentation de BigQuery à cette date ; ceux marqués « à vérifier » doivent être testés avant d'écrire la page de remplacement.</em></p>
+<p><em>Mise à jour du 9 décembre : les chiffres d'usage des fonctions Python (§1) sont mesurés, et les décisions qui en découlent sont reportées dans chaque section : liste arrêtée des suppressions en §2.0 (IA avec équivalent natif, Airbyte, fonctions internes) ; <code>sleep</code>, <code>prophet</code> et <code>generate_face_embedding</code> sont gardées, ainsi que les fonctions inutilisées qui ont du sens ; les datasets temporaires et les scheduled queries ont leur propre section (§5.1).</em></p>
+<hr />
+<h2 id="0-les-regles-du-nettoyage">0. Les règles du nettoyage<a class="headerlink" href="#0-les-regles-du-nettoyage" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Mesurer avant de retirer.</strong> Une fonction publique est appelée depuis les requêtes d'autres projets : la retirer casse leurs requêtes. On décide fonction par fonction avec les chiffres d'usage (§1).</li>
+<li><strong>Retirer en trois temps</strong>, jamais d'un coup :<ul>
+<li><strong>Déprécier</strong> : la page dit « dépréciée », donne l'équivalent natif en SQL à copier, et la fonction marche encore ;</li>
+<li><strong>Couper</strong> (après 2 à 3 mois) : la fonction renvoie une erreur claire, <code>ERROR('send_x est retirée : utilisez AI.GENERATE, voir https://unytics.io/bigfunctions/...')</code> ;</li>
+<li><strong>Supprimer</strong> des datasets publics. <strong>La page reste</strong>, réécrite en « Comment faire X nativement dans BigQuery » : elle garde son trafic Google et devient honnête.</li>
+</ul>
+</li>
+<li><strong>Priorité aux fonctions Python (remote).</strong> Elles tournent sur le Cloud Run d'Unytics : elles coûtent, elles cassent quand une API change, et elles font sortir les données du projet de l'appelant. Les fonctions SQL et JS tournent dans BigQuery, chez l'appelant, et ne coûtent rien à Unytics : les garder ne pose pas de problème, il suffit d'ajouter l'équivalent natif sur leur page.</li>
+<li><strong>Une fonction cassée est retirée ou réparée dans la semaine.</strong> C'est ce qui fait le plus de tort au projet.</li>
+</ol>
+<hr />
+<h2 id="1-etape-0-mesurer-1-jour">1. Étape 0 : mesurer (1 jour)<a class="headerlink" href="#1-etape-0-mesurer-1-jour" title="Permanent link">¶</a></h2>
+<ul>
+<li>[x] <strong>Appels par fonction Python</strong>, sur 12 mois et 90 jours (fait le 9 décembre, résultats ci-dessous). Pour les fonctions SQL et JS, l'usage n'est pas mesurable : elles tournent dans le projet de l'appelant.</li>
+<li>[ ] <strong>Coût mensuel</strong> par service : Cloud Run, SendGrid, API Google Maps, Vertex AI, ipinfo, Apify.</li>
+<li>[ ] <strong>Trafic des pages</strong> dans Plausible (déjà installé sur le site) : les 30 pages les plus vues, les recherches d'entrée.</li>
+<li>[ ] <strong>Google Search Console</strong> pour <code>unytics.io</code> : vérifier que le site y est, relever les requêtes qui amènent sur <code>/bigfunctions/</code>.</li>
+<li>[ ] Ranger le résultat dans un tableau (fonction, appels 90 j, projets distincts, coût, vues de la page) : c'est lui qui tranche les cas « à décider » ci-dessous.</li>
+</ul>
+<h3 id="11-resultats-usage-des-fonctions-python-au-9-decembre-2026">1.1 Résultats : usage des fonctions Python (au 9 décembre 2026)<a class="headerlink" href="#11-resultats-usage-des-fonctions-python-au-9-decembre-2026" title="Permanent link">¶</a></h3>
+<p>Source : <code>bigfunctions.logs.mv_remote_functions_logs</code>, la vue matérialisée des journaux Cloud Run (une ligne par appel). Les tables brutes (<code>run_googleapis_com_stdout</code>, <code>run_googleapis_com_requests</code>, plus de 200 Go chacune) ne doivent pas être requêtées directement ; filtrer toujours sur <code>day</code>. « Échecs » regroupe tout ce qui n'est pas <code>success</code> : <code>started</code> (appel sans statut final), <code>assertion_error</code> (entrée invalide), <code>error</code>, <code>quota_error</code>.</p>
+<p><strong>Sur 57 fonctions Python, 39 ont été appelées en 12 mois.</strong> Les plus utilisées :</p>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Utilisateurs 12 mois</th>
+<th>Utilisateurs 90 j</th>
+<th>Appels 12 mois</th>
+<th>Échecs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sleep</code></td>
+<td>2 379</td>
+<td>1 050</td>
+<td>25 345</td>
+<td>~0 %</td>
+</tr>
+<tr>
+<td><code>send_mail</code></td>
+<td>97</td>
+<td>43</td>
+<td>13 078</td>
+<td>4 %</td>
+</tr>
+<tr>
+<td><code>exchange_rate</code></td>
+<td>76</td>
+<td>36</td>
+<td>42 M</td>
+<td>~0 %</td>
+</tr>
+<tr>
+<td><code>send_google_chat_message</code></td>
+<td>69</td>
+<td>41</td>
+<td>109 398</td>
+<td>~0 %</td>
+</tr>
+<tr>
+<td><code>send_slack_message</code></td>
+<td>54</td>
+<td>30</td>
+<td>58 313</td>
+<td><strong>34 %</strong></td>
+</tr>
+<tr>
+<td><code>post</code> / <code>get</code></td>
+<td>50 / 43</td>
+<td>34 / 14</td>
+<td>44 884 / 4 151</td>
+<td>faibles</td>
+</tr>
+<tr>
+<td><code>geocode</code></td>
+<td>41</td>
+<td>6</td>
+<td>50 602</td>
+<td><strong>97 %</strong></td>
+</tr>
+<tr>
+<td><code>faker</code></td>
+<td>29</td>
+<td>6</td>
+<td>33 097</td>
+<td>~0 %</td>
+</tr>
+<tr>
+<td><code>ip2country</code></td>
+<td>28</td>
+<td>14</td>
+<td>5,2 M</td>
+<td>1,6 %</td>
+</tr>
+<tr>
+<td><code>send_teams_message</code></td>
+<td>20</td>
+<td>5</td>
+<td>4 261</td>
+<td>11 %</td>
+</tr>
+<tr>
+<td><code>load_file_into_temp_dataset</code></td>
+<td>11</td>
+<td>5</td>
+<td>31 719</td>
+<td><strong>40 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Le noyau réellement utilisé, ce sont les <strong>notifications</strong> (e-mail, Google Chat, Slack), <strong>HTTP</strong> (<code>post</code>, <code>get</code>), le <strong>taux de change</strong> et la <strong>géolocalisation d'IP</strong> : des fonctions qui ont besoin du réseau, ce que BigQuery ne fait pas nativement.</p>
+<p><strong>Cassées ou presque</strong> (plus d'un tiers d'échecs) : <code>geocode</code> (97 %), <code>validate_address</code> (95 %), <code>reverse_geocode</code> (87 %), <code>send_mail_with_gmail</code> et <code>send_sms</code> (100 %), <code>get_webpage_data</code> (100 %), <code>load_file_into_temp_dataset</code> (40 %), <code>send_slack_message</code> (34 %).</p>
+<p><strong>Zéro appel en 12 mois</strong> (fonctions Python présentes dans le dépôt) : <code>generate_categories</code>, <code>generate_face_embedding</code>, <code>sentiment_score</code>, <code>detect_sensitive_info</code>, <code>load_saas_data_into_temp_dataset</code>, <code>get_github_data</code>, <code>load_pinterest_report_into_temp_dataset</code>, <code>load_duckdb_database_into_temp_dataset</code>, <code>get_data_from_apify</code>, <code>export_to_datastore</code>, <code>export_to_storage</code>, <code>trigger_dataform</code>, <code>send_mail_with_sendgrid</code>, <code>send_teams_adaptive_card</code>, <code>html2pdf</code>, <code>ip_range2ip_networks</code>, <code>list_scheduled_queries</code>, <code>generate_website</code> (wip), <code>_export_table_to_unytics</code>, <code>create_temp_dataset</code>. Les procédures qui les appellent (<code>load_saas_data</code>, <code>load_pinterest_report</code>, <code>load_duckdb_database</code>...) sont donc à zéro aussi.</p>
+<p><strong>Services Cloud Run sans fonction dans le dépôt</strong> : <code>classify-text</code> (38 431 appels, 1 seul utilisateur, aucun depuis mars 2026) et <code>categorize-datasets</code> (1 appel). [ ] Supprimer ces services Cloud Run.</p>
+<hr />
+<h2 id="2-fonctions-a-retirer-bigquery-le-fait-nativement">2. Fonctions à retirer : BigQuery le fait nativement<a class="headerlink" href="#2-fonctions-a-retirer-bigquery-le-fait-nativement" title="Permanent link">¶</a></h2>
+<h3 id="20-decisions-arretees-9-decembre">2.0 Décisions arrêtées (9 décembre)<a class="headerlink" href="#20-decisions-arretees-9-decembre" title="Permanent link">¶</a></h3>
+<p><strong>Principe</strong> : on supprime ce qui est sans objet ou risqué ; une fonction inutilisée mais qui a du sens <strong>reste</strong> (elle ne coûte rien sur Cloud Run tant qu'elle n'est pas appelée).</p>
+<p><strong>À supprimer</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Fonctions</th>
+<th>Raison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ask_ai</code>, <code>categorize</code>, <code>generate_categories</code>, <code>sentiment_score</code>, <code>translate</code>, <code>get_webpage_data</code>, <code>generate_sql</code>, <code>ask_my_data</code>, <code>ask_appstore_reviews</code></td>
+<td>IA avec un équivalent natif dans BigQuery (<code>AI.GENERATE</code>, <code>AI.CLASSIFY</code>, <code>AI.SCORE</code>...) ; les trois dernières passent par <code>ask_ai</code></td>
+</tr>
+<tr>
+<td>Services Cloud Run <code>classify-text</code>, <code>categorize-datasets</code></td>
+<td>plus de code dans le dépôt ; <code>classify-text</code> sans appel depuis mars 2026</td>
+</tr>
+<tr>
+<td><code>load_saas_data</code>, <code>load_saas_data_into_temp_dataset</code>, <code>get_github_data</code></td>
+<td>Airbyte : 0 appel en 12 mois, Airbyte Serverless en sommeil</td>
+</tr>
+<tr>
+<td><code>_export_table_to_unytics</code>, <code>export_table_to_unytics</code>, <code>create_temp_dataset</code></td>
+<td>internes, publiques par accident, 0 appel</td>
+</tr>
+<tr>
+<td><code>generate_website</code> (<code>wip/</code>)</td>
+<td>jamais terminée, 0 appel</td>
+</tr>
+<tr>
+<td><code>deidentify</code>, <code>detect_sensitive_info</code></td>
+<td>Sensitive Data Protection le fait nativement ; envoyer des données personnelles à un tiers pour les masquer est un contresens</td>
+</tr>
+<tr>
+<td><code>run_python</code></td>
+<td>code arbitraire sur l'infrastructure d'Unytics ; les UDF Python natives le font chez l'appelant</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gardées</strong> :</p>
+<ul>
+<li><code>prophet</code>, <code>prophet_table</code> : <strong>utilisée en production</strong>, pas seulement en test. Gina Tricot l'appelle quasi chaque jour depuis février 2025 (10 610 appels, 206 jours, encore aujourd'hui) ; un compte de service <code>jd-meateater-site</code> environ chaque semaine depuis janvier 2026 ; trois comptes gmail.com presque chaque jour de décembre 2024 à juillet 2026. [ ] Ajouter sur la page l'équivalent <code>AI.FORECAST</code> / <code>ML.FORECAST</code>, sans la déprécier.</li>
+<li><code>generate_face_embedding</code> : détecte le visage (RetinaFace) <strong>et</strong> calcule un embedding de reconnaissance faciale (Facenet512). BigQuery n'a pas d'équivalent complet : <code>ML.ANNOTATE_IMAGE</code> (<code>FACE_DETECTION</code>) fait la détection, rien ne fait l'embedding d'identité. Bon exemple de travail sur des données non structurées (avec les <em>object tables</em>). [ ] Corriger la description (le vecteur fait 512 valeurs, pas 4 096). [ ] Avertir sur la page : photos de visages et embedding biométrique (RGPD, article 9) ; pour des données réelles, déployer la fonction dans son propre projet.</li>
+<li>Sans usage mais utiles : <code>export_to_storage</code>, <code>export_to_datastore</code>, <code>export_table_to_datastore</code>, <code>trigger_dataform</code>, <code>send_mail_with_sendgrid</code>, <code>send_teams_adaptive_card</code> (à migrer vers Workflows), <code>html2pdf</code>, <code>ip_range2ip_networks</code>, <code>list_scheduled_queries</code>, <code>get_data_from_apify</code>, <code>get_meteo</code>, <code>load_pinterest_report*</code>, <code>load_duckdb_database*</code>, <code>list_public_datasets</code>.</li>
+<li><code>detect_language</code> (JS, gratuite).</li>
+</ul>
+<p>Les fonctions cassées (<code>geocode</code>, <code>validate_address</code>, <code>reverse_geocode</code>, <code>send_sms</code>, <code>send_mail_with_gmail</code>, <code>send_slack_message</code>) sont à <strong>réparer</strong> (§3) ; on ne les retire que si la réparation n'en vaut pas la peine.</p>
+<p>Les tableaux qui suivent gardent le détail des équivalents natifs ; en cas de différence, ce §2.0 fait foi.</p>
+<h3 id="21-ia-generative-toutes-en-python-sur-linfrastructure-dunytics">2.1 IA générative (toutes en Python, sur l'infrastructure d'Unytics)<a class="headerlink" href="#21-ia-generative-toutes-en-python-sur-linfrastructure-dunytics" title="Permanent link">¶</a></h3>
+<p><strong>L'usage confirme le retrait</strong> : sur 12 mois, <code>ask_ai</code> a eu 30 utilisateurs mais 1 seul sur les 90 derniers jours (21 % d'échecs) ; <code>translate</code> 3 utilisateurs sur 90 jours (21 % d'échecs) ; <code>categorize</code> 2 appels ; <code>get_webpage_data</code> 8 appels, tous en échec ; <code>generate_categories</code> et <code>sentiment_score</code> aucun. <code>generate_sql</code>, <code>ask_my_data</code> et <code>ask_appstore_reviews</code> passent par <code>ask_ai</code>. Les retirer toutes ensemble, en commençant par celles à zéro appel (coupure directe, sans période de dépréciation), et prévenir les 3 utilisateurs de <code>translate</code> avec l'équivalent natif.</p>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Équivalent natif</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ask_ai</code></td>
+<td><code>AI.GENERATE</code></td>
+<td>[ ] Retirer</td>
+</tr>
+<tr>
+<td><code>categorize</code></td>
+<td><code>AI.CLASSIFY</code> (catégories données), <code>AI.GENERATE</code> avec un schéma de sortie</td>
+<td>[ ] Retirer (utilise un modèle Gemini 1.5 retiré)</td>
+</tr>
+<tr>
+<td><code>generate_categories</code></td>
+<td><code>AI.GENERATE_TABLE</code> / <code>AI.AGG</code> (à vérifier)</td>
+<td>[ ] Retirer (Gemini 1.5 retiré)</td>
+</tr>
+<tr>
+<td><code>sentiment_score</code></td>
+<td><code>AI.SCORE</code>, ou <code>ML.UNDERSTAND_TEXT</code> (à vérifier)</td>
+<td>[ ] Retirer</td>
+</tr>
+<tr>
+<td><code>translate</code></td>
+<td><code>ML.TRANSLATE</code> (à vérifier), ou <code>AI.GENERATE</code></td>
+<td>[ ] Retirer</td>
+</tr>
+<tr>
+<td><code>generate_sql</code></td>
+<td>Gemini dans BigQuery (génération de SQL dans l'éditeur) et assistants connectés</td>
+<td>[ ] Retirer</td>
+</tr>
+<tr>
+<td><code>ask_my_data</code></td>
+<td>Gemini dans BigQuery, analyses conversationnelles, assistants connectés à BigQuery</td>
+<td>[ ] Retirer</td>
+</tr>
+<tr>
+<td><code>ask_appstore_reviews</code></td>
+<td><code>AI.GENERATE</code> sur les avis de <code>get_appstore_reviews</code></td>
+<td>[ ] Retirer (la page peut montrer la combinaison native)</td>
+</tr>
+<tr>
+<td><code>get_webpage_data</code></td>
+<td><code>get</code> (ou <code>get_webpage_metadata</code>) puis <code>AI.GENERATE</code></td>
+<td>[ ] Retirer : cassée (Gemini 1.5, ticket #201)</td>
+</tr>
+<tr>
+<td><code>generate_face_embedding</code></td>
+<td>Pas d'équivalent complet : <code>ML.ANNOTATE_IMAGE</code> (<code>FACE_DETECTION</code>) pour la détection seule</td>
+<td>[x] <strong>Garder</strong> (§2.0), avec un avertissement sur les données biométriques</td>
+</tr>
+<tr>
+<td><code>detect_language</code> (JS)</td>
+<td><code>AI.GENERATE</code>, <code>ML.UNDERSTAND_TEXT</code> (à vérifier)</td>
+<td>[ ] Garder (gratuit, JS) mais citer l'alternative</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-donnees-sensibles">2.2 Données sensibles<a class="headerlink" href="#22-donnees-sensibles" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Équivalent natif</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deidentify</code></td>
+<td>Sensitive Data Protection (désidentification, intégration BigQuery)</td>
+<td>[ ] Retirer : envoyer des données personnelles au Cloud Run d'un tiers pour les masquer est un contresens (2 appels en 12 mois)</td>
+</tr>
+<tr>
+<td><code>detect_sensitive_info</code></td>
+<td>Sensitive Data Protection (profilage natif des tables BigQuery)</td>
+<td>[ ] Retirer, même raison (0 appel)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-machine-learning-et-statistiques">2.3 Machine learning et statistiques<a class="headerlink" href="#23-machine-learning-et-statistiques" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Équivalent natif</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prophet</code>, <code>prophet_table</code></td>
+<td><code>AI.FORECAST</code> (TimesFM), <code>ML.FORECAST</code> avec <code>ARIMA_PLUS</code></td>
+<td>[x] <strong>Garder</strong> : utilisée en production (§2.0) ; citer l'équivalent natif sur la page</td>
+</tr>
+<tr>
+<td><code>z_scores</code></td>
+<td><code>ML.STANDARD_SCALER</code></td>
+<td>[ ] Déprécier, garder la page</td>
+</tr>
+<tr>
+<td><code>min_max_scaler</code></td>
+<td><code>ML.MIN_MAX_SCALER</code></td>
+<td>[ ] Déprécier, garder la page</td>
+</tr>
+<tr>
+<td><code>quantize_into_bins</code>, <code>quantize_into_bins_with_labels</code></td>
+<td><code>ML.BUCKETIZE</code>, <code>RANGE_BUCKET</code></td>
+<td>[ ] Déprécier, garder la page</td>
+</tr>
+<tr>
+<td><code>quantize_into_fixed_width_bins</code></td>
+<td><code>RANGE_BUCKET</code> sur un <code>GENERATE_ARRAY</code></td>
+<td>[ ] Déprécier, garder la page</td>
+</tr>
+<tr>
+<td><code>compute_linear_regression_coefficients</code></td>
+<td><code>COVAR_POP(x, y) / VAR_POP(x)</code> pour la pente ; <code>LINEAR_REG</code> de BigQuery ML</td>
+<td>[ ] Déprécier, garder la page</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-dates-tableaux-json-metadonnees">2.4 Dates, tableaux, JSON, métadonnées<a class="headerlink" href="#24-dates-tableaux-json-metadonnees" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Équivalent natif</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp_from_unix_date_time</code></td>
+<td><code>TIMESTAMP_SECONDS</code>, <code>TIMESTAMP_MILLIS</code>, <code>TIMESTAMP_MICROS</code></td>
+<td>[ ] Déprécier</td>
+</tr>
+<tr>
+<td><code>timestamp_to_unix_date_time</code></td>
+<td><code>UNIX_SECONDS</code>, <code>UNIX_MILLIS</code>, <code>UNIX_MICROS</code></td>
+<td>[ ] Déprécier</td>
+</tr>
+<tr>
+<td><code>generate_dates</code></td>
+<td><code>GENERATE_DATE_ARRAY</code></td>
+<td>[ ] Déprécier</td>
+</tr>
+<tr>
+<td><code>last_value</code></td>
+<td><code>ARRAY_LAST</code></td>
+<td>[ ] Déprécier</td>
+</tr>
+<tr>
+<td><code>json_keys</code></td>
+<td><code>JSON_KEYS</code></td>
+<td>[ ] Déprécier</td>
+</tr>
+<tr>
+<td><code>get_table_columns</code></td>
+<td><code>INFORMATION_SCHEMA.COLUMNS</code></td>
+<td>[ ] Déprécier</td>
+</tr>
+<tr>
+<td><code>list_dataset_tables</code></td>
+<td><code>INFORMATION_SCHEMA.TABLES</code></td>
+<td>[ ] Déprécier</td>
+</tr>
+<tr>
+<td><code>get_latest_partition_timestamp</code></td>
+<td><code>INFORMATION_SCHEMA.PARTITIONS</code></td>
+<td>[ ] Déprécier (ticket #86 ouvert depuis 2023)</td>
+</tr>
+<tr>
+<td><code>upsert</code></td>
+<td><code>MERGE</code></td>
+<td>[ ] Garder la page comme recette <code>MERGE</code>, déprécier la procédure</td>
+</tr>
+<tr>
+<td><code>deduplicate_rows</code></td>
+<td><code>QUALIFY ROW_NUMBER() OVER (...) = 1</code></td>
+<td>[ ] Idem</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-execution-de-code-et-utilitaires-sans-objet">2.5 Exécution de code et utilitaires sans objet<a class="headerlink" href="#25-execution-de-code-et-utilitaires-sans-objet" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Raison</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_python</code></td>
+<td>Exécute du code arbitraire sur l'infrastructure d'Unytics ; les UDF Python natives le font chez l'appelant, avec paquets PyPI</td>
+<td>[ ] Retirer en priorité (risque de sécurité et de coût ; 16 appels en 12 mois)</td>
+</tr>
+<tr>
+<td><code>sleep</code></td>
+<td>~~Occupe un Cloud Run pour attendre~~</td>
+<td>[x] <strong>Garder</strong> : c'est de loin la fonction la plus utilisée (1 050 utilisateurs sur 90 jours, 2 379 sur 12 mois). Probablement la porte d'entrée de ceux qui découvrent BigFunctions : soigner sa page et y renvoyer vers les fonctions utiles</td>
+</tr>
+<tr>
+<td><code>list_public_datasets</code></td>
+<td>La console et Analytics Hub le font</td>
+<td>[x] Garder la fonction (7 utilisateurs en 12 mois) ; supprimer seulement la scheduled query « get bigquery public data », qui échoue chaque jour (§5.1)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-remplacees-par-bi-components">2.6 Remplacées par BI Components<a class="headerlink" href="#26-remplacees-par-bi-components" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chart</code> (Chart.js), <code>sankey_chart</code> (Google Charts)</td>
+<td>[ ] Déprécier ; la page renvoie vers BI Components pour les graphiques, et vers l'axe « rapport planifié » de l'analyse stratégique</td>
+</tr>
+<tr>
+<td><code>explore_table</code>, <code>explore_column</code>, <code>explore_dataset</code></td>
+<td>[ ] À décider avec l'usage : Gemini dans BigQuery (<em>data insights</em>) et les profils de données Dataplex font une partie du travail. Procédures SQL, sans coût pour Unytics : peuvent rester</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-fonctions-a-verifier-une-par-une-elles-dependent-dun-service-externe">3. Fonctions à vérifier une par une (elles dépendent d'un service externe)<a class="headerlink" href="#3-fonctions-a-verifier-une-par-une-elles-dependent-dun-service-externe" title="Permanent link">¶</a></h2>
+<p>Pour chacune : l'appeler avec l'exemple de sa page, corriger ou retirer, noter la date du test.</p>
+<ul>
+<li>[ ] <code>send_teams_message</code>, <code>send_teams_adaptive_card</code> : Microsoft a retiré les connecteurs Office 365 / webhooks entrants de Teams au profit de Workflows. <code>send_teams_message</code> a encore 5 utilisateurs sur 90 jours (11 % d'échecs) : les migrer toutes les deux vers les URL de Workflows (<code>send_teams_adaptive_card</code> : 0 appel, mais gardée).</li>
+<li>[ ] <code>geocode_fr</code> : l'API Adresse de data.gouv.fr a migré vers la Géoplateforme de l'IGN (à vérifier).</li>
+<li>[ ] <code>get_google_trends</code>, <code>load_google_trends</code> : reposent sur une API non officielle, souvent bloquée. Le dataset public <code>bigquery-public-data.google_trends</code> couvre les recherches les plus fréquentes.</li>
+<li>[ ] <code>get_appstore_reviews</code>, <code>get_playstore_reviews</code> : du scraping, fragile.</li>
+<li>[ ] <strong>Retirer les fonctions Airbyte</strong> : <code>load_saas_data</code>, <code>load_saas_data_into_temp_dataset</code>, <code>get_github_data</code>. Zéro appel en 12 mois, et le projet Airbyte Serverless est en sommeil. Coupure directe, sans période de dépréciation ; les pages renvoient vers dlt ou les connecteurs natifs (BigQuery Data Transfer Service, Datastream). Retirer aussi la dépendance <code>airbyte_serverless</code> et les images associées.</li>
+<li>[ ] <code>load_pinterest_report</code>, <code>load_pinterest_report_into_temp_dataset</code>, <code>load_duckdb_database</code>, <code>load_duckdb_database_into_temp_dataset</code> : 0 appel, mais gardées (§2.0) ; vérifier qu'elles marchent encore (API Pinterest).</li>
+<li>[ ] <code>exchange_rate</code> : 42 millions d'appels en 12 mois, 36 utilisateurs sur 90 jours. Vérifier la source, ses conditions d'usage et son coût : c'est la fonction qui pèse le plus sur le Cloud Run. <code>get_meteo</code> : 0 appel sur 90 jours, gardée ; vérifier qu'elle marche.</li>
+<li>[ ] <code>get_data_from_apify</code> : 0 appel, gardée ; vérifier l'API et le coût.</li>
+<li>[ ] <code>send_sms</code>, <code>send_mail_with_gmail</code> : 100 % d'échecs ; réparer ou retirer.</li>
+<li>[ ] <code>send_slack_message</code> : 34 % d'échecs pour 30 utilisateurs sur 90 jours ; regarder les messages d'erreur (<code>status_info</code>) et corriger en priorité.</li>
+<li>[ ] <code>refresh_tableau</code>, <code>refresh_powerbi</code> : versions d'API.</li>
+<li>[ ] <code>ip2asn</code>, <code>ip2country</code>, <code>ip2country_name</code>, <code>ip2continent</code>, <code>ip2continent_name</code> : base <code>maxminddb</code> et jeton ipinfo, date de mise à jour de la base.</li>
+<li>[ ] <code>geocode</code>, <code>reverse_geocode</code>, <code>validate_address</code> : <strong>cassées</strong> (97 %, 87 % et 95 % d'échecs). Clé Google Maps payée par Unytics : réparer avec la clé de l'appelant (le mécanisme de secrets existe), ou retirer.</li>
+<li>[ ] Zéro appel en 12 mois, gardées (§2.0) ; vérifier qu'elles marchent : <code>html2pdf</code>, <code>export_to_datastore</code>, <code>export_table_to_datastore</code>, <code>export_to_storage</code>, <code>trigger_dataform</code>, <code>send_mail_with_sendgrid</code>, <code>ip_range2ip_networks</code>, <code>list_scheduled_queries</code>.</li>
+</ul>
+<hr />
+<h2 id="4-ce-qui-reste-et-quil-faut-garder-propre">4. Ce qui reste, et qu'il faut garder propre<a class="headerlink" href="#4-ce-qui-reste-et-quil-faut-garder-propre" title="Permanent link">¶</a></h2>
+<p>Ces fonctions sont le cœur utile du catalogue : des <strong>actions</strong> et des <strong>formats</strong> que BigQuery ne fait pas seul.</p>
+<ul>
+<li><strong>Actions</strong> : <code>send_mail</code>, <code>send_mail_with_excel</code>, <code>send_mail_with_gmail</code>, <code>send_mail_with_sendgrid</code>, <code>send_slack_message</code>, <code>send_google_chat_message</code>, <code>post</code>, <code>get</code>, <code>get_json</code>, <code>upload_to_gsheet</code>, <code>upload_table_to_gsheet</code>, <code>export_to_pubsub</code>, <code>export_to_storage</code>, <code>trigger_dataform</code>, <code>refresh_*</code>.</li>
+<li><strong>Chargement</strong> : <code>load_file</code>, <code>load_file_into_temp_dataset</code> (40 % d'échecs, à regarder), <code>get_webpage_metadata</code>, <code>get_webpage_structured_data</code>.</li>
+<li><strong>Formats et conversions</strong> : <code>json2excel</code>, <code>html2pdf</code>, <code>markdown2html</code>, <code>json2xml</code>, <code>xml2json</code>, <code>xml_extract</code>, <code>render_template</code>, <code>render_handlebars_template</code>.</li>
+<li><strong>JSON</strong> : <code>json_query</code>, <code>json_schema</code>, <code>json_column_schema</code>, <code>json_items</code>, <code>json_values</code>, <code>json_merge</code>, <code>items2json</code>, <code>sql_to_flatten_json_column</code>, <code>create_materialized_view_w_flattened_json_column</code>.</li>
+<li><strong>Données utiles</strong> : <code>faker</code>, <code>is_public_holiday</code>, <code>translated_month_name</code>, <code>translated_weekday_name</code>, <code>get_transport_emissions</code>, <code>gregorian2hijri</code>, <code>parse_date</code>, <code>date_sub_isoyear</code>.</li>
+<li><strong>Spécialisées</strong> : <code>create_ga4_views</code> (GA4, bon potentiel de trafic), <code>h3</code>, <code>parse_user_agent</code>, <code>phone_number_info</code>, <code>is_phone_number_valid</code>, <code>connected_components</code>, <code>roc_auc</code>, <code>roc_curve</code>, <code>precision_recall_auc</code>, <code>precision_recall_curve</code>, <code>nps</code>, <code>benford_distance</code>, <code>ngram_frequency_similarity</code>, <code>frequent_values</code>, <code>rare_values</code>.</li>
+<li><strong>Une ligne de SQL, gardées pour leur page</strong> : <code>array_contains</code>, <code>are_arrays_equal</code>, <code>array_intersect</code>, <code>array_union</code>, <code>max_value</code>, <code>min_value</code>, <code>sum_values</code>, <code>median_value</code>, <code>percentile_value</code>, <code>sort_values</code>, <code>sort_values_desc</code>, <code>distinct_values</code>, <code>remove_value</code>, <code>find_value</code>, <code>find_greater_value</code>, <code>find_lower_value</code>, <code>get_value</code>, <code>weighted_average</code>, <code>format_percentage</code>, <code>format_readable_quantity</code>, <code>format_readable_size</code>, <code>is_email_valid</code>, <code>camel2snake</code>, <code>remove_accents</code>, <code>remove_extra_whitespaces</code>, <code>remove_strings</code>, <code>remove_words</code>, <code>replace_special_characters</code>, <code>convert_non_ascii_characters_to_unicode_escape_sequences</code>, <code>url_decode</code>, <code>parse_url</code>.</li>
+</ul>
+<p>Pour toutes :</p>
+<ul>
+<li>[ ] <strong>Ajouter sur chaque page la version native en SQL</strong> quand elle tient en quelques lignes (<code>(SELECT MAX(x) FROM UNNEST(arr))</code>, <code>NET.HOST(url)</code>, <code>NORMALIZE(...)</code>...). C'est utile au lecteur et c'est ce que Google et les assistants mettent en avant.</li>
+<li>[ ] <strong>Avertir sur les données</strong> en tête de chaque fonction Python publique : « vos lignes sont envoyées au service d'Unytics ; pour les données sensibles, déployez la fonction dans votre projet ».</li>
+</ul>
+<hr />
+<h2 id="5-les-fonctions-internes-en-chantier-ou-orphelines">5. Les fonctions internes, en chantier, ou orphelines<a class="headerlink" href="#5-les-fonctions-internes-en-chantier-ou-orphelines" title="Permanent link">¶</a></h2>
+<ul>
+<li>[ ] <code>_export_table_to_unytics</code>, <code>export_table_to_unytics</code>, <code>create_temp_dataset</code> : internes à Unytics, 0 appel en 12 mois. Les retirer des datasets publics.</li>
+<li>[ ] Le dossier <code>wip/</code> (<code>explore_events</code>, <code>explore_funnels</code>, <code>generate_website</code>, <code>list_bigquery_resources_in_current_project</code>) : finir ou supprimer. <code>generate_website</code> a des quotas, donc semble déployée : vérifier.</li>
+<li>[ ] Six pages de <code>use_cases/</code> sans fonction (<code>classify_text</code>, <code>detect_anomalies</code>, <code>gap_encode</code>, <code>levenshtein</code>, <code>load_api_data</code>, <code>load_api_data_into_temp_dataset</code>) : supprimer, ou les transformer en pages « natif » (<code>levenshtein</code> → <code>EDIT_DISTANCE</code>, <code>detect_anomalies</code> → <code>ML.DETECT_ANOMALIES</code>, <code>classify_text</code> → <code>AI.CLASSIFY</code>).</li>
+<li>[ ] Les <code>use_cases/*.md</code> sont générés par un LLM (<code>bigfun/utils.py</code>, Gemini 2.0) : en relire un échantillon, retirer les exemples faux ou creux. Du contenu généré de faible qualité nuit au référencement.</li>
+<li>[ ] Les 31 tickets ouverts : fermer avec une phrase ceux qui ne seront pas faits (la plupart datent de 2022-2023), répondre au #201, garder ceux qui restent vrais.</li>
+</ul>
+<h3 id="51-datasets-temporaires-et-scheduled-queries-du-projet-bigfunctions">5.1 Datasets temporaires et scheduled queries du projet <code>bigfunctions</code><a class="headerlink" href="#51-datasets-temporaires-et-scheduled-queries-du-projet-bigfunctions" title="Permanent link">¶</a></h3>
+<p><strong>Constat (9 décembre).</strong> <code>load_file_into_temp_dataset</code> crée <strong>un dataset <code>temp_&lt;uuid&gt;</code> par appel</strong> et donne <code>roles/bigquery.dataOwner</code> à l'appelant dessus (<code>create_temp_dataset</code> dans <code>bigfun/templates/function_py.py</code>). Les tables expirent au bout d'1 h, mais les datasets vides restent : <strong>14 820 en région US</strong> (le plus ancien d'avril 2025, environ 740 de plus par mois), environ 230 en <code>southamerica-east1</code>, 6 en <code>europe-west1</code>. La procédure <code>delete_empty_datasets</code> existe mais n'est planifiée nulle part (aucune exécution en 180 jours).</p>
+<p>Les trois scheduled queries du projet ont été créées à la main dans la console ; aucune n'est dans le dépôt <code>unytics/terraform</code> :</p>
+<table>
+<thead>
+<tr>
+<th>Scheduled query</th>
+<th>Région</th>
+<th>Rôle</th>
+<th>État</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>init functions</td>
+<td>EU</td>
+<td>appelle <code>ip2country</code> et <code>ip2asn</code> toutes les heures : garde le Cloud Run chaud, et son code d'initialisation retélécharge la base IPinfo une fois par jour</td>
+<td>fonctionne</td>
+</tr>
+<tr>
+<td>get bigquery public data</td>
+<td>US</td>
+<td>catalogue des tables publiques (<code>list_public_datasets</code>, <code>list_dataset_tables</code>)</td>
+<td>échoue chaque jour (<code>fully_qualified_dataset must follow PROJECT.DATASET</code>)</td>
+</tr>
+<tr>
+<td>Export GCP Release Notes</td>
+<td>US</td>
+<td>export des notes de version GCP</td>
+<td>ne tourne plus : « The transfer is missing a user » (créée avec un compte personnel)</td>
+</tr>
+</tbody>
+</table>
+<p>À faire :</p>
+<ul>
+<li>[ ] <strong>Corriger à la source</strong> : un dataset <code>temp</code> fixe par région, créé par Terraform (gabarit de <code>generate_terraform.py</code>, comme les 39 datasets publics) avec une expiration des tables d'1 h. <code>load_file_into_temp_dataset</code> y écrit une table <code>temp.&lt;uuid&gt;</code> puis donne <code>roles/bigquery.dataViewer</code> <strong>sur cette table seulement</strong> à l'appelant (<code>GRANT ... ON TABLE</code>) : chacun ne voit que ses données, et plus aucun dataset n'est créé. Possible maintenant parce qu'il ne reste qu'une fonction qui crée une seule table ; les fonctions Airbyte, qui créaient un nombre inconnu de tables, sont retirées (§3).</li>
+<li>[ ] À défaut, solution minimale : à chaque appel, la fonction supprime quelques datasets <code>temp_*</code> de plus d'un jour avec <code>drop schema</code> sans <code>CASCADE</code> (échoue si le dataset n'est pas vide, donc sans risque).</li>
+<li>[ ] <strong>Purger une fois</strong> les ~15 000 datasets vides existants, région par région, par un script <code>bq rm</code> en parallèle (droits d'administrateur nécessaires).</li>
+<li>[ ] « get bigquery public data » : la supprimer (la fonction <code>list_public_datasets</code> reste). Elle tourne elle aussi sous <code>bigfunction@</code>.</li>
+<li>[ ] « Export GCP Release Notes » : la supprimer si elle ne sert plus, sinon la réattribuer à un compte de service.</li>
+<li>[ ] « init functions » : la reprendre dans Terraform (<code>google_bigquery_data_transfer_config</code>) avec un compte de service dédié (aujourd'hui elle tourne sous <code>bigfunction@</code>, qui n'exécute plus aucune fonction : à migrer avant de supprimer ce compte).</li>
+<li>[ ] Dépôt <code>unytics/terraform</code> : le <code>terraform.tfstate</code> est commité, sans backend distant ; passer à un backend GCS.</li>
+</ul>
+<hr />
+<h2 id="6-le-depot-et-loutillage">6. Le dépôt et l'outillage<a class="headerlink" href="#6-le-depot-et-loutillage" title="Permanent link">¶</a></h2>
+<h3 id="61-passer-a-uv">6.1 Passer à uv<a class="headerlink" href="#61-passer-a-uv" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] <code>uv.lock</code> et <code>uv sync</code> pour le développement ; <code>uv run bigfun ...</code> dans la documentation et les workflows.</li>
+<li>[ ] Retirer <code>uv</code> des dépendances d'exécution du paquet (il est listé dans <code>dependencies</code>).</li>
+<li>[ ] Workflows : <code>astral-sh/setup-uv</code> au lieu de <code>setup-python</code> + <code>pip install -e .</code>.</li>
+<li>[ ] Publication PyPI : <code>uv build</code> puis <code>uv publish</code> avec Trusted Publishing (sans jeton), comme sur BI Components.</li>
+</ul>
+<h3 id="62-dependances">6.2 Dépendances<a class="headerlink" href="#62-dependances" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] Séparer les dépendances : <code>mkdocs-material</code>, <code>mkdocs-awesome-nav</code> et <code>google-genai</code> ne servent qu'à la documentation et à la génération ; les mettre dans un extra <code>docs</code> pour ne pas les installer avec la CLI.</li>
+<li>[ ] Fixer des bornes de version sur les dépendances (aucune aujourd'hui).</li>
+<li>[ ] <code>requires-python = "&gt;=3.10"</code> : Python 3.10 n'est plus maintenu depuis octobre 2026 ; passer à <code>&gt;=3.11</code> (l'image des fonctions est déjà en 3.11), envisager 3.12.</li>
+<li>[ ] Les workflows utilisent <code>python-version: 3.x</code> (3.15 aujourd'hui) : fixer la version.</li>
+<li>[ ] Les <code>requirements</code> des fonctions Python ne sont pas épinglés (<code>requests</code>, <code>pandas</code>, <code>googlemaps</code>, <code>google-cloud-aiplatform</code>...) : un redéploiement peut casser une fonction sans prévenir. Épingler, et retirer <code>google-cloud-aiplatform</code> avec les fonctions IA.</li>
+<li>[ ] Image de base des fonctions (<code>ghcr.io/astral-sh/uv:python3.11-bookworm-slim</code>) : passer à une version plus récente de Python et de Debian.</li>
+<li>[ ] MkDocs : la version 1 n'évolue plus et l'équipe de Material a lancé Zensical (le build affiche déjà l'avertissement). Rien d'urgent, à suivre ; ne pas migrer avant d'avoir nettoyé.</li>
+</ul>
+<h3 id="63-qualite-et-ci">6.3 Qualité et CI<a class="headerlink" href="#63-qualite-et-ci" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] <strong>Remettre le lint au vert</strong> : <code>end-of-file-fixer</code> et <code>trailing-whitespace</code> échouent sur <code>geocode_fr.yaml</code>, <code>format_readable_quantity.yaml</code>, <code>format_readable_size.yaml</code> (un <code>pre-commit run --all-files</code> suffit).</li>
+<li>[ ] Mettre à jour les hooks de <code>pre-commit</code> (versions de 2024) ; remplacer <code>isort</code> et <code>mypy</code> par <code>ruff</code> (formatage et lint) ; activer <code>check-yaml</code> et <code>bandit</code>, commentés.</li>
+<li>[ ] Les actions GitHub en <code>@v4</code> / <code>@v5</code> tournent sur Node 20, déprécié : passer aux versions suivantes.</li>
+<li>[ ] <strong>Un test par fonction déployée</strong>, lancé chaque semaine contre les datasets publics, à partir des exemples des YAML : une fonction cassée doit se voir avant l'utilisateur (le cas de <code>get_webpage_data</code>).</li>
+<li>[ ] <strong>Déployer les fonctions publiques depuis la CI</strong> au merge (ticket #40), au lieu de déploiements manuels : ce qui est dans <code>main</code> est ce qui tourne.</li>
+<li>[ ] Construire la documentation en mode strict (<code>mkdocs build --strict</code>) sur chaque pull request pour attraper les liens cassés.</li>
+<li>[ ] Un <code>CLAUDE.md</code> à la racine : la structure, la façon de tester et de déployer une fonction, les règles de ce nettoyage. Les agents de code feront le reste du nettoyage bien plus vite avec.</li>
+</ul>
+<hr />
+<h2 id="7-le-site-le-trafic-et-la-qualite-faisable-tout-de-suite">7. Le site, le trafic et la qualité (faisable tout de suite)<a class="headerlink" href="#7-le-site-le-trafic-et-la-qualite-faisable-tout-de-suite" title="Permanent link">¶</a></h2>
+<h3 id="71-les-pages-de-fonctions-le-premier-actif-de-trafic">7.1 Les pages de fonctions (le premier actif de trafic)<a class="headerlink" href="#71-les-pages-de-fonctions-le-premier-actif-de-trafic" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] <strong>Titres orientés recherche</strong> : aujourd'hui <code>send_mail - BigFunctions</code> ; viser « Send an email from BigQuery in SQL · send_mail ». Même chose pour les 30 pages les plus vues (§1).</li>
+<li>[ ] <strong>Descriptions</strong> : aujourd'hui « BigFunction send_mail is a BigQuery function which Sends an email ». Les réécrire en une phrase utile.</li>
+<li>[ ] <strong>Une section « Nativement dans BigQuery »</strong> sur chaque page où c'est possible (§4).</li>
+<li>[ ] <strong>Les pages des fonctions retirées deviennent des pages « Comment faire X nativement »</strong>, à la même adresse (§0).</li>
+<li>[ ] Vérifier que chaque page a un exemple qui marche, copiable, avec le dataset de la bonne région.</li>
+</ul>
+<h3 id="72-la-page-daccueil-et-les-messages">7.2 La page d'accueil et les messages<a class="headerlink" href="#72-la-page-daccueil-et-les-messages" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] Retirer ce qui n'est plus vrai : « 150+ fonctions » (le nombre baissera), « 40+ contributors make BigFunctions shine », la « SQL Data Stack » et l'article Medium de 2023.</li>
+<li>[ ] Mettre l'exemple « KPIs du jour par e-mail » en premier : c'est la meilleure démonstration du site.</li>
+<li>[ ] Dire clairement ce que fait BigFunctions aujourd'hui : <strong>des actions depuis le SQL</strong> (e-mail, Slack, Sheets, HTTP, fichiers), plus une collection de recettes.</li>
+<li>[ ] Préparer l'emplacement de l'axe « rapport planifié » avec BI Components (analyse stratégique, §6), sans l'annoncer avant le prototype.</li>
+</ul>
+<h3 id="73-liens-et-confiance">7.3 Liens et confiance<a class="headerlink" href="#73-liens-et-confiance" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] <strong>Liens croisés</strong> : BigFunctions ↔ unytics.io ↔ BI Components ↔ profil GitHub. Aujourd'hui le dépôt reçoit plus de visites de unytics.io que de Google.</li>
+<li>[ ] La page « Partner with us » : remplacer le lien d'agenda générique par l'offre de conseil d'unytics.io (prise de rendez-vous, cas clients).</li>
+<li>[ ] Le lien d'invitation Slack (<code>zt-1gbv491mu...</code>) redirige encore vers une invitation : vérifier qu'elle est active, et que l'espace Slack est suivi ; sinon, renvoyer vers les discussions GitHub.</li>
+<li>[ ] Le README du dépôt : mêmes corrections que la page d'accueil, et un mot sur l'état du projet (maintenu, périmètre réduit).</li>
+<li>[ ] Un fichier <code>SECURITY.md</code> et une page « Données et sécurité » : ce qui sort du projet de l'appelant, où, pour combien de temps.</li>
+</ul>
+<h3 id="74-pour-les-moteurs-et-les-assistants">7.4 Pour les moteurs et les assistants<a class="headerlink" href="#74-pour-les-moteurs-et-les-assistants" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] <strong><code>llms.txt</code> et <code>llms-full.txt</code></strong> (404 aujourd'hui), comme sur BI Components : la liste des fonctions avec une phrase et un exemple chacune. Les assistants qui écrivent du SQL BigQuery peuvent alors les citer.</li>
+<li>[ ] Vérifier le sitemap dans Google Search Console (192 adresses), et ses erreurs.</li>
+<li>[ ] Image de partage par page (aujourd'hui la même partout) : au minimum pour les 30 pages principales.</li>
+<li>[ ] Le cache Cloudflare : ajouter au workflow de déploiement la purge de <code>unytics.io/bigfunctions</code> (comme sur unytics.io et BI Components), avec un jeton Cloudflare limité à <em>Cache Purge</em> et <em>Zone Read</em>.</li>
+</ul>
+<hr />
+<h2 id="8-ordre-et-charge">8. Ordre et charge<a class="headerlink" href="#8-ordre-et-charge" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Contenu</th>
+<th>Charge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mesurer (§1)</td>
+<td>1 jour</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Retirer ce qui n'est pas utilisé (zéro appel, Airbyte, IA : §1.1, §2.1, §3), réparer ou retirer le cassé (<code>geocode</code>, <code>send_slack_message</code>, Teams...), retirer le risqué (données sensibles, <code>run_python</code>), datasets temporaires et scheduled queries (§5.1)</td>
+<td>2 à 3 jours</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lint vert, uv, dépendances, versions (§6.1, §6.2, une partie de §6.3)</td>
+<td>1 à 2 jours</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pages : titres et descriptions des 30 premières, section « natif », page d'accueil, liens croisés, <code>llms.txt</code> (§7)</td>
+<td>2 à 3 jours</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dépréciations SQL (§2.3, §2.4), vérification des fonctions externes (§3), tickets</td>
+<td>Au fil de l'eau, 1 jour par mois</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tests hebdomadaires et déploiement par la CI (§6.3)</td>
+<td>2 jours, une fois</td>
+</tr>
+</tbody>
+</table>
+<p>Total : environ <strong>une à deux semaines de travail</strong>, dont la moitié peut être faite par un agent de code une fois le <code>CLAUDE.md</code> écrit et les décisions de §1 prises.</p>
+
+<!-- Source file information -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+<!-- Was this page helpful? -->
+
+
+
+
+<!-- Comment system -->
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        
+
+<!-- Application footer -->
+<footer class="md-footer">
+  <!-- Further information -->
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+
+      <!-- Copyright and theme information -->
+      <div style="width: 200px; margin: auto 0;">
+        <img
+          src="https://unytics.io/bigfunctions/assets/logo_and_name.png"
+          alt="bigfunctions logo"
+        >
+      </div>
+      
+        <div style="color: rgb(92, 92, 92); margin: auto 0;">
+          Built by <a href="https://unytics.io"><u>Unytics</u></a> — Copyright &copy; 2026
+        </div>
+      
+
+      <!-- Social links -->
+      
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/unytics/bigfunctions" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://join.slack.com/t/unytics/shared_invite/zt-1gbv491mu-cs03EJbQ1fsHdQMcFN7E1Q" target="_blank" rel="noopener" title="join.slack.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M94.1 315.1c0 25.9-21.2 47.1-47.1 47.1S0 341 0 315.1 21.2 268 47.1 268h47.1v47.1zm23.7 0c0-25.9 21.2-47.1 47.1-47.1s47.1 21.2 47.1 47.1v117.8c0 25.9-21.2 47.1-47.1 47.1s-47.1-21.2-47.1-47.1zm47.1-189c-25.9 0-47.1-21.2-47.1-47.1s21.2-47 47.1-47S212 53.2 212 79.1v47.1h-47.1zm0 23.7c25.9 0 47.1 21.2 47.1 47.1S190.8 244 164.9 244H47.1C21.2 244 0 222.8 0 196.9s21.2-47.1 47.1-47.1zm189 47.1c0-25.9 21.2-47.1 47.1-47.1s47 21.2 47 47.1-21.2 47.1-47.1 47.1h-47.1v-47.1zm-23.7 0c0 25.9-21.2 47.1-47.1 47.1S236 222.8 236 196.9V79.1c0-25.9 21.2-47.1 47.1-47.1s47.1 21.2 47.1 47.1zm-47.1 189c25.9 0 47.1 21.2 47.1 47.1s-21.2 47-47.1 47-47.1-21.2-47.1-47.1v-47.1h47.1zm0-23.7c-25.9 0-47.1-21.2-47.1-47.1s21.2-47.1 47.1-47.1h117.8c25.9 0 47.1 21.2 47.1 47.1s-21.2 47.1-47.1 47.1z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/company/unytics/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs", "content.tabs.link", "content.code.copy", "content.code.annotate", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.indexes", "navigation.hide"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
