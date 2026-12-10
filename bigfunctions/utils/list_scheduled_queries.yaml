@@ -3,6 +3,8 @@ author: Paul Marcombes
 description: |
   Returns`scheduled_queries` of project `project`.
 
+  > ⚠️ *`project` must be the project running the query (or null).*
+
   Result is a list of [TransferConfig](https://cloud.google.com/python/docs/reference/bigquerydatatransfer/latest/google.cloud.bigquery_datatransfer_v1.types.TransferConfig).
 arguments:
   - name: project
@@ -25,6 +27,11 @@ code: | #python
   import google.protobuf.json_format
   bigquery_datatransfer = google.cloud.bigquery_datatransfer.DataTransferServiceClient()
   project = project or g.user_project
+  assert g.user_project and project == g.user_project, (
+    f'Permission Error: `project` must be the project running your query (`{g.user_project}`), given its project id. '
+    'This function only lists the scheduled queries of the project running the query. '
+    'Otherwise, deploy this function in your own project: https://github.com/unytics/bigfunctions'
+  )
   parent = f'projects/{project}/locations/EU'
   datatransfers = bigquery_datatransfer.list_transfer_configs(parent=parent)
   datatransfers = [

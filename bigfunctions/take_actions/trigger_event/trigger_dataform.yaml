@@ -4,6 +4,8 @@ description: |
   Triggers a Dataform workflow in the specified project, location, repository and workspace.
   Returns the workflow invocation ID if successful.
 
+  > ⚠️ *`project_id` must be the project running the query.*
+
 arguments:
   - name: repo_location
     type: string
@@ -40,6 +42,12 @@ code: | #python
   import os
   import json
   from google.cloud import dataform
+
+  assert g.user_project and project_id == g.user_project, (
+    f'Permission Error: `project_id` must be the project running your query (`{g.user_project}`), given its project id. '
+    'This function only triggers Dataform workflows of the project running the query. '
+    'Otherwise, deploy this function in your own project: https://github.com/unytics/bigfunctions'
+  )
 
   # Parse the input parameters
   try:

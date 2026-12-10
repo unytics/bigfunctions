@@ -32,6 +32,34 @@ code: |
 
   publisher = google.cloud.pubsub_v1.PublisherClient()
 
+  # Logs (once per request) whether the target project is the project running the query.
+  # It never logs the target itself. It has its own request_id so that the materialized view
+  # of logs (which keeps the last log per request_id) keeps it.
+  def log_target_project_check(target_projects):
+    try:
+      statuses = set()
+      for target_project in target_projects:
+        target_project = str(target_project or '').strip()
+        if not g.user_project or not target_project:
+          statuses.add('unknown')
+        elif target_project == g.user_project:
+          statuses.add('same_project')
+        elif target_project.isdigit():
+          statuses.add('unknown')  # project number: cannot be compared to the project id of the query
+        else:
+          statuses.add('cross_project')
+      if 'cross_project' in statuses:
+        status = 'cross_project'
+      elif 'unknown' in statuses or not statuses:
+        status = 'unknown'
+      else:
+        status = 'same_project'
+      log('target_project_check', status, request_id=f'{g.request_id}:target_project_check')
+    except Exception:
+      pass
+
+  log_target_project_check([row[0] for row in rows])
+
   try:
     futures = []
     for row in rows:
