@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 
 import click
@@ -107,6 +108,18 @@ CONNECTION_API_RETRY = google.api_core.retry.Retry(
 )
 
 
+# BigQuery limits the concurrent queries with remote functions per project, and
+# creating a function or procedure that calls a remote function counts as one.
+# The BigQuery client retries some of these refusals (jobs), not all of them
+# (scripts such as procedures fail at once): retry them all, with a long backoff.
+REMOTE_FUNCTIONS_LIMIT_MESSAGE = 'too many concurrent queries with remote functions'
+REMOTE_FUNCTIONS_LIMIT_TIMEOUT = 1800
+
+
+def is_remote_functions_limit(exception):
+    return REMOTE_FUNCTIONS_LIMIT_MESSAGE in str(getattr(exception, 'message', exception))
+
+
 class BigQuery:
     def __init__(self, project):
         self.project = project
@@ -151,15 +164,29 @@ class BigQuery:
         return dataset
 
     def query(self, query, **kwargs):
+        deadline = time.monotonic() + REMOTE_FUNCTIONS_LIMIT_TIMEOUT
+        delay = 10
+        while True:
+            try:
+                return self._query(query, **kwargs)
+            except google.api_core.exceptions.GoogleAPICallError as e:
+                if not is_remote_functions_limit(e) or time.monotonic() + delay > deadline:
+                    raise
+                print_info(f'BigQuery limit of concurrent queries with remote functions reached: retrying in {delay}s')
+                time.sleep(delay)
+                delay = min(delay * 2, 120)
+
+    def _query(self, query, **kwargs):
         try:
             return self.client.query(query, **kwargs).result()
-        except google.api_core.exceptions.Forbidden as e:
-            handle_error("Access Denied", e.message)
-        except (
-            google.api_core.exceptions.BadRequest,
-            google.api_core.exceptions.NotFound,
-        ) as e:
-            handle_error(e.message, "Query:\n" + prefix_lines_with_line_number(query))
+        except google.api_core.exceptions.GoogleAPICallError as e:
+            if is_remote_functions_limit(e):
+                raise
+            if isinstance(e, google.api_core.exceptions.Forbidden):
+                handle_error("Access Denied", e.message)
+            if isinstance(e, (google.api_core.exceptions.BadRequest, google.api_core.exceptions.NotFound)):
+                handle_error(e.message, "Query:\n" + prefix_lines_with_line_number(query))
+            raise
 
     def create_or_replace_destination_table(self, table, conf):
         return self.query(
