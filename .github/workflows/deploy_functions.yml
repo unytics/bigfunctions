@@ -25,6 +25,16 @@ on:
         required: false
         type: string
         default: ""
+      functions_in_parallel:
+        description: "Functions deployed at the same time (1 to 5)"
+        required: false
+        type: number
+        default: 5
+      datasets_in_parallel:
+        description: "Datasets deployed at the same time, per function (1 to 8). Use 1 for SQL functions or procedures that call remote functions: BigQuery limits the concurrent queries with remote functions per project"
+        required: false
+        type: number
+        default: 8
 
 permissions:
   contents: read
@@ -58,6 +68,8 @@ jobs:
         env:
           FUNCTIONS: ${{ inputs.functions }}
           DATASETS: ${{ inputs.datasets }}
+          FUNCTIONS_IN_PARALLEL: ${{ inputs.functions_in_parallel }}
+          DATASETS_IN_PARALLEL: ${{ inputs.datasets_in_parallel }}
         run: |
           python3 - <<'EOF'
           import json, os, pathlib, re, sys, yaml
@@ -74,6 +86,10 @@ jobs:
           errors += [f'unknown dataset: {d}' for d in datasets if d not in known_datasets]
           if not functions:
               errors.append('no function given')
+          if not 1 <= int(os.environ['FUNCTIONS_IN_PARALLEL']) <= 5:
+              errors.append('functions_in_parallel must be between 1 and 5')
+          if not 1 <= int(os.environ['DATASETS_IN_PARALLEL']) <= 8:
+              errors.append('datasets_in_parallel must be between 1 and 8')
           for error in errors:
               print(f'::error::{error}')
           if errors:
@@ -98,8 +114,8 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      # Concurrent Cloud Build builds are limited per project
-      max-parallel: 5
+      # Concurrent Cloud Build builds are limited per project (5 at most)
+      max-parallel: ${{ inputs.functions_in_parallel }}
       matrix:
         function: ${{ fromJSON(needs.functions.outputs.functions) }}
     steps:
@@ -128,10 +144,11 @@ jobs:
         env:
           FUNCTION: ${{ matrix.function }}
           DATASETS: ${{ inputs.datasets }}
+          PARALLEL: ${{ inputs.datasets_in_parallel }}
         run: |
           DATASETS=$(echo "$DATASETS" | tr -d ' ')
           if [ -n "$DATASETS" ]; then
-            bigfun deploy "$FUNCTION" --dataset "$DATASETS"
+            bigfun deploy "$FUNCTION" --dataset "$DATASETS" --parallel "$PARALLEL"
           else
-            bigfun deploy "$FUNCTION"   # datasets of config.yaml
+            bigfun deploy "$FUNCTION" --parallel "$PARALLEL"   # datasets of config.yaml
           fi
