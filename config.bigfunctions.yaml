@@ -22,14 +22,25 @@ repo_url: https://github.com/unytics/bigfunctions
 # A function yaml overrides them.
 #
 # Default service account: bigfunction-minimal, which has no access to any
-# data and to no secret (only error reporting, datastore for the quotas and
-# cache, and service usage: see unytics/terraform, bigfunctions/). A function
-# needing more sets its own `cloud_run.service_account` in its yaml:
+# data, to no secret and to no datastore (only error reporting and service
+# usage: see unytics/terraform, gcp/bigfunctions/). A function needing more
+# sets its own `cloud_run.service_account` in its yaml:
 # - bigfunction-user-resources@: the functions acting on the users' own resources
 #   (export_to_storage, list_scheduled_queries, trigger_dataform), because
 #   the users granted access to that exact email;
-# - bigfunction-decrypt@: the functions decrypting ENCRYPTED_SECRET arguments;
-# - one account per other secret (bigfunction-gmaps@, bigfunction-ipinfo@...).
+# - bigfunction-decrypt@: the functions decrypting ENCRYPTED_SECRET arguments
+#   (get, post, get_data_from_apify, send_mail_with_gmail, send_mail_with_sendgrid);
+# - bigfunction-pinterest@: load_pinterest_report_into_temp_dataset (decrypts
+#   its secrets and loads the report into a temp dataset it creates);
+# - load-file@: load_file_into_temp_dataset, load_duckdb_database_into_temp_dataset;
+# - one account per other secret: bigfunction-gmaps@ (geocode,
+#   reverse_geocode, validate_address), bigfunction-ipinfo@ (ip2*),
+#   bigfunction-sendgrid@ (send_mail), bigfunction-powerbi@ (refresh_powerbi),
+#   bigfunction-tableau@ (refresh_tableau);
+# - bigfunction-cache@: exchange_rate (cache in Datastore).
+# Datastore (quota `max_rows_per_user_per_day`, cache) is granted only to the
+# accounts of the functions using it: bigfunction-gmaps@, bigfunction-sendgrid@,
+# bigfunction-cache@ and the default compute account (export_to_pubsub).
 cloud_run:
   service_account: bigfunction-minimal@bigfunctions.iam.gserviceaccount.com
 
