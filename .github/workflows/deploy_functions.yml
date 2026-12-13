@@ -115,7 +115,7 @@ jobs:
     strategy:
       fail-fast: false
       # Concurrent Cloud Build builds are limited per project (5 at most)
-      max-parallel: ${{ inputs.functions_in_parallel }}
+      max-parallel: ${{ fromJSON(format('{0}', inputs.functions_in_parallel)) }}
       matrix:
         function: ${{ fromJSON(needs.functions.outputs.functions) }}
     steps:
