@@ -8,7 +8,7 @@ arguments:
     type: string
 examples:
   - description: |
-      call `bigfunctions.eu._get_columns`("bigfunctions.samples.natality");
+      call `bigfunctions.eu.get_table_columns`("bigfunctions.eu.natality");
       select column_name, data_type from bigfunction_result ;
     arguments:
       - "{BIGFUNCTIONS_DATASET}.natality"
