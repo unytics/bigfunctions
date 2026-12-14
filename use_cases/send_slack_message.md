@@ -3,14 +3,6 @@ A use case for the `send_slack_message` BigQuery function would be to **alert a 
 For example, imagine you have a table monitoring website traffic, and you want to be notified if the error rate exceeds 5%.  You could schedule a query to run periodically, calculate the error rate, and use the `send_slack_message` function to send a notification if the threshold is breached:
 
 ```sql
-#standardSQL
-CREATE TEMP FUNCTION send_slack_message(message STRING, webhook_url STRING) RETURNS STRING
-  OPTIONS (
-    library="gs://bigfunctions-europe-west1/lib/send_slack_message-v0.0.1.js",
-    endpoint="https://europe-west1-bigfunctions.cloudfunctions.net/send_slack_message-v0.0.1" -- Update to the same region as where your query is run.
-  );
-
-
 SELECT
     IF(error_rate > 0.05,
        bigfunctions.europe_west1.send_slack_message(FORMAT("Error rate exceeded 5%%! Current rate: %f", error_rate), "YOUR_WEBHOOK_URL"),
