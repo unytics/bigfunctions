@@ -195,28 +195,8 @@ class Cache:
         self.store.set(key, value)
 
 
-class UserStore(Store):
-
-    def __init__(self):
-        super().__init__('users', project='unytics-user-storage')
-
-    def get_or_create_user(self):
-        user = self.get(g.user)
-        if user is None:
-            user_uuid = str(uuid.uuid4())
-            user_bucket = f'unytics_{user_uuid}'
-            user = {
-                'uuid': user_uuid,
-                'bucket': user_bucket,
-            }
-            self.set(g.user, user)
-        return user
-
-
-
 bigquery = BigQuery()
 cache = Cache()
-user_store = UserStore()
 
 
 def check_max_rows_per_query_quota():
