@@ -198,6 +198,13 @@ class BigFunction:
            time. Failures are reported together at the end.
         """
         functions = [cls(name, project=project, dataset=dataset) for dataset in datasets]
+        # `config` is computed lazily and is not thread-safe: compute it here,
+        # before the threads. Otherwise the main thread (reading
+        # `dataset_name` below) and a worker can each compute it at once and
+        # the worker's additions (`js_libraries_urls`) be lost: functions were
+        # created without their js library in some datasets.
+        for function in functions:
+            function.config
         first_function = functions[0]
         cloud_run_regions = None
         if first_function.config['type'] == 'function_py':
