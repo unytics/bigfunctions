@@ -485,6 +485,7 @@ select PROJECT.DATASET.faker("name", "it_IT")
             Maximum number of rows in a query using the function.
         - **`max_rows_per_user_per_day`**
             Maximum number of rows per day per user in queries using the function.
+            Enforced only when `quotas.backend: datastore` is set in `config.yaml`: see [Daily quotas with Datastore](#daily-quotas-with-datastore).
     13. *(Optional)* Cloud Run Configuration
       Configure scaling, compute resources, and deployment settings for your Cloud Run service.
       All arguments from [official Cloud Run documentation :material-arrow-right:](https://cloud.google.com/run/docs/) are suported (we replaced `-` by `_` in arguments name for convention).
@@ -533,6 +534,31 @@ select PROJECT.DATASET.faker("name", "it_IT")
 === "Javascript Aggregate Function"
 
     To be documented
+
+
+## Daily quotas with Datastore
+
+The `max_rows_per_user_per_day` quota of python functions is enforced only when `config.yaml` contains:
+
+```yaml
+quotas:
+  backend: datastore
+```
+
+Each call is then stored as a `bigfunction_call` entity in Datastore (Firestore in Datastore mode) of the project where functions are deployed, and the function sums the `row_count` of today's calls of the user before running. The service account of the function needs the Datastore User role (`roles/datastore.user`).
+
+Before deploying, create the composite index this query needs (declared in [`bigfun/datastore/index.yaml`](https://github.com/unytics/bigfunctions/blob/main/bigfun/datastore/index.yaml){ target="_blank" }):
+
+```sh
+gcloud datastore indexes create bigfun/datastore/index.yaml --project=PROJECT
+```
+
+Entities carry an `expire_at` field: 60 days after the call for `bigfunction_call`, one day for the `cache` kind (used by functions which cache results in Datastore). Datastore does not delete them by itself: enable a TTL policy on `expire_at` for both kinds:
+
+```sh
+gcloud firestore fields ttls update expire_at --collection-group=bigfunction_call --enable-ttl --database='(default)' --project=PROJECT
+gcloud firestore fields ttls update expire_at --collection-group=cache --enable-ttl --database='(default)' --project=PROJECT
+```
 
 
 ## ❓ FAQ

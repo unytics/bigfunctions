@@ -1,3 +1,5 @@
+# Datastore composite index used by the daily quota `max_rows_per_user_per_day` (when `quotas.backend: datastore`).
+# Create it with `gcloud datastore indexes create`: see https://unytics.io/bigfunctions/framework/#daily-quotas-with-datastore
 indexes:
   - kind: bigfunction_call
     properties:
