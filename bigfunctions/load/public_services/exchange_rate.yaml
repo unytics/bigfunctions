@@ -45,16 +45,32 @@ code: | #python
     rate = cache.get(cache_key)
     if rate:
       return rate
+
+    # Yahoo blocks if called too often: wait before calling it
+    time.sleep(3)
+    # Another instance may have fetched the rate during the pause
+    rate = cache.get(cache_key)
+    if rate:
+      count('cache_hit_after_sleep')
+      return rate
+
+    count('yahoo_call')
     ticker_name = f'{base}{to}=X'
     ticker = yf.Ticker(ticker_name)
     try:
-      time.sleep(3)
       rate = 0.5 * (ticker.info['bid'] + ticker.info['ask'])
     except Exception as e:
+      count(f'yahoo_error_{type(e).__name__}')
       report_exception(e)
       return
     cache.set(cache_key, rate)
     return rate
+
+  def count(name):
+    # Counters of the request, written in the `status_info` of its last log
+    counters = g.setdefault('exchange_rate_counters', {})
+    counters[name] = counters.get(name, 0) + 1
+    g.status_info = ' '.join(f'{key}={value}' for key, value in sorted(counters.items()))
 requirements: |
   yfinance
 cloud_run:
