@@ -389,8 +389,10 @@ def handle():
         rows = data['calls']
         replies = compute_all_rows(rows)
         response = jsonify( { "replies" : replies} )
-        # The last log of a request is the one kept in logs views
-        log('success', 'encrypted_secret_used' if g.get('encrypted_secret_used') else '')
+        # The last log of a request is the one kept in logs views.
+        # A function can add counters to it by setting `g.status_info`.
+        status_info = ['encrypted_secret_used' if g.get('encrypted_secret_used') else '', g.get('status_info', '')]
+        log('success', ' | '.join(info for info in status_info if info))
         return response
     except QuotaException as e:
         error_message = e.args[0]
