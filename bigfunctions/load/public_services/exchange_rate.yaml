@@ -71,9 +71,9 @@ code: | #python
     try:
       info = ticker.info
       if ('bid' not in info) and ('ask' not in info):
-        # Yahoo does not know this pair: cache it to return null without calling Yahoo again
-        count('yahoo_unknown_pair')
-        cache.set(cache_key, UNKNOWN_PAIR)
+        # Unknown pair, or Yahoo blocking: both return an almost empty info,
+        # so not cached (caching it could return null for a valid pair for an hour)
+        count('yahoo_no_quote')
         return
       rate = 0.5 * (info['bid'] + info['ask'])
     except Exception as e:
