@@ -25,6 +25,7 @@ examples:
       - "EUR"
     output: "0.910437"
 code: | #python
+  import random
   import time
   from datetime import datetime, timezone
   import yfinance as yf
@@ -46,13 +47,23 @@ code: | #python
     if rate:
       return cached_rate(rate)
 
-    # Yahoo blocks if called too often: wait before calling it
-    time.sleep(3)
-    # Another instance may have fetched the rate during the pause
+    # Instances missing the same pair at the same time (e.g. at each new hour):
+    # after a short random pause, most of them find the rate fetched by the first one
+    time.sleep(random.uniform(0, 0.5))
     rate = cache.get(cache_key)
     if rate:
       count('cache_hit_after_sleep')
       return cached_rate(rate)
+
+    # Yahoo blocks if called too often: at least 3 s between two calls of this instance
+    wait = YAHOO_MIN_INTERVAL_S - (time.time() - LAST_YAHOO_CALL[0])
+    if wait > 0:
+      count('yahoo_wait')
+      time.sleep(wait)
+      rate = cache.get(cache_key)
+      if rate:
+        count('cache_hit_after_sleep')
+        return cached_rate(rate)
 
     count('yahoo_call')
     ticker_name = f'{base}{to}=X'
@@ -70,10 +81,14 @@ code: | #python
       count(f'yahoo_error_{type(e).__name__}')
       report_exception(e)
       return
+    finally:
+      LAST_YAHOO_CALL[0] = time.time()
     cache.set(cache_key, rate)
     return rate
 
   UNKNOWN_PAIR = 'unknown_pair'
+  YAHOO_MIN_INTERVAL_S = 3
+  LAST_YAHOO_CALL = [0]  # time of the last Yahoo call of this instance
 
   def cached_rate(rate):
     if rate == UNKNOWN_PAIR:
