@@ -44,7 +44,7 @@ code: | #python
     cache_key = f'{current_day_hour}_{base}_{to}'
     rate = cache.get(cache_key)
     if rate:
-      return rate
+      return cached_rate(rate)
 
     # Yahoo blocks if called too often: wait before calling it
     time.sleep(3)
@@ -52,18 +52,33 @@ code: | #python
     rate = cache.get(cache_key)
     if rate:
       count('cache_hit_after_sleep')
-      return rate
+      return cached_rate(rate)
 
     count('yahoo_call')
     ticker_name = f'{base}{to}=X'
     ticker = yf.Ticker(ticker_name)
     try:
-      rate = 0.5 * (ticker.info['bid'] + ticker.info['ask'])
+      info = ticker.info
+      if ('bid' not in info) and ('ask' not in info):
+        # Yahoo does not know this pair: cache it to return null without calling Yahoo again
+        count('yahoo_unknown_pair')
+        cache.set(cache_key, UNKNOWN_PAIR)
+        return
+      rate = 0.5 * (info['bid'] + info['ask'])
     except Exception as e:
+      # Rate limit, missing quote, network...: not cached, Yahoo is called again next time
       count(f'yahoo_error_{type(e).__name__}')
       report_exception(e)
       return
     cache.set(cache_key, rate)
+    return rate
+
+  UNKNOWN_PAIR = 'unknown_pair'
+
+  def cached_rate(rate):
+    if rate == UNKNOWN_PAIR:
+      count('cache_hit_unknown_pair')
+      return
     return rate
 
   def count(name):
