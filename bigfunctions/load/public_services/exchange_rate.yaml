@@ -5,7 +5,9 @@ description: |
   from `base` (e.g. `USD`) to `to` (e.g. `EUR`)
   from [Yahoo Finance](https://finance.yahoo.com/quote/USDEUR=X/).
 
-  This functions uses [yfinance python package](https://github.com/ranaroussi/yfinance) and returns the average of the `bid price` and the `ask price`. If the data is not available in Yahoo Finance, will return `null`
+  This functions uses [yfinance python package](https://github.com/ranaroussi/yfinance) and returns the market price shown on Yahoo Finance (`regularMarketPrice`), or the average of the `bid price` and the `ask price` when the market price is missing. If the data is not available in Yahoo Finance, will return `null`.
+
+  The rate is cached for the current hour: calls within the same hour return the same rate.
 
   | Param  | Possible values  |
   |---|---|
@@ -71,12 +73,16 @@ code: | #python
     ticker = yf.Ticker(ticker_name)
     try:
       info = ticker.info
-      if ('bid' not in info) and ('ask' not in info):
+      # The market price, as shown on Yahoo Finance. Bid and ask are only a fallback:
+      # they can be stale (EURUSD=X bid above ask) or quoted per 100 units (DKKCHF=X, JPYEUR=X)
+      rate = info.get('regularMarketPrice')
+      if not rate and info.get('bid') and info.get('ask'):
+        rate = 0.5 * (info['bid'] + info['ask'])
+      if not rate:
         # Unknown pair, or Yahoo blocking: both return an almost empty info,
         # so not cached (caching it could return null for a valid pair for an hour)
         count('yahoo_no_quote')
         return
-      rate = 0.5 * (info['bid'] + info['ask'])
     except Exception as e:
       # Rate limit, missing quote, network...: not cached, Yahoo is called again next time
       count(f'yahoo_error_{type(e).__name__}')
