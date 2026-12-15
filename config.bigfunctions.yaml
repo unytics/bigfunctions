@@ -47,7 +47,9 @@ cloud_run:
 quotas:
   # Shown to users who hit a quota (python functions).
   contact: contact@unytics.io
-  # Store calls in Datastore to enforce `max_rows_per_user_per_day`.
+  # Store calls in Datastore to enforce `max_rows_per_user_per_day`. Needs the
+  # index bigfun/datastore/index.yaml and TTL policies on `expire_at`: see
+  # https://unytics.io/bigfunctions/framework/#daily-quotas-with-datastore
   backend: datastore
 
 # Shown in the documentation of functions with secrets. The private key is in
