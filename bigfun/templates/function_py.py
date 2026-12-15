@@ -130,6 +130,13 @@ class BigQuery:
 
 
 
+# Datastore entities carry an `expire_at` used by the TTL policies of their kind (deleted after it)
+# Cache keys are hourly (e.g. exchange_rate): one day is enough
+CACHE_RETENTION = datetime.timedelta(days=1)
+# Quotas are per day today: 60 days leaves room for a future monthly quota
+BIGFUNCTION_CALL_RETENTION = datetime.timedelta(days=60)
+
+
 class Store:
 
     def __init__(self, kind, project=None):
@@ -144,17 +151,21 @@ class Store:
             return entity.get('value')
         return entity
 
-    def set(self, key, value):
+    def set(self, key, value, expire_at=None):
+        """`expire_at` (timezone-aware datetime) is read by the Datastore TTL policy of the kind, which deletes the entity after it"""
         if key is None:
             key = self.datastore.key(self.kind)
         else:
             key = self.datastore.key(self.kind, key)
+        # `expire_at` is not indexed: an indexed, always increasing timestamp creates hotspots
         if isinstance(value, dict):
-            entity = google.cloud.datastore.Entity(key)
+            entity = google.cloud.datastore.Entity(key, exclude_from_indexes=('expire_at',))
         else:
-            entity = google.cloud.datastore.Entity(key, exclude_from_indexes=('value',))
+            entity = google.cloud.datastore.Entity(key, exclude_from_indexes=('value', 'expire_at'))
             value = {'value': value}
         entity.update(value)
+        if expire_at is not None:
+            entity['expire_at'] = expire_at
         self.datastore.put(entity)
 
     def compute_aggregate(self, aggregate_function, aggregate_attribute=None, filter=None):
@@ -192,7 +203,8 @@ class Cache:
 
     def set(self, key, value):
         self.cache[key] = value
-        self.store.set(key, value)
+        expire_at = datetime.datetime.now(datetime.UTC) + CACHE_RETENTION
+        self.store.set(key, value, expire_at=expire_at)
 
 
 bigquery = BigQuery()
@@ -218,11 +230,12 @@ def check_max_rows_per_user_per_day_quota():
             )
             if today_row_count_for_this_bigfunction + g.row_count > QUOTAS['max_rows_per_user_per_day']:
                 raise QuotaException(f"It only accepts {QUOTAS['max_rows_per_user_per_day']} rows per day per user and you called it today for {today_row_count_for_this_bigfunction + g.row_count} rows.")
+            now = datetime.datetime.now(datetime.UTC)
             store.set(None, {
-                'timestamp': datetime.datetime.now(datetime.UTC),
+                'timestamp': now,
                 'user_bigfunction_date': user_bigfunction_date,
                 "row_count": g.row_count,
-            })
+            }, expire_at=now + BIGFUNCTION_CALL_RETENTION)
 
 
 def check_quotas():
