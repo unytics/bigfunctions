@@ -4,7 +4,7 @@
 
 {% block extrahead %}
 
-{# A page that search engines must not list (`robots: noindex` in its front matter): the internal notes of /notes/ #}
+{# A page that search engines must not list (`robots: noindex` in its front matter) #}
 {% if page and page.meta and page.meta.robots %}<meta name="robots" content="{{ page.meta.robots }}">{% endif %}
 
 {% if page and page.meta and page.meta.title %}

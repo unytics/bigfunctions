@@ -24,7 +24,7 @@ examples:
     output: "{...}"
   - description: "With encrypted bearer token"
     arguments:
-      - "https://api.github.com/repos/unytics/bigfunctions_terraform"
+      - "https://api.github.com/repos/my-org/my-private-repo"
       - |
         json_object(
           'Content-Type', 'application/json',

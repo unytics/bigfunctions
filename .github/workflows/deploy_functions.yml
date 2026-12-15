@@ -7,11 +7,10 @@ name: deploy functions
 # Only the GitHub user `unytics` can deploy: the first step refuses any
 # other actor, and Google Cloud itself only accepts this repository, branch
 # main, environment `deploy-functions` and actor `unytics` (Workload
-# Identity Federation, see unytics/terraform: bigfunctions/github_deploy.tf).
+# Identity Federation; the infrastructure is managed outside this repository).
 #
 # Needs the secrets GCP_WORKLOAD_IDENTITY_PROVIDER and
-# GCP_DEPLOY_SERVICE_ACCOUNT (outputs of that Terraform) in the environment
-# `deploy-functions`.
+# GCP_DEPLOY_SERVICE_ACCOUNT in the environment `deploy-functions`.
 
 on:
   workflow_dispatch:

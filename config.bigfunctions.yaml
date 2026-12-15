@@ -9,8 +9,7 @@
 
 project: bigfunctions
 
-# The 39 public datasets, one per BigQuery region (same list as the
-# Terraform of the public datasets, unytics/terraform: generate_terraform.py).
+# The 39 public datasets, one per BigQuery region.
 dataset: eu,us,asia_east1,asia_east2,asia_northeast1,asia_northeast2,asia_northeast3,asia_south1,asia_south2,asia_southeast1,asia_southeast2,australia_southeast1,australia_southeast2,europe_central2,europe_north1,europe_southwest1,europe_west1,europe_west2,europe_west3,europe_west4,europe_west6,europe_west8,europe_west9,europe_west12,me_central1,me_west1,northamerica_northeast1,northamerica_northeast2,southamerica_east1,southamerica_west1,us_central1,us_east1,us_east4,us_east5,us_south1,us_west1,us_west2,us_west3,us_west4
 
 # Bucket hosting the bundled npm packages of javascript functions.
@@ -23,8 +22,8 @@ repo_url: https://github.com/unytics/bigfunctions
 #
 # Default service account: bigfunction-minimal, which has no access to any
 # data, to no secret and to no datastore (only error reporting and service
-# usage: see unytics/terraform, gcp/bigfunctions/). A function needing more
-# sets its own `cloud_run.service_account` in its yaml:
+# usage). A function needing more sets its own `cloud_run.service_account`
+# in its yaml:
 # - bigfunction-user-resources@: the functions acting on the users' own resources
 #   (export_to_storage, list_scheduled_queries, trigger_dataform), because
 #   the users granted access to that exact email;
