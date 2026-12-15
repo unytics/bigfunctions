@@ -1,0 +1,23 @@
+# REMOVED FUNCTION (stub). Removed in December 2026 (#215).
+# Kept only so that existing queries get a clear error message instead of
+# "Function not found". Not listed in the docs (`removed` is not in the
+# `folders` of bigfunctions/README.md). Delete this file, and the deployed
+# routines, in June 2027 (2027-06).
+type: function_sql
+author: Paul Marcombes with Axel Thevenot
+description: |
+  **Removed in December 2026.** `run_python` was removed from BigFunctions:
+  it ran arbitrary code on shared infrastructure: create your own BigQuery Python UDF instead: https://cloud.google.com/bigquery/docs/user-defined-functions-python
+
+  Calling it raises an error saying so. This stub will be deleted in June 2027.
+arguments:
+  - name: python_code
+    type: string
+  - name: requirements
+    type: string
+  - name: kwargs
+    type: json
+output:
+  name: result
+  type: string
+code: 'error("run_python was removed from BigFunctions in December 2026: it ran arbitrary code on shared infrastructure: create your own BigQuery Python UDF instead - https://cloud.google.com/bigquery/docs/user-defined-functions-python")'

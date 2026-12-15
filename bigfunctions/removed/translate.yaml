@@ -1,0 +1,22 @@
+# REMOVED FUNCTION (stub). Removed in December 2026 (#215).
+# Kept only so that existing queries get a clear error message instead of
+# "Function not found". Not listed in the docs (`removed` is not in the
+# `folders` of bigfunctions/README.md). Delete this file, and the deployed
+# routines, in June 2027 (2027-06).
+type: function_sql
+author: Florian Caringi
+description: |
+  **Removed in December 2026.** `translate` was removed from BigFunctions:
+  use BigQuery's native ML.TRANSLATE (Cloud Translation) or AI.GENERATE instead: https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-translate
+
+  Calling it raises an error saying so. This stub will be deleted in June 2027.
+arguments:
+  - name: text
+    type: string
+  - name: target_language
+    type: string
+output:
+  name: translated_text
+  type: string
+code: |
+  error("translate was removed from BigFunctions in December 2026: use BigQuery's native ML.TRANSLATE (Cloud Translation) or AI.GENERATE instead - https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-translate")
