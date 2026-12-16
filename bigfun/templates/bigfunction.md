@@ -60,6 +60,7 @@ search:
         - `{{ name }}` function is deployed in 39 public datasets for all of the 39 BigQuery regions.
         - It can be called by anyone. Just copy / paste examples below in your BigQuery console. It just works!
         - *(You need to use the dataset in the same region as your datasets otherwise you may have a function not found error)*
+        - *How calls to public BigFunctions are logged and how long these logs are kept is explained in our [privacy policy](https://unytics.io/privacy/#bigfunctions){ target="_blank" }.*
 
         **Public BigFunctions Datasets**
 
