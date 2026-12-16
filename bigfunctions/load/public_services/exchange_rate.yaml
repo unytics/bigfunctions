@@ -29,7 +29,7 @@ examples:
 code: | #python
   import random
   import time
-  from datetime import datetime, timezone
+  import datetime  # module, as the template expects: `from datetime import datetime` would shadow it
   import yfinance as yf
 
   def compute_one_row(base, to):
@@ -44,7 +44,7 @@ code: | #python
     if (base not in currency_codes) or (to not in currency_codes):
       return
 
-    current_day_hour = datetime.now(timezone.utc).strftime("%Y-%m-%d %H")
+    current_day_hour = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H")
     cache_key = f'{current_day_hour}_{base}_{to}'
     rate = cache.get(cache_key)
     if rate:
