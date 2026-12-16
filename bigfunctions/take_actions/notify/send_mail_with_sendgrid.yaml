@@ -78,8 +78,9 @@ init_code: | #python
     to = to.replace(';', ',')
     emails = [email.strip() for email in to.split(',')]
     email_regex = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b'
-    for email in emails:
-      assert re.fullmatch(email_regex, email), f'email `{email}` is not a valid email'
+    # The address is not put in the message: assertion messages are logged.
+    for position, email in enumerate(emails, start=1):
+      assert re.fullmatch(email_regex, email), f'recipient #{position} is not a valid email address'
     return emails
 
 
